@@ -224,7 +224,7 @@ const FULL=()=>[0,0,W,H];
 function setVB(v){svg.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' '))}
 function tweenVB(to,dur,ease){
   const from=svg.getAttribute('viewBox').split(' ').map(Number),o={t:0};
-  return gsap.to(o,{t:1,duration:RM?0.01:dur,ease:ease||'power2.inOut',onUpdate(){setVB(from.map((f,i)=>f+(to[i]-f)*o.t))}});
+  return gsap.to(o,{t:1,duration:dur,ease:ease||'power2.inOut',onUpdate(){setVB(from.map((f,i)=>f+(to[i]-f)*o.t))}});
 }
 
 function init(cfg){
@@ -249,7 +249,7 @@ function init(cfg){
     $('#hots').append(el);
     const g=document.createElementNS(NS,'g');g.setAttribute('class','plate');g.dataset.id=b.id;
     const cx=Math.max(240,Math.min(W-240,b._box.x+b._box.w/2));
-    const ry=b._box.y-190>=8?b._box.y-190:b._box.y+b._box.h+40;
+    const ry=b._box.y-190>=H*.16?b._box.y-190:Math.min(b._box.y+b._box.h+40,H-148);
     const lb=loc(b);
     g.innerHTML=`<rect x="${cx-230}" y="${ry}" width="460" height="140" rx="14"/><text class="zh" x="${cx}" y="${ry+75}" text-anchor="middle">${esc(lb.name)}</text><text class="ef" x="${cx}" y="${ry+118}" text-anchor="middle">${esc(lb.sub)}</text>`;
     $('#plates').append(g);
@@ -329,7 +329,7 @@ function enter(b){
   if(busy)return;busy=true;
   const show=()=>{renderRoom(b);state='building';current=b.id;busy=false;showMapUI(false);settle()};
   if(state==='building'){ // 室內直接換到另一間
-    gsap.timeline().to('#room',{opacity:0,duration:.25}).call(()=>{$('#room').style.display='none';setVB(fitBox(b._box,1.25))}).call(show);return}
+    gsap.timeline().to('#room',{opacity:0,duration:.25}).call(()=>{$('#room').style.display='none'}).add(tweenVB(fitBox(b._box,1.25),.8,'power2.inOut')).call(show);return}
   hover(b.id,false);state='moving';$('#board').style.display='none';
   const sel=$(`.hot[data-id="${b.id}"]`);sel&&sel.classList.add('on');
   $('#dim').setAttribute('d',`M0 0H${W}V${H}H0Z M`+b._p.map(a=>a.join(' ')).join(' L')+'Z');
