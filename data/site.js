@@ -370,5 +370,241 @@ window.SITE_CONFIG = {
       "events",
       "lounge"
     ]
+  },
+  "i18n": {
+  "en": {
+    "ui": {
+      "tag": "Test version — the official site is unaffected",
+      "gatePh": "Placeholder: the 3D front-gate scene is in production (showing a close-up of the gate on the map for now)",
+      "enter": "Enter the Map",
+      "navMap": "Map",
+      "navTour": "Guided Tour",
+      "navClub": "Maid Research Club",
+      "navVault": "Investors",
+      "back": "← Back to Map",
+      "boardStart": "Start Tour",
+      "boardTimePre": "Estimated time: ",
+      "quickTour": "Guided Tour",
+      "skip": "Skip",
+      "roomSoon": "Coming here:",
+      "roomPh": "Placeholder: interior scene in production",
+      "roomNote": "All content is a draft, pending finalization",
+      "tourRole": "GUIDED TOUR",
+      "tourH1": "Follow the tour around the academy",
+      "tourLead": "The tour reuses the camera work of the previous site, flying past all six buildings in order.",
+      "tourPh": "Placeholder: tour mode in production; scenes to be remade",
+      "tourStops": "Stops:",
+      "mapError": "Map image failed to load (Placeholder)",
+      "xiaoxiAlt": "Character art (name TBD)"
+    },
+    "buildings": {
+      "vault": {
+        "name": "Vault",
+        "role": "For Investors",
+        "lead": "Beneath the headmaster's office, behind a heavy round vault door, lie the academy's business records.",
+        "planned": [
+          "Company Profile",
+          "Brand & Business Model",
+          "Stores & Expansion Plans",
+          "Operating Data",
+          "Investment Inquiries",
+          "Pitch Deck Download"
+        ]
+      },
+      "library": {
+        "name": "Library",
+        "role": "World & Lore",
+        "lead": "Beneath the dome, ring-shaped shelves record where this academy came from and the rules it lives by.",
+        "planned": [
+          "History of the Academy",
+          "School Rules",
+          "Origin of the Crest",
+          "Academy Map",
+          "Club Directory",
+          "Glossary",
+          "Seasons & Traditions"
+        ]
+      },
+      "canteen": {
+        "name": "Canteen",
+        "role": "Food & Menu",
+        "lead": "Sunlight pours through the glass roof — what would you like to eat today?",
+        "planned": [
+          "Mains",
+          "Light Meals",
+          "Desserts",
+          "Drinks",
+          "Sets & Services"
+        ]
+      },
+      "club": {
+        "name": "Club Room",
+        "role": "After-School Maid Research Club · The First Store",
+        "lead": "The clubroom after school — the academy's first store is right here.",
+        "planned": [
+          "Today's Notices",
+          "About the Store",
+          "Hours & Directions",
+          "Reservations"
+        ]
+      },
+      "events": {
+        "name": "Event Hall",
+        "role": "A Year of Academy Events",
+        "lead": "On the wall, a great calendar keeps a whole year of seasonal events.",
+        "planned": [
+          "Entrance Ceremony",
+          "Sakura Festival",
+          "Summer Festival",
+          "School Festival",
+          "Halloween",
+          "Christmas",
+          "New Year",
+          "Valentine's Day",
+          "Graduation"
+        ]
+      },
+      "lounge": {
+        "name": "Lounge",
+        "role": "Meet the Characters",
+        "lead": "In the frames by the fireplace — everyone who lives in this academy.",
+        "planned": [
+          "Character Profiles",
+          "Member Introductions"
+        ]
+      },
+      "tour": {
+        "name": "Guided Tour"
+      }
+    },
+    "intro": {
+      "lines": [
+        "A maid café brand set in an academy",
+        "The first store: the After-School Maid Research Club",
+        "Food, characters and seasonal events — all in this academy"
+      ]
+    },
+    "tour": {
+      "title": "First time here? Take the guided tour",
+      "time": "about 60–90 seconds"
+    }
+  },
+  "ja": {
+    "ui": {
+      "tag": "テスト版｜公式サイトには影響しません",
+      "gatePh": "Placeholder：正門の3Dシーンは制作中（現在はマップの正門部分で代用しています）",
+      "enter": "マップへ入る",
+      "navMap": "マップ",
+      "navTour": "学院ツアー",
+      "navClub": "放課後メイド研究会",
+      "navVault": "投資家",
+      "back": "← マップに戻る",
+      "boardStart": "ツアーを始める",
+      "boardTimePre": "所要時間：",
+      "quickTour": "学院ツアー",
+      "skip": "スキップ",
+      "roomSoon": "ここに今後掲載：",
+      "roomPh": "Placeholder：室内シーンは制作中",
+      "roomNote": "内容はすべてイメージです。確定稿をお待ちください",
+      "tourRole": "学院ツアー · GUIDED TOUR",
+      "tourH1": "ツアーで学院を一周",
+      "tourLead": "ツアーモードは旧サイトのカメラワークを引き継ぎ、六つの建物を順に巡ります。",
+      "tourPh": "Placeholder：ツアーモードは制作中。シーンは再制作予定です",
+      "tourStops": "立ち寄る順序：",
+      "mapError": "マップ画像の読み込みに失敗しました（Placeholder）",
+      "xiaoxiAlt": "キャラクター立ち絵（名前は未定）"
+    },
+    "buildings": {
+      "vault": {
+        "name": "金庫",
+        "role": "投資家向けページ",
+        "lead": "理事長室の地下、重厚な円形の金庫扉の奥に、学院の経営資料が収められている。",
+        "planned": [
+          "会社概要",
+          "ブランドとビジネスモデル",
+          "店舗・出店計画",
+          "運営データ",
+          "投資のお問い合わせ",
+          "投資資料ダウンロード"
+        ]
+      },
+      "library": {
+        "name": "図書館",
+        "role": "設定資料",
+        "lead": "ドームの下の円形書架には、この学院の来歴と規矩が記されている。",
+        "planned": [
+          "学院の沿革",
+          "校則",
+          "校章の由来",
+          "学院マップ",
+          "部活一覧",
+          "用語集",
+          "季節と伝統"
+        ]
+      },
+      "canteen": {
+        "name": "学生食堂",
+        "role": "メニュー",
+        "lead": "ガラス屋根から陽光が降り注ぐ。今日は何を食べようか。",
+        "planned": [
+          "メイン",
+          "軽食",
+          "デザート",
+          "ドリンク",
+          "セットとサービス"
+        ]
+      },
+      "club": {
+        "name": "部活教室",
+        "role": "放課後メイド研究会・一号店",
+        "lead": "放課後の部室。学院の一号店はここにある。",
+        "planned": [
+          "本日のお知らせ",
+          "店舗紹介",
+          "営業情報とアクセス",
+          "予約"
+        ]
+      },
+      "events": {
+        "name": "イベントホール",
+        "role": "学院の年間イベント",
+        "lead": "壁の大カレンダーには、学院の一年分の季節イベントが記されている。",
+        "planned": [
+          "入学式",
+          "桜祭り",
+          "夏祭り",
+          "学園祭",
+          "ハロウィン",
+          "クリスマス",
+          "お正月",
+          "バレンタイン",
+          "卒業式"
+        ]
+      },
+      "lounge": {
+        "name": "談話室",
+        "role": "キャラクター紹介",
+        "lead": "暖炉のそばの額縁には、学院のみんながいる。",
+        "planned": [
+          "キャラクタープロフィール",
+          "メンバー紹介"
+        ]
+      },
+      "tour": {
+        "name": "学院ツアー"
+      }
+    },
+    "intro": {
+      "lines": [
+        "学院を舞台にしたメイドカフェブランド",
+        "一号店：放課後メイド研究会",
+        "グルメ・キャラクター・季節イベント、すべてはこの学院で"
+      ]
+    },
+    "tour": {
+      "title": "初めての方へ。ツアーで学院を一周しよう",
+      "time": "約60〜90秒"
+    }
   }
+}
 };
