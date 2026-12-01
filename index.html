@@ -222,7 +222,7 @@ const FULL=()=>[0,0,W,H];
 function setVB(v){svg.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' '))}
 function tweenVB(to,dur,ease){
   const from=svg.getAttribute('viewBox').split(' ').map(Number),o={t:0};
-  return gsap.to(o,{t:1,duration:RM?0.01:dur,ease:ease||'power2.inOut',onUpdate(){setVB(from.map((f,i)=>f+(to[i]-f)*o.t))}});
+  return gsap.to(o,{t:1,duration:dur,ease:ease||'power2.inOut',onUpdate(){setVB(from.map((f,i)=>f+(to[i]-f)*o.t))}});
 }
 
 function init(cfg){
