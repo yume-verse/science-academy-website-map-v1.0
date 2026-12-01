@@ -314,6 +314,8 @@ body[data-state=building] #bar{z-index:36} /* 房間裡也看得到導覽列與�
 
 @media (max-width:820px){
   .rv-head{top:122px;max-width:calc(100vw - 20px);padding:5px 10px 7px}
+  .rv-head{transition:opacity .25s}
+  #room.imm:has(.bub:not([hidden])) .rv-head{opacity:0} /* 手機：對話泡泡打開時先讓名牌淡出，避免重疊 */
   .rv-head.left{left:50%;top:122px;transform:translateX(-50%);text-align:center}
   .rv-head.left .nm,.rv-head.left .rv-tabs{justify-content:center}
   .rv-foot{bottom:12px;gap:6px}
