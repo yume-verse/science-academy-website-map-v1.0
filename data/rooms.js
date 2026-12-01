@@ -53,12 +53,12 @@ window.SITE_ROOMS = {
             tabs: [
               { label: { zh: '公司簡介', en: 'Company', ja: '会社概要' },
                 body: [{ zh: '希恩絲學院是以「學院」為世界觀的女僕咖啡品牌，第一家店為「放課後女僕研究社」。', en: 'Science Academy is a maid café brand set in an academy world. Our first shop is the After-School Maid Club.', ja: '希恩絲学院は「学院」を世界観にしたメイドカフェブランドです。一号店は「放課後メイド研究会」。' }],
-                list: [{ zh: '公司名稱：【待填】', en: 'Company name: [TBD]', ja: '会社名：【未定】' }, { zh: '成立時間：【待填】', en: 'Founded: [TBD]', ja: '設立：【未定】' }, { zh: '所在地：【待填】', en: 'Location: [TBD]', ja: '所在地：【未定】' }] },
+                list: [{ zh: '公司名稱：夢次元股份有限公司', en: 'Company name: Yume Verse Co., Ltd.', ja: '会社名：夢次元株式会社' }, { zh: '成立時間：【待填】', en: 'Founded: [TBD]', ja: '設立：【未定】' }, { zh: '所在地：台中市北區博館路88號六樓之3', en: 'Location: 6F-3, No. 88 Boguan Rd., North District, Taichung', ja: '所在地：台中市北区博館路88号6階之3' }] },
               { label: { zh: '品牌與商業模式', en: 'Brand & model', ja: 'ブランドとビジネスモデル' },
                 list: [{ zh: '門市餐飲：學院主題女僕咖啡', en: 'Café: academy-themed maid café', ja: '店舗飲食：学院テーマのメイドカフェ' }, { zh: '角色 IP：學院角色與周邊商品', en: 'Character IP and merchandise', ja: 'キャラクター IP とグッズ' }, { zh: '季節活動與會員經營', en: 'Seasonal events and membership', ja: '季節イベントと会員運営' }],
                 note: { zh: '詳細內容【待填】', en: 'Details [TBD]', ja: '詳細【未定】' } },
               { label: { zh: '門市與展店規劃', en: 'Shops & expansion', ja: '店舗と出店計画' },
-                body: [{ zh: '第一家店：放課後女僕研究社。後續展店規劃【待填】。', en: 'First shop: After-School Maid Club. Expansion plan [TBD].', ja: '一号店：放課後メイド研究会。今後の出店計画【未定】。' }] },
+                body: [{ zh: '第一家店：放課後女僕研究社（台中實驗店，籌備中）。後續展店規劃：台中旗艦店、台北分校、高雄分校、大阪分校。', en: 'First shop: the After-School Maid Club (Taichung pilot shop, in preparation). Planned next: a Taichung flagship, then Taipei, Kaohsiung and Osaka branches.', ja: '一号店：放課後メイド研究会（台中実験店、準備中）。今後の出店計画：台中旗艦店、台北分校、高雄分校、大阪分校。' }] },
               { label: { zh: '營運數據', en: 'Key figures', ja: '運営データ' },
                 list: [{ zh: '月來客數：【待填】', en: 'Monthly visitors: [TBD]', ja: '月間来客数：【未定】' }, { zh: '回訪率：【待填】', en: 'Return rate: [TBD]', ja: 'リピート率：【未定】' }, { zh: '平均客單價：【待填】', en: 'Average spend: [TBD]', ja: '平均客単価：【未定】' }],
                 note: { zh: '數字由公司提供後更新，網站不自行填寫。', en: 'Figures will be added once provided by the company.', ja: '数値は会社から提供され次第更新します。' } }
@@ -76,7 +76,7 @@ window.SITE_ROOMS = {
         { id: 'frame', r: [372, 218, 243, 222], label: { zh: '空著的金色畫框', en: 'Empty gold frame', ja: '空の金の額縁' },
           panel: { type: 'doc', title: { zh: '投資洽詢', en: 'Investor contact', ja: '投資のお問い合わせ' },
             body: [{ zh: '這個畫框還空著，等著下一位合作夥伴。', en: 'This frame is still empty, waiting for our next partner.', ja: 'この額縁はまだ空いています。次のパートナーを待っています。' }],
-            list: [{ zh: '洽詢信箱：【待填】', en: 'Email: [TBD]', ja: 'メール：【未定】' }, { zh: '聯絡窗口：【待填】', en: 'Contact person: [TBD]', ja: '担当：【未定】' }] } },
+            list: [{ zh: '洽詢信箱：yume.verse.studio@gmail.com', en: 'Email: yume.verse.studio@gmail.com', ja: 'メール：yume.verse.studio@gmail.com' }, { zh: '聯絡窗口：【待填】', en: 'Contact person: [TBD]', ja: '担当：【未定】' }] } },
         { id: 'scales', r: [562, 515, 95, 105], label: { zh: '天秤', en: 'Scales', ja: '天秤' },
           panel: { type: 'block', key: 'rumor' } }
       ]
@@ -107,15 +107,15 @@ window.SITE_ROOMS = {
               { name: 'time', type: 'checks', label: { zh: '可以上班的時段', en: 'When can you work?', ja: '勤務できる時間帯' },
                 options: [{ zh: '平日白天', en: 'Weekday daytime', ja: '平日昼' }, { zh: '平日晚上', en: 'Weekday evening', ja: '平日夜' }, { zh: '週末', en: 'Weekends', ja: '週末' }] },
               { name: 'note', type: 'textarea', label: { zh: '想對我們說的話', en: 'Anything you would like to tell us', ja: 'ひとこと' } },
-              { name: 'adult', type: 'check', required: true, label: { zh: '我已年滿 18 歲', en: 'I am 18 or older', ja: '18歳以上です' } },
+              { name: 'adult', type: 'check', required: true, label: { zh: '我已年滿 17 歲', en: 'I am 17 or older', ja: '17歳以上です' } },
               { name: 'privacy', type: 'check', required: true, label: { zh: '我同意學院依隱私權政策處理我的資料（政策準備中）', en: 'I agree my data will be handled under the privacy policy (policy coming soon)', ja: 'プライバシーポリシーに基づく個人情報の取り扱いに同意します（ポリシー準備中）' } }
             ] } },
         { id: 'papers', r: [858, 550, 112, 45], label: { zh: '櫃台上的報名表', en: 'Forms on the desk', ja: 'カウンターの応募用紙' },
           panel: { type: 'doc', title: { zh: '招募條件', en: 'Requirements', ja: '募集要項' },
             list: [
-              { zh: '年滿 18 歲以上', en: '18 or older', ja: '18歳以上' },
-              { zh: '雇用公司：【待填公司名稱】', en: 'Employer: [TBD company name]', ja: '雇用会社：【会社名未定】' },
-              { zh: '工作地點：【待填】', en: 'Location: [TBD]', ja: '勤務地：【未定】' },
+              { zh: '年滿 17 歲以上', en: '17 or older', ja: '17歳以上' },
+              { zh: '雇用公司：夢次元股份有限公司', en: 'Employer: Yume Verse Co., Ltd.', ja: '雇用会社：夢次元株式会社' },
+              { zh: '工作地點：台中市北區博館路88號六樓之3（希恩絲學院）', en: 'Location: Science Academy, 6F-3, No. 88 Boguan Rd., North District, Taichung', ja: '勤務地：台中市北区博館路88号6階之3（希恩絲学院）' },
               { zh: '工作內容：外場服務、點餐與送餐、拍立得服務', en: 'Duties: floor service, taking and serving orders, polaroid service', ja: '仕事内容：ホール接客、注文・配膳、チェキ撮影' },
               { zh: '待遇與時薪：【待填】', en: 'Pay: [TBD]', ja: '時給・待遇：【未定】' },
               { zh: '沒有經驗也可以，有培訓', en: 'No experience needed; training provided', ja: '未経験OK、研修あり' }
@@ -130,7 +130,7 @@ window.SITE_ROOMS = {
             list: [{ zh: '① 投單', en: '1. Apply', ja: '① 応募' }, { zh: '② 招生處聯絡你，約面試時間', en: '2. We contact you to arrange an interview', ja: '② 受付から面接日のご連絡' }, { zh: '③ 到店面試（當面確認年齡與身分）', en: '3. Interview at the shop (age and ID checked in person)', ja: '③ 店舗で面接（年齢・身分は面接時に確認）' }, { zh: '④ 錄取通知', en: '4. Offer', ja: '④ 採用のご連絡' }, { zh: '⑤ 培訓後上班', en: '5. Training, then your first shift', ja: '⑤ 研修後に勤務開始' }] } },
         { id: 'bell', r: [650, 527, 72, 58], label: { zh: '櫃台鈴', en: 'Desk bell', ja: '呼び鈴' },
           panel: { type: 'doc', title: { zh: '聯絡招生處', en: 'Contact admissions', ja: '入学受付への連絡' },
-            list: [{ zh: '招募信箱：【待填】', en: 'Email: [TBD]', ja: 'メール：【未定】' }, { zh: 'LINE：【待填】', en: 'LINE: [TBD]', ja: 'LINE：【未定】' }] } },
+            list: [{ zh: '招募信箱：yume.verse.studio@gmail.com', en: 'Email: yume.verse.studio@gmail.com', ja: 'メール：yume.verse.studio@gmail.com' }, { zh: 'LINE 官方帳號：@yume.verse', en: 'LINE Official Account: @yume.verse', ja: 'LINE公式アカウント：@yume.verse' }] } },
         { id: 'brochure', r: [1412, 378, 213, 330], label: { zh: '招生簡介', en: 'Brochures', ja: 'パンフレット' },
           panel: { type: 'doc', title: { zh: '常見問題', en: 'FAQ', ja: 'よくある質問' },
             qa: [
@@ -188,13 +188,13 @@ window.SITE_ROOMS = {
             body: [{ zh: '店內配戴藏青色臂章的是風紀委員（現場工作人員）。遇到任何不舒服的事，請直接告訴他們。', en: 'Staff wearing a navy armband are our prefects. If anything makes you uncomfortable, tell them right away.', ja: '紺色の腕章をつけているのが風紀委員（スタッフ）です。困ったことがあれば、すぐに声をかけてください。' }] } },
         { id: 'hourglass', r: [1003, 532, 88, 145], label: { zh: '沙漏', en: 'Hourglass', ja: '砂時計' },
           panel: { type: 'doc', title: { zh: '用餐時間', en: 'Seating time', ja: '利用時間' },
-            body: [{ zh: '每次入座時間：【待填】分鐘。時間快到時，女僕會先提醒你。', en: 'Seating time: [TBD] minutes. A maid will let you know before time is up.', ja: '1回のご利用時間：【未定】分。終了前にメイドがお知らせします。' }] } },
+            body: [{ zh: '每次入座時間：90 分鐘。時間快到時，女僕會先提醒你。', en: 'Seating time: 90 minutes. A maid will let you know before time is up.', ja: '1回のご利用時間：90分。終了前にメイドがお知らせします。' }] } },
         { id: 'clock', r: [1362, 268, 145, 155], label: { zh: '掛鐘', en: 'Wall clock', ja: '掛け時計' },
           panel: { type: 'doc', title: { zh: '營業時間', en: 'Opening hours', ja: '営業時間' },
             list: [{ zh: '營業時間：【待填】', en: 'Hours: [TBD]', ja: '営業時間：【未定】' }, { zh: '最後點餐：【待填】', en: 'Last order: [TBD]', ja: 'ラストオーダー：【未定】' }, { zh: '公休日：【待填】', en: 'Closed: [TBD]', ja: '定休日：【未定】' }] } },
         { id: 'cabinet', r: [230, 213, 255, 455], label: { zh: '制服櫃', en: 'Uniform cabinet', ja: '制服の棚' },
           panel: { type: 'doc', title: { zh: '服裝與攜帶物品', en: 'Dress & belongings', ja: '服装と持ち物' },
-            list: [{ zh: '一般服裝即可入場', en: 'Everyday clothes are fine', ja: '普段着でご来店いただけます' }, { zh: 'Cosplay 入場規定：【待填】', en: 'Cosplay entry: [TBD]', ja: 'コスプレでのご来店：【未定】' }, { zh: '外食規定：【待填】', en: 'Outside food: [TBD]', ja: '持ち込み：【未定】' }] } }
+            list: [{ zh: '一般服裝即可入場', en: 'Everyday clothes are fine', ja: '普段着でご来店いただけます' }, { zh: 'Cosplay 入場規定：【待填】', en: 'Cosplay entry: [TBD]', ja: 'コスプレでのご来店：【未定】' }, { zh: '外食：可以自帶餐點，女僕還能為餐點施魔法', en: 'Outside food: you may bring your own — a maid can even cast a spell on it', ja: '持ち込み：OK。メイドが魔法をかけることもできます' }] } }
       ]
     },
 
@@ -212,7 +212,7 @@ window.SITE_ROOMS = {
       info: [{ zh: '學院的校園報社。牆上的照片牆會和學院 Instagram 連動，桌上的筆電與報紙放著最新消息。', en: 'The academy newspaper. The photo wall will link to our Instagram; the laptop and newspapers hold the latest news.', ja: '学院の新聞部。写真ボードは Instagram と連動予定で、机のノートPCと新聞に最新ニュースがあります。' }],
       // 九宮格：九個相框裡的示意貼文（正式上線改接 IG）
       ig: {
-        handle: '@【待填】',
+        handle: '@sci.maid',
         frames: [[640, 105, 93, 95], [789, 105, 93, 95], [938, 105, 93, 95], [640, 239, 93, 95], [789, 239, 93, 95], [938, 239, 93, 95], [640, 373, 93, 95], [789, 373, 93, 95], [938, 373, 93, 95]],
         posts: [
           { tint: ['#F4B3C8', '#FBF6EE'], cap: { zh: '【示意】新菜單試吃日', en: '[Sample] New menu tasting day', ja: '【サンプル】新メニュー試食会' } },
@@ -230,16 +230,16 @@ window.SITE_ROOMS = {
         { id: 'laptop', r: [597, 525, 160, 115], label: { zh: '筆電：最新消息', en: 'Laptop: latest news', ja: 'ノートPC：お知らせ' },
           panel: { type: 'doc', title: { zh: '最新消息', en: 'Latest news', ja: 'お知らせ' },
             news: [
-              { date: '【日期待填】', t: { zh: '【示意】官網測試版上線', en: '[Sample] Test site is live', ja: '【サンプル】公式サイト テスト版公開' } },
-              { date: '【日期待填】', t: { zh: '【示意】招募女僕中', en: '[Sample] We are hiring maids', ja: '【サンプル】メイド募集中' } },
-              { date: '【日期待填】', t: { zh: '【示意】季節活動預告', en: '[Sample] Seasonal event coming up', ja: '【サンプル】季節イベント予告' } }
+              { date: '2026.12', t: { zh: '學院官網・互動地圖公開', en: 'The academy website and interactive map are live', ja: '学院公式サイト・インタラクティブマップ公開' } },
+              { date: '2026.12', t: { zh: '女僕招募中：招生處開放投單', en: 'Now recruiting maids — admissions are open', ja: 'メイド募集中：入学受付で応募受付中' } },
+              { date: '2026.12', t: { zh: '放課後女僕研究社・12 月試營運', en: 'After-School Maid Club: trial opening in December', ja: '放課後メイド研究会・12月プレオープン' } }
             ] } },
         { id: 'paper', r: [793, 563, 168, 78], label: { zh: '學院報紙', en: 'Academy paper', ja: '学院新聞' },
           panel: { type: 'doc', paper: true, title: { zh: '希恩絲學院報', en: 'The Science Academy Times', ja: '希恩絲学院新聞' },
             body: [{ zh: '【示意】本期頭條：放課後女僕研究社準備開張。正式報導待撰寫。', en: '[Sample] Headline: the After-School Maid Club is getting ready to open. Full story to come.', ja: '【サンプル】今号のトップ：放課後メイド研究会、オープン準備中。記事は執筆予定です。' }] } },
         { id: 'camera', r: [450, 550, 95, 75], label: { zh: '相機', en: 'Camera', ja: 'カメラ' },
           panel: { type: 'doc', title: { zh: '採訪與合作', en: 'Press & collaborations', ja: '取材・コラボ' },
-            list: [{ zh: '媒體採訪聯絡：【待填】', en: 'Press contact: [TBD]', ja: '取材窓口：【未定】' }, { zh: '品牌合作聯絡：【待填】', en: 'Collaborations: [TBD]', ja: 'コラボ窓口：【未定】' }] } },
+            list: [{ zh: '媒體採訪聯絡：yume.verse.studio@gmail.com', en: 'Press contact: yume.verse.studio@gmail.com', ja: '取材窓口：yume.verse.studio@gmail.com' }, { zh: '品牌合作聯絡：yume.verse.studio@gmail.com', en: 'Collaborations: yume.verse.studio@gmail.com', ja: 'コラボ窓口：yume.verse.studio@gmail.com' }] } },
         { id: 'polaroid', r: [1000, 573, 185, 68], label: { zh: '散落的拍立得', en: 'Polaroids', ja: 'チェキ' },
           panel: { type: 'doc', title: { zh: '活動花絮', en: 'Event photos', ja: 'イベントの様子' },
             body: [{ zh: '活動照片準備中。', en: 'Event photos coming soon.', ja: 'イベント写真は準備中です。' }],
@@ -345,11 +345,11 @@ window.SITE_ROOMS = {
             actions: [{ label: { zh: '看菜單（學生食堂）', en: 'See the menu (Canteen)', ja: 'メニューを見る（学生食堂）' }, go: 'canteen' }] } },
         { id: 'window', r: [130, 60, 420, 300], label: { zh: '窗戶：店舖資訊', en: 'Windows: shop info', ja: '窓：店舗情報' },
           panel: { type: 'doc', title: { zh: '店舖資訊', en: 'Shop info', ja: '店舗情報' },
-            list: [{ zh: '地址：【待填】', en: 'Address: [TBD]', ja: '住所：【未定】' }, { zh: '營業時間：【待填】', en: 'Hours: [TBD]', ja: '営業時間：【未定】' }, { zh: '公休日：【待填】', en: 'Closed: [TBD]', ja: '定休日：【未定】' }, { zh: '交通方式：【待填】', en: 'Getting here: [TBD]', ja: 'アクセス：【未定】' }],
+            list: [{ zh: '地址：台中市北區博館路88號六樓之3', en: 'Address: 6F-3, No. 88 Boguan Rd., North District, Taichung', ja: '住所：台中市北区博館路88号6階之3' }, { zh: '營業時間：【待填】', en: 'Hours: [TBD]', ja: '営業時間：【未定】' }, { zh: '公休日：【待填】', en: 'Closed: [TBD]', ja: '定休日：【未定】' }, { zh: '交通方式：【待填】', en: 'Getting here: [TBD]', ja: 'アクセス：【未定】' }],
             actions: [{ label: { zh: '開啟地圖', en: 'Open map', ja: '地図を開く' }, soon: true }] } },
         { id: 'table_r', r: [1095, 490, 525, 330], label: { zh: '前方茶桌：體驗方案', en: 'Front table: how it works', ja: '手前のテーブル：ご利用方法' },
           panel: { type: 'doc', title: { zh: '體驗方案', en: 'How a visit works', ja: 'ご利用の流れ' },
-            list: [{ zh: '入座後點一份餐點或飲品', en: 'Order a dish or drink after you sit down', ja: '席についたらお料理かドリンクを注文' }, { zh: '每次入座時間：【待填】', en: 'Seating time: [TBD]', ja: 'ご利用時間：【未定】' }, { zh: '低消與入場費：【待填】', en: 'Minimum charge / entry fee: [TBD]', ja: 'チャージ・最低注文：【未定】' }, { zh: '拍立得合照另計', en: 'Polaroids are extra', ja: 'チェキは別料金' }] } },
+            list: [{ zh: '入座後點一份餐點或飲品', en: 'Order a dish or drink after you sit down', ja: '席についたらお料理かドリンクを注文' }, { zh: '每次入座時間：90 分鐘', en: 'Seating time: 90 minutes', ja: 'ご利用時間：90分' }, { zh: '低消與入場費：【待填】', en: 'Minimum charge / entry fee: [TBD]', ja: 'チャージ・最低注文：【未定】' }, { zh: '拍立得合照另計', en: 'Polaroids are extra', ja: 'チェキは別料金' }] } },
         { id: 'table_l', r: [125, 440, 400, 300], label: { zh: '左邊茶桌：預約訂位', en: 'Left table: reservations', ja: '左のテーブル：ご予約' },
           panel: { type: 'doc', title: { zh: '預約訂位', en: 'Reservations', ja: 'ご予約' },
             body: [{ zh: '訂位方式【待填】。', en: 'How to book [TBD].', ja: '予約方法【未定】。' }],
@@ -413,12 +413,12 @@ window.SITE_ROOMS = {
             actions: [{ label: { zh: '去招生處', en: 'Go to Admissions', ja: '入学受付へ' }, go: 'admission' }] } }
       ],
       profiles: [
-        { img: 'xiaoxi', name: { zh: '小希（名字待定）', en: 'Xiaoxi (name TBD)', ja: 'シャオシー（名前未定）' }, role: { zh: '社內職位待定', en: 'Club role TBD', ja: '部内の役職未定' }, desc: { zh: '角色介紹待定稿。', en: 'Profile to come.', ja: 'プロフィールは準備中です。' } },
-        { name: { zh: '角色 B', en: 'Character B', ja: 'キャラクターB' }, role: { zh: '準備中', en: 'Coming soon', ja: '準備中' } },
-        { name: { zh: '角色 C', en: 'Character C', ja: 'キャラクターC' }, role: { zh: '準備中', en: 'Coming soon', ja: '準備中' } },
-        { name: { zh: '角色 D', en: 'Character D', ja: 'キャラクターD' }, role: { zh: '準備中', en: 'Coming soon', ja: '準備中' } },
-        { name: { zh: '角色 E', en: 'Character E', ja: 'キャラクターE' }, role: { zh: '準備中', en: 'Coming soon', ja: '準備中' } },
-        { name: { zh: '角色 F', en: 'Character F', ja: 'キャラクターF' }, role: { zh: '準備中', en: 'Coming soon', ja: '準備中' } }
+        { img: 'xiaoxi', name: { zh: '小希', en: 'Xiaoxi', ja: 'シャオシー' }, role: { zh: '學院看板娘・2D 虛擬女僕', en: 'Academy mascot — 2D virtual maid', ja: '学院の看板娘・2Dバーチャルメイド' }, desc: { zh: '住在客人 App 裡的看板娘，也可以被攻略。幸運物：小星星、月亮胸針；幸運色：月光金。', en: 'The mascot who lives in the guest app — and yes, she can be courted too. Lucky items: little stars and a moon brooch; lucky colour: moonlight gold.', ja: 'ゲストアプリに住む看板娘。攻略もできます。ラッキーアイテム：小さな星と月のブローチ。ラッキーカラー：月光ゴールド。' } },
+        { name: { zh: '浣熊', en: 'Raccoon', ja: '浣熊' }, role: { zh: '學號 07・正式女僕', en: 'No. 07 — House Maid', ja: '学籍番号07・正式メイド' }, desc: { zh: '幸運物：松果、蜂蜜罐、格紋緞帶；幸運色：焦糖棕。', en: 'Lucky items: pine cones, a honey jar and a plaid ribbon; lucky colour: caramel brown.', ja: 'ラッキーアイテム：松ぼっくり、蜂蜜の瓶、チェックのリボン。ラッキーカラー：キャラメルブラウン。' } },
+        { name: { zh: 'Cocoa', en: 'Cocoa', ja: 'Cocoa' }, role: { zh: '學號 03・客廳女僕', en: 'No. 03 — Parlour Maid', ja: '学籍番号03・パーラーメイド' }, desc: { zh: '幸運物：兔子吊飾、草莓糖、白色蕾絲；幸運色：櫻花粉。', en: 'Lucky items: a bunny charm, strawberry candy and white lace; lucky colour: sakura pink.', ja: 'ラッキーアイテム：うさぎのチャーム、いちごキャンディ、白いレース。ラッキーカラー：桜ピンク。' } },
+        { name: { zh: '巧巧', en: 'Chiao Chiao', ja: 'チャオチャオ' }, role: { zh: '學號 12・客廳女僕', en: 'No. 12 — Parlour Maid', ja: '学籍番号12・パーラーメイド' }, desc: { zh: '幸運物：星星髮夾、月亮墜子、藍色緞帶；幸運色：星空藍。', en: 'Lucky items: a star hairpin, a moon pendant and a blue ribbon; lucky colour: starry-sky blue.', ja: 'ラッキーアイテム：星のヘアピン、月のペンダント、青いリボン。ラッキーカラー：星空ブルー。' } },
+        { name: { zh: '尚未入學', en: 'Not yet enrolled', ja: '未入学' }, role: { zh: '準備中', en: 'Coming soon', ja: '準備中' } },
+        { name: { zh: '尚未入學', en: 'Not yet enrolled', ja: '未入学' }, role: { zh: '準備中', en: 'Coming soon', ja: '準備中' } }
       ]
     }
   }
