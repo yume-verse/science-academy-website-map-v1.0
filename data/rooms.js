@@ -352,7 +352,7 @@ window.SITE_ROOMS = {
             list: [{ zh: '入座後點一份餐點或飲品', en: 'Order a dish or drink after you sit down', ja: '席についたらお料理かドリンクを注文' }, { zh: '每次入座時間：90 分鐘', en: 'Seating time: 90 minutes', ja: 'ご利用時間：90分' }, { zh: '座位費：一般座位 NT$200／暢飲 NT$300（每次入座 90 分鐘）', en: 'Seat fee: NT$200 regular seat / NT$300 free-flow drinks, per 90-minute seating', ja: 'シート料金：通常席 NT$200／飲み放題 NT$300（1回90分）' }, { zh: '拍立得合照另計', en: 'Polaroids are extra', ja: 'チェキは別料金' }] } },
         { id: 'table_l', r: [125, 440, 400, 300], label: { zh: '左邊茶桌：預約訂位', en: 'Left table: reservations', ja: '左のテーブル：ご予約' },
           panel: { type: 'doc', title: { zh: '預約訂位', en: 'Reservations', ja: 'ご予約' },
-            body: [{ zh: '訂位方式【待填】。', en: 'How to book [TBD].', ja: '予約方法【未定】。' }],
+            body: [{ zh: '訂位方式：客人 App、Instagram（@sci.maid）私訊，或希恩絲學院 LINE 官方帳號（即將開通）。', en: 'Book through the guest app, by Instagram DM (@sci.maid), or via the Science Academy LINE official account (coming soon).', ja: 'ご予約は、ゲストアプリ、Instagram（@sci.maid）のDM、または希恩絲学院のLINE公式アカウント（近日開設）から。' }],
             actions: [{ label: { zh: '線上訂位', en: 'Book online', ja: 'オンライン予約' }, soon: true }] } },
         { id: 'table_b', r: [845, 390, 315, 180], label: { zh: '後方茶桌：入社須知', en: 'Back table: before you visit', ja: '奥のテーブル：入部のきまり' },
           panel: { type: 'doc', title: { zh: '入社須知', en: 'Before you visit', ja: '入部のきまり' },
