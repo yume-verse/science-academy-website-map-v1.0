@@ -72,7 +72,7 @@ window.SITE_CONFIG = {
           "屋子兩側是深色木櫃，銅把手齊齊對好。正中央一張綠皮寫字桌，帳簿還攤在某一頁，桌角放著一架小天秤。午後的光從高窗斜進來，落在人字拼木的地板上。牆上的金色空畫框還沒放進畫，像在等一個尚未寫完的名字。"
         ],
         "todo": [
-          "這裡是給投資人與合作夥伴看的房間。之後會在此整理學院的公司簡介、品牌與商業模式、門市與展店規劃、營運數據，並提供投資洽詢與簡報下載。"
+          "這裡是給投資人與合作夥伴看的房間。學院的公司簡介、品牌與商業模式、門市與展店規劃，都收在這扇金庫門後面。"
         ],
         "features": [
           "金色齒輪式圓形金庫門，門後可見檔案庫",
@@ -213,7 +213,7 @@ window.SITE_CONFIG = {
           "幾張圓桌已經擺好茶具與甜點：白瓷壺、切片蛋糕、覆盆子塔，還有一束淡粉玫瑰。牆上一幅校徽豎旗，旁邊是小小的花卉圓額。空氣裡是紅茶與花的味道。她說會在社團教室等你——推開門，第一眼看見的，就是這一桌還微微冒著熱氣的茶。"
         ],
         "todo": [
-          "這裡是放課後女僕研究社的第一家店。之後會放上今日公告、店舖介紹、營業資訊與交通，以及訂位入口。",
+          "這裡是放課後女僕研究社的第一家店，位於台中市北區博館路88號六樓之3，2026 年 12 月試營運。店舖介紹與營業資訊，都可以在社團教室裡找到。",
           "來訪有三種放學後可以選：在遠處看著她、坐進她的日常，或走進她的故事。細節與方案以開校公告為準。"
         ],
         "features": [
@@ -309,7 +309,7 @@ window.SITE_CONFIG = {
           "左側是一架直立鋼琴與藍墊琴凳，牆上一字排開的橢圓空框，還沒放進肖像。壁爐上方掛著三幅豎旗，中間那幅是素色米白。右側窗邊有書桌與綠罩檯燈，窗外是花園。深藍與金色花紋的地毯，把整間屋子收成一個可以慢慢說話的午後。"
         ],
         "todo": [
-          "交誼廳是認識學院裡的人的地方。之後會在此放置角色檔案與社員介紹。你可以坐在壁爐邊，先從一個人的故事開始讀。"
+          "交誼廳是認識學院裡的人的地方。社員們的角色檔案，就掛在壁爐旁的橢圓相框裡。你可以坐在壁爐邊，先從一個人的故事開始讀。"
         ],
         "features": [
           "燃燒中的壁爐，以及架上的小座鐘",
@@ -385,7 +385,7 @@ window.SITE_CONFIG = {
       "tourPh": "Placeholder: tour mode in production; scenes to be remade",
       "tourStops": "Stops:",
       "mapError": "Map image failed to load (Placeholder)",
-      "xiaoxiAlt": "Character art (name TBD)",
+      "xiaoxiAlt": "Xiaoxi character art",
       "panHint": "← Swipe sideways to see the whole room →",
       "gateFallback": "The gate picture didn't load, so the gate on the map is shown instead"
     },
@@ -401,7 +401,7 @@ window.SITE_CONFIG = {
             "Dark wooden cabinets line both sides, their brass handles in neat rows. In the very center stands a green leather-topped writing desk, a ledger still lying open at some page, a small set of scales at its corner. Afternoon light slants in through the high windows and falls across the herringbone parquet floor. The empty golden frame on the wall holds no painting yet, as if waiting for a name not yet fully written."
           ],
           "todo": [
-            "This is the room for investors and partners. In time it will bring together the academy's company profile, brand and business model, store and expansion plans, and operating data, along with investment inquiries and a pitch deck to download."
+            "This is the room for investors and partners. The academy's company profile, brand and business model, and store and expansion plans are all kept behind this vault door."
           ],
           "features": [
             "A round golden vault door with a gear-like wheel, the archive visible beyond it",
@@ -515,7 +515,7 @@ window.SITE_CONFIG = {
             "A few round tables are already set with tea things and sweets: a white porcelain pot, slices of cake, raspberry tarts, and a bunch of pale pink roses. A crest banner hangs on the wall, with a small floral medallion beside it. The air smells of black tea and flowers. She said she would be waiting for you in the clubroom — push the door open, and the first thing you see is this table of tea, still faintly steaming."
           ],
           "todo": [
-            "This is the first store of the After-School Maid Research Club. Today's notices, an introduction to the store, hours and directions, and a way to make reservations will be added here.",
+            "This is the first store of the After-School Maid Club, at 6F-3, No. 88 Boguan Rd., North District, Taichung — trial opening in December 2026. Shop details and visitor information are all in the clubroom.",
             "There are three kinds of after-school visit to choose from: watching her from a distance, taking a seat in her everyday life, or stepping into her story. Details and plans will follow the opening announcement."
           ],
           "features": [
@@ -593,7 +593,7 @@ window.SITE_CONFIG = {
             "On the left are an upright piano and a stool with a blue cushion; the oval frames lined up along the wall hold no portraits yet. Three banners hang above the fireplace, the middle one a plain cream. By the windows on the right are writing desks with green-shaded lamps, and outside lies the garden. A carpet patterned in navy and gold gathers the whole room into an afternoon made for unhurried talk."
           ],
           "todo": [
-            "The Lounge is where you get to know the people of the academy. Character profiles and member introductions will be placed here. You can sit by the fireplace and begin by reading one person's story."
+            "The Lounge is where you get to know the people of the academy. The members' profiles hang in the oval frames by the fireplace. Sit down by the fire and begin with one person's story."
           ],
           "features": [
             "A lit fireplace, with a small clock on the mantelpiece",
@@ -660,7 +660,7 @@ window.SITE_CONFIG = {
       "tourPh": "Placeholder：ツアーモードは制作中。シーンは再制作予定です",
       "tourStops": "立ち寄る順序：",
       "mapError": "マップ画像の読み込みに失敗しました（Placeholder）",
-      "xiaoxiAlt": "キャラクター立ち絵（名前は未定）",
+      "xiaoxiAlt": "シャオシーの立ち絵",
       "panHint": "← 左右にスワイプして全景を見る →",
       "gateFallback": "正門の画像を読み込めなかったため、マップ上の正門で代用しています"
     },
@@ -676,7 +676,7 @@ window.SITE_CONFIG = {
             "部屋の両側には濃い色の木製キャビネットが並び、真鍮の取っ手がきちんと揃っている。中央には緑の革張りの書き物机。帳簿はあるページを開いたままで、机の隅には小さな天秤が置かれている。午後の光が高窓から斜めに差し込み、ヘリンボーン張りの床に落ちる。壁の金色の額縁にはまだ絵が入っておらず、書きかけの名前を待っているかのようだ。"
           ],
           "todo": [
-            "ここは投資家とパートナーの皆さまに向けた部屋です。今後、学院の会社概要、ブランドとビジネスモデル、店舗・出店計画、運営データをここにまとめ、投資のお問い合わせと資料のダウンロードもご用意します。"
+            "ここは投資家とパートナーの皆さまに向けた部屋です。学院の会社概要、ブランドとビジネスモデル、店舗・出店計画は、この金庫の扉の向こうに収められています。"
           ],
           "features": [
             "歯車式の金色の円形金庫扉。奥には書庫が見える",
@@ -790,7 +790,7 @@ window.SITE_CONFIG = {
             "いくつかの丸テーブルには、もうティーセットとスイーツが並んでいる。白磁のポット、カットケーキ、ラズベリーのタルト、そして淡いピンクのバラの花束。壁には校章の垂れ幕が掛かり、その隣には小さな花の飾り額。空気には紅茶と花の香りが漂う。彼女は部室で待っていると言っていた——扉を開けて最初に目に入るのは、まだほのかに湯気を立てている、このテーブルのお茶だ。"
           ],
           "todo": [
-            "ここは放課後メイド研究会の一号店です。今後、本日のお知らせ、店舗紹介、営業情報とアクセス、そして予約の入口を掲載します。",
+            "ここは放課後メイド研究会の一号店です。台中市北区博館路88号6階之3、2026年12月にプレオープン。店舗紹介と営業情報は、部室の中でご覧いただけます。",
             "ご来店では、三つの放課後からお選びいただけます。遠くから彼女を見守る、彼女の日常に腰を下ろす、あるいは彼女の物語に足を踏み入れる。詳細とプランは、開校のお知らせに準じます。"
           ],
           "features": [
@@ -868,7 +868,7 @@ window.SITE_CONFIG = {
             "左手にはアップライトピアノと青いクッションのピアノ椅子。壁に一列に並ぶ楕円の額縁には、まだ肖像が入っていない。暖炉の上には三枚の垂れ幕が掛かり、真ん中の一枚は無地の生成り。右手の窓辺には書き物机と緑のシェードの卓上ランプがあり、窓の外は庭園。濃紺と金の模様の絨毯が、部屋全体を、ゆっくり語り合える午後へとまとめている。"
           ],
           "todo": [
-            "談話室は、学院の人たちと知り合う場所です。今後、キャラクタープロフィールとメンバー紹介をここに掲載します。暖炉のそばに腰かけて、まずは誰かひとりの物語から読んでみてください。"
+            "談話室は、学院の人たちと知り合う場所です。メンバーのプロフィールは、暖炉のそばの楕円の額縁に掛かっています。暖炉のそばに腰かけて、まずは誰かひとりの物語から読んでみてください。"
           ],
           "features": [
             "火の入った暖炉と、マントルピースの小さな置き時計",
