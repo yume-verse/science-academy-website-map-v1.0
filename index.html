@@ -11,7 +11,7 @@
 <style>
 /* VOICE  溫柔、簡短的學園日常；測試版骨架
    IDEA   一座可以走進去的學院：大門 → 地圖 → 推門進房
-   PICTURE 圖一學院鳥瞰圖本身，互動層疊在上面
+   PICTURE 圖一學院鳥瞰圖本身，互動層疊在上面；地圖以外是木頭舞台框
    COLOUR 校徽藏青 + 奶油石材，櫻花粉只做回饋點綴
    TYPE   Noto Serif TC 標題、Noto Sans TC 內文、Cinzel 英文小標 */
 :root{color-scheme:light;--navy:#34417A;--ink:#2B3158;--cream:#F3E6D3;--paper:#FBF6EE;--gold:#D2A64A;--pink:#F4B3C8;--line:#22295a;
@@ -44,26 +44,43 @@ button{font:inherit;color:inherit;cursor:pointer}
 #intro.waiting .dia span{animation:breathe 1.4s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.3}}
 
-/* 地圖舞台 */
-#stage{position:fixed;inset:0;background:#cfe3f5}
+/* 地圖舞台：地圖完整顯示，地圖以外的範圍是木頭舞台框（畫在 SVG 裡，跟著地圖一起縮放） */
+#stage{position:fixed;inset:0;background:#a8794a}
 #map{width:100%;height:100%;display:block;touch-action:none}
+#frame{pointer-events:none}
 .hot{fill:transparent;stroke:transparent;stroke-width:10;cursor:pointer;transition:stroke .2s,fill .2s}
 .hot:hover,.hot.on,.hot:focus{stroke:#fff;fill:#ffffff22;outline:none;filter:drop-shadow(0 0 0 var(--pink))}
 body.debug .hot{stroke:#e6007a;stroke-dasharray:24 12;fill:#e6007a18}
 #dim{fill:#2B3158;opacity:0;pointer-events:none;transition:opacity .35s}
+/* 建築名牌：只顯示目前語言的名稱（單位是地圖座標，5120 寬） */
 .plate{pointer-events:none;opacity:0;transition:opacity .2s}
 .plate.on{opacity:1}
-.plate rect{fill:var(--paper);stroke:var(--line);stroke-width:5}
-.plate .zh{font:700 64px var(--serif);fill:var(--ink)}
-.plate .ef{font:600 30px var(--en);fill:var(--navy);letter-spacing:6px}
+.plate .sh{fill:var(--line)}
+.plate .bg{fill:var(--paper);stroke:var(--line);stroke-width:8}
+.plate .zh{font:700 112px var(--serif);fill:var(--ink)}
 .cloud{fill:#2B3158;opacity:.07}
 .glint{fill:#fff}
 
-/* 大門 */
-#gate{position:fixed;inset:0;z-index:20;display:grid;align-content:end;justify-items:center;gap:12px;padding-bottom:12vh;pointer-events:none}
-#gate>*{pointer-events:auto}
-#gate .note{font-size:13px}
+/* 大門：背景圖 → 左右門片（3D）→ 櫻花瓣 → 按鈕。圖片與動畫參數在 data/site.js 的 gate */
+#gate{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none}
+#gate .gui{position:absolute;inset:0;display:grid;align-content:end;justify-items:center;gap:12px;padding:0 16px 12vh;pointer-events:none}
+#gate .gui>*{pointer-events:auto}
+#gatePh{display:none}
+#gate.fallback #gatePh{display:inline-block}
 #enter{font-size:18px;padding:.7em 2em}
+.gscene{position:absolute;inset:0;opacity:0;visibility:hidden;background:#68a6fc}
+#gate.ready .gscene{visibility:visible}
+.gcam{position:absolute;inset:0;will-change:transform}
+.gworld{position:absolute;left:0;top:0;transform-origin:0 0}
+.gbg{position:absolute;left:0;top:0;display:block;max-width:none;will-change:transform,filter}
+.gleaves{position:absolute;left:0;top:0}
+.gleaf{position:absolute;will-change:transform}
+.gleaf img{display:block;width:100%;height:100%;max-width:none}
+.gleaf i{position:absolute;inset:0;opacity:.35;mix-blend-mode:screen;background:linear-gradient(105deg,#fff0 42%,#fff 50%,#fff0 58%) 130% 0/300% 100% no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:gloss 9s ease-in-out infinite}
+.gleaf.r i{animation-delay:1.1s}
+@keyframes gloss{0%,55%{background-position:130% 0}85%,100%{background-position:-30% 0}}
+#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gglow{position:absolute;inset:0;opacity:0;pointer-events:none}
 
 /* 導覽列 */
 #bar{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;pointer-events:none}
@@ -77,11 +94,14 @@ body.debug .hot{stroke:#e6007a;stroke-dasharray:24 12;fill:#e6007a18}
 #nav .lang button{min-height:36px;padding:.2em .6em}
 #back{position:fixed;z-index:40;top:72px;left:14px;display:none}
 
-/* 導覽看板 */
-#board{position:fixed;z-index:15;left:24px;top:50%;transform:translateY(-50%);width:250px;padding:14px;border:3px solid #6b4a2b;border-radius:12px;background:#a8794a;box-shadow:0 6px 0 #4d331c}
-#board .face{padding:16px;border:2px solid #6b4a2b;border-radius:6px;background:var(--paper)}
-#board h2{margin:0 0 6px;font:700 20px/1.3 var(--serif)}
-#board p{margin:0 0 12px;font-size:14px}
+/* 導覽看板：左下角的小木牌 */
+#board{position:fixed;z-index:15;left:14px;bottom:14px;width:max-content;max-width:226px;padding:6px;border:2px solid #6b4a2b;border-radius:10px;background:#a8794a;box-shadow:0 4px 0 #4d331c}
+#board .face{padding:10px 12px 12px;border:1.5px solid #6b4a2b;border-radius:5px;background:var(--paper)}
+#board h2{margin:0 0 2px;font:700 14px/1.45 var(--serif);text-wrap:balance}
+#board p{margin:0 0 8px;font-size:12px;line-height:1.4}
+#board .btn{min-height:34px;padding:.3em 1em;font-size:13px;border-radius:8px;box-shadow:0 3px 0 var(--line)}
+#board .btn:hover{box-shadow:0 5px 0 var(--line)}
+#board .btn:active{box-shadow:0 1px 0 var(--line)}
 
 /* 手機建築列 */
 #quick{display:none}
@@ -103,8 +123,11 @@ body.debug .hot{stroke:#e6007a;stroke-dasharray:24 12;fill:#e6007a18}
 #room .bld .role{display:inline-block;margin:10px 0 0;padding:2px 10px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:13px}
 #room .bld h1{margin:8px 0 0;line-height:1.15;letter-spacing:.08em}
 #room .bld .lead{margin:12px 0 22px;max-width:38em;font-size:clamp(17px,2vw,20px);line-height:1.7}
-#room .scene.pic{display:block;margin:0;padding:0;overflow:hidden;background:#e8d9c3}
-#room .scene.pic img{display:block;width:100%;height:100%;object-fit:cover}
+/* 場景圖：外框 16:9，圖片四邊各多出 8px，滑鼠視差移動時不會露邊 */
+#room .scene.pic{position:relative;display:block;place-items:normal;margin:0;padding:0;overflow:hidden;background:#e8d9c3}
+#room .scene.pic img{position:absolute;left:-8px;top:-8px;display:block;width:calc(100% + 16px);height:calc(100% + 16px);max-width:none;object-fit:cover;will-change:transform,opacity;-webkit-user-drag:none;user-select:none}
+#room .pan-hint{display:none;margin:8px 0 0;text-align:center;font-size:13px;letter-spacing:.08em;color:var(--navy);transition:opacity .3s}
+#room .pan-hint.gone{opacity:0;visibility:hidden}
 #room .grid{display:grid;gap:18px;margin-top:26px}
 #room .block{padding:16px 18px 18px;border:1.5px solid #6d6d81;border-radius:10px;background:#fff;line-height:1.75}
 #room .block h2{margin:0 0 8px;font:700 15px/1.3 var(--serif);letter-spacing:.12em;color:var(--navy)}
@@ -127,7 +150,14 @@ body.debug .hot{stroke:#e6007a;stroke-dasharray:24 12;fill:#e6007a18}
   #quick button{flex:none;min-height:44px;padding:.3em 1em;border:2px solid var(--line);border-radius:8px;background:#fff;font-weight:700;scroll-snap-align:start}
   #quick .tour{background:var(--navy);color:#fff}
   .tag{bottom:auto;top:70px}
-  #gate{padding-bottom:16vh}
+  #gate .gui{padding-bottom:calc(25vh - 28px)}  /* 按鈕中心落在畫面下方 1/4 處 */
+}
+/* 手機：場景圖外框改高一點，圖片可以左右滑動看全景 */
+@media (max-width:640px){
+  #room .scene.pic{aspect-ratio:auto;height:min(88vw,400px);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  #room .scene.pic::-webkit-scrollbar{display:none}
+  #room .scene.pic img{position:static;width:auto;height:100%;aspect-ratio:16/9}
+  #room .pan-hint{display:block}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -140,6 +170,7 @@ body.debug .hot{stroke:#e6007a;stroke-dasharray:24 12;fill:#e6007a18}
     <image id="mapimg" width="5120" height="3412"/>
     <g id="clouds"></g>
     <g id="glints"></g>
+    <g id="frame" aria-hidden="true"></g>
     <path id="dim" fill-rule="evenodd"/>
     <g id="hots"></g>
     <g id="plates"></g>
@@ -147,8 +178,23 @@ body.debug .hot{stroke:#e6007a;stroke-dasharray:24 12;fill:#e6007a18}
 </div>
 
 <div id="gate" hidden>
-  <span class="ph" id="gatePh">Placeholder：大門正面 3D 場景製作中（目前以地圖大門局部代替）</span>
-  <button id="enter" class="btn">進入地圖</button>
+  <div class="gscene" id="gateScene" aria-hidden="true">
+    <div class="gcam" id="gateCam">
+      <div class="gworld" id="gateWorld">
+        <img class="gbg" id="gateBg" alt="" draggable="false">
+        <div class="gleaves" id="gateLeaves">
+          <div class="gleaf l"><img alt="" draggable="false"><i></i></div>
+          <div class="gleaf r"><img alt="" draggable="false"><i></i></div>
+        </div>
+      </div>
+    </div>
+    <canvas id="petals"></canvas>
+  </div>
+  <div class="gglow" id="gateGlow" aria-hidden="true"></div>
+  <div class="gui">
+    <span class="ph" id="gatePh"></span>
+    <button id="enter" class="btn">進入地圖</button>
+  </div>
 </div>
 
 <header id="bar">
@@ -195,12 +241,16 @@ body.debug .hot{stroke:#e6007a;stroke-dasharray:24 12;fill:#e6007a18}
 const $=s=>document.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches; // 有滑鼠的裝置才做視差
+const PAN=matchMedia('(max-width:640px)');                         // 手機：室內場景圖改成左右滑動
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 if(new URLSearchParams(location.search).has('debug'))document.body.classList.add('debug');
 
 let C,W,H,state='intro',busy=false,current=null;
 let LANG='zh';
-function UI_ZH(k){return {tag:'測試版｜不影響正式站',gatePh:'Placeholder：大門正面 3D 場景製作中（目前以地圖大門局部代替）',enter:'進入地圖',navMap:'地圖',navTour:'學院導覽',navClub:'放課後女僕研究社',navVault:'投資人',back:'← 回到地圖',boardStart:'開始導覽',boardTimePre:'預估時間 ',quickTour:'學院導覽',skip:'略過',roomSoon:'預計放置的內容',roomPh:'Placeholder：室內場景製作中',roomNote:'內容皆為示意，待定稿',blkMood:'氛圍',blkTodo:'在這裡可以做什麼',blkFeatures:'空間特徵',blkRules:'開放與守則',blkRumor:'學院傳聞',tourRole:'學院導覽 · GUIDED TOUR',tourH1:'跟著導覽走一圈',tourLead:'導覽模式會沿用舊版網站的運鏡，依序飛過六棟建築。',tourPh:'Placeholder：導覽模式製作中，場景圖待重製',tourStops:'停靠順序：',mapError:'地圖圖檔載入失敗（Placeholder）',xiaoxiAlt:'角色立繪（名字待定）'}[k]}
+const setState=s=>{state=s;document.body.dataset.state=s};
+const hid=()=>location.hash.replace(/^#\/?/,'');   // 網址 # 後面的 id；#canteen 與 #/canteen 都接受
+function UI_ZH(k){return {tag:'測試版｜不影響正式站',gatePh:'Placeholder：大門正面 3D 場景製作中（目前以地圖大門局部代替）',gateFallback:'大門圖片沒有載入成功，先以地圖上的大門代替',enter:'進入地圖',navMap:'地圖',navTour:'學院導覽',navClub:'放課後女僕研究社',navVault:'投資人',back:'← 回到地圖',boardStart:'開始導覽',boardTimePre:'預估時間 ',quickTour:'學院導覽',skip:'略過',roomSoon:'預計放置的內容',roomPh:'Placeholder：室內場景製作中',roomNote:'內容皆為示意，待定稿',panHint:'← 左右滑動看全景 →',blkMood:'氛圍',blkTodo:'在這裡可以做什麼',blkFeatures:'空間特徵',blkRules:'開放與守則',blkRumor:'學院傳聞',tourRole:'學院導覽 · GUIDED TOUR',tourH1:'跟著導覽走一圈',tourLead:'導覽模式會沿用舊版網站的運鏡，依序飛過六棟建築。',tourPh:'Placeholder：導覽模式製作中，場景圖待重製',tourStops:'停靠順序：',mapError:'地圖圖檔載入失敗（Placeholder）',xiaoxiAlt:'角色立繪（名字待定）'}[k]}
 function L10N(){return (C&&C.i18n&&C.i18n[LANG])||null}
 function ui(k){const t=L10N();return (t&&t.ui&&t.ui[k])||UI_ZH(k)}
 function loc(b){const t=L10N(),tr=t&&t.buildings&&t.buildings[b.id];
@@ -212,14 +262,14 @@ function locIntro(){const t=L10N(),tr=t&&t.intro;return {lines:(tr&&tr.lines)||C
 function applyLang(l){
   LANG=l;store.set('sa_lang',l);
   document.documentElement.lang=l==='zh'?'zh-Hant-TW':l;
-  $('#tagLine').textContent=ui('tag');$('#gatePh').textContent=ui('gatePh');$('#enter').textContent=ui('enter');
+  $('#tagLine').textContent=ui('tag');$('#gatePh').textContent=ui('gateFallback');$('#enter').textContent=ui('enter');
   document.querySelector('#nav [data-go="map"]').textContent=ui('navMap');
   document.querySelector('#nav [data-go="tour"]').textContent=ui('navTour');
   document.querySelector('#nav [data-go="club"]').textContent=ui('navClub');
   document.querySelector('#nav [data-go="vault"]').textContent=ui('navVault');
   $('#back').textContent=ui('back');$('#boardStart').textContent=ui('boardStart');const sk=$('#skip');if(sk)sk.textContent=ui('skip');
   document.querySelectorAll('.lang [data-lang]').forEach(x=>x.setAttribute('aria-current',x.dataset.lang===l));
-  document.querySelectorAll('.plate').forEach(g=>{const b=findB(g.dataset.id);if(!b)return;const lb=loc(b);g.querySelector('.zh').textContent=lb.name;g.querySelector('.ef').textContent=lb.sub});
+  document.querySelectorAll('.plate').forEach(g=>{const b=findB(g.dataset.id);if(b)g.querySelector('.zh').textContent=loc(b).name});sizePlates();
   document.querySelectorAll('.hot').forEach(x=>{const b=findB(x.dataset.id);if(b)x.setAttribute('aria-label',`${loc(b).name} ${b.en||''}`)});
   $('#quick').innerHTML=`<button class="tour" data-go="tour">${esc(ui('quickTour'))}</button>`+C.buildings.map(b=>`<button data-go="${esc(b.id)}">${esc(loc(b).name)}</button>`).join('');
   const tt=locTour();$('#boardTitle').textContent=tt.title;$('#boardTime').textContent=ui('boardTimePre')+tt.time;
@@ -248,13 +298,15 @@ function tweenVB(to,dur,ease){
   return gsap.to(o,{t:1,duration:dur,ease:ease||'power2.inOut',onUpdate(){setVB(from.map((f,i)=>f+(to[i]-f)*o.t))}});
 }
 
+const PLATE_H=176; // 名牌高度（地圖座標）
 function init(cfg){
-  C=cfg;W=C.map.width;H=C.map.height;LANG=store.get('sa_lang')||'zh';
+  C=cfg;W=C.map.width;H=C.map.height;LANG=store.get('sa_lang')||'zh';setState('intro');
   const img=$('#mapimg');
   const hi=innerWidth*devicePixelRatio>2600;
   img.setAttribute('href',hi?C.map.srcLarge:C.map.src);
   img.addEventListener('error',()=>{img.remove();const t=document.createElementNS(NS,'text');t.setAttribute('x',W/2);t.setAttribute('y',H/2);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','90');t.textContent=ui('mapError');svg.prepend(t)});
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  buildFrame();
 
   // 熱區與名牌
   const all=[...C.buildings,C.fountain];
@@ -268,11 +320,10 @@ function init(cfg){
     el.addEventListener('click',()=>go(b.id));
     el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(b.id)}});
     $('#hots').append(el);
-    const g=document.createElementNS(NS,'g');g.setAttribute('class','plate');g.dataset.id=b.id;
-    const cx=Math.max(240,Math.min(W-240,b._box.x+b._box.w/2));
-    const ry=b._box.y-190>=H*.16?b._box.y-190:Math.min(b._box.y+b._box.h+40,H-148);
-    const lb=loc(b);
-    g.innerHTML=`<rect x="${cx-230}" y="${ry}" width="460" height="140" rx="14"/><text class="zh" x="${cx}" y="${ry+75}" text-anchor="middle">${esc(lb.name)}</text><text class="ef" x="${cx}" y="${ry+118}" text-anchor="middle">${esc(lb.sub)}</text>`;
+    // 名牌：放在建築上方，上方放不下就放下方；寬度依文字長度決定（sizePlates）
+    const g=document.createElementNS(NS,'g');g.setAttribute('class','plate');g.dataset.id=b.id;g.dataset.cx=b._box.x+b._box.w/2;
+    const ry=b._box.y-PLATE_H-50>=H*.16?b._box.y-PLATE_H-50:Math.min(b._box.y+b._box.h+40,H-PLATE_H-20);
+    g.innerHTML=`<rect class="sh" y="${ry+12}" height="${PLATE_H}" rx="20"/><rect class="bg" y="${ry}" height="${PLATE_H}" rx="20"/><text class="zh" y="${ry+PLATE_H/2}" text-anchor="middle" dominant-baseline="central">${esc(loc(b).name)}</text>`;
     $('#plates').append(g);
   });
   $('#quick').innerHTML=`<button class="tour" data-go="tour">${esc(ui('quickTour'))}</button>`+C.buildings.map(b=>`<button data-go="${esc(b.id)}">${esc(loc(b).name)}</button>`).join('');
@@ -283,14 +334,67 @@ function init(cfg){
   addEventListener('keydown',e=>{if(e.key==='Escape'&&state==='building')go('map')});
   document.querySelectorAll('.lang [data-lang]').forEach(x=>x.addEventListener('click',()=>applyLang(x.dataset.lang)));
   addEventListener('hashchange',route);
-  addEventListener('resize',()=>{if(state==='map')setVB(FULL());else if(state==='gate')setVB(gateBox())});
+  addEventListener('resize',()=>{if(state==='map')setVB(FULL());else if(state==='gate'&&!G.opening)setVB(gateBox());gateLayout();Petals.fit()});
   ambient();
   applyLang(LANG);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sizePlates); // 字體載完後名牌寬度再量一次
 
-  const h=location.hash.slice(1);
-  if(h){$('#intro').remove();state='map';setVB(FULL());showMapUI(true);route()}
-  else if(store.get('sa_intro_seen')){$('#intro').remove();toGate()}
-  else playIntro();
+  const h=hid();
+  if(h){$('#intro').remove();setState('map');setVB(FULL());showMapUI(true);route()} // 網址帶 id：跳過先導動畫與大門
+  else{
+    gateLoad();
+    if(store.get('sa_intro_seen')){$('#intro').remove();toGate()}
+    else playIntro();
+  }
+}
+
+// 名牌寬度跟著文字長度走，並且不超出地圖左右邊
+function sizePlates(){
+  document.querySelectorAll('.plate').forEach(g=>{
+    const t=g.querySelector('.zh');let tw=0;try{tw=t.getComputedTextLength()}catch(e){}
+    if(!tw)tw=[...t.textContent].reduce((n,ch)=>n+(ch.charCodeAt(0)>255?112:62),0);
+    const w=Math.max(300,tw+120),x=Math.max(24,Math.min(W-w-24,+g.dataset.cx-w/2));
+    g.querySelectorAll('rect').forEach((r,i)=>{r.setAttribute('x',x+(i?0:12));r.setAttribute('width',w)});
+    t.setAttribute('x',x+w/2);
+  });
+}
+
+// 木頭舞台框：畫在地圖四周（地圖座標以外），視窗比地圖寬時左右露出立柱與木板牆，比地圖窄時上下露出橫樑
+function buildFrame(){
+  const g=$('#frame'),FW=5200,FH=6200,POST=200,PW=236;
+  const R=(x,y,w,h,f,o)=>{const r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('fill',f);if(o)r.setAttribute('opacity',o);g.append(r)};
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  [-1,1].forEach(sd=>{ // 左、右
+    const X=(a,w)=>sd<0?-a-w:W+a; // a＝離地圖邊緣的距離
+    R(X(0,FW),-FH,FW,H+2*FH,'#a8794a');
+    for(let i=0;POST+i*PW<FW;i++){
+      const a=POST+i*PW;
+      if(i%3===1)R(X(a,PW),-FH,PW,H+2*FH,'#a17243');else if(i%3===2)R(X(a,PW),-FH,PW,H+2*FH,'#ae8050');
+      for(let k=0;k<3;k++){const gx=a+34+rnd()*(PW-75),gy=-200+rnd()*(H-900),gh=420+rnd()*1300;R(X(gx,7),gy,7,gh,k%2?'#b98a57':'#946a3e',.7)} // 木紋
+      R(X(a,9),-FH,9,H+2*FH,'#845b35'); // 板縫
+    }
+    R(X(POST,FW-POST),0,FW-POST,150,'#8a5f38');R(X(POST,FW-POST),138,FW-POST,12,'#6b4a2b');     // 上緣飾板
+    R(X(POST,FW-POST),H-200,FW-POST,200,'#8a5f38');R(X(POST,FW-POST),H-200,FW-POST,12,'#6b4a2b'); // 踢腳板
+    // 台口立柱（貼著地圖邊緣）
+    R(X(0,POST),-FH,POST,H+2*FH,'#8f6238');
+    R(X(POST-12,12),-FH,12,H+2*FH,'#4d331c');
+    R(X(118,28),-FH,28,H+2*FH,'#b98a57');R(X(54,30),-FH,30,H+2*FH,'#7a5230');
+    R(X(22,12),-FH,12,H+2*FH,'#D2A64A');R(X(0,14),-FH,14,H+2*FH,'#4d331c');
+    R(sd<0?0:W-26,0,26,H,'#22295a',.16); // 立柱落在地圖上的影子
+  });
+  [-1,1].forEach(sd=>{ // 上、下
+    const Y=(a,h)=>sd<0?-a-h:H+a,x=-FW,w=W+2*FW;
+    R(x,Y(0,FH),w,FH,'#a8794a');
+    for(let i=0;POST+i*PW<FH;i++){
+      const a=POST+i*PW;
+      if(i%3===1)R(x,Y(a,PW),w,PW,'#a17243');else if(i%3===2)R(x,Y(a,PW),w,PW,'#ae8050');
+      R(x,Y(a,9),w,9,'#845b35');
+    }
+    R(x,Y(0,POST),w,POST,'#8f6238');
+    R(x,Y(POST-12,12),w,12,'#4d331c');
+    R(x,Y(118,28),w,28,'#b98a57');R(x,Y(54,30),w,30,'#7a5230');
+    R(x,Y(22,12),w,12,'#D2A64A');R(x,Y(0,14),w,14,'#4d331c');
+  });
 }
 
 function hover(id,on){
@@ -298,6 +402,7 @@ function hover(id,on){
   document.querySelectorAll('.plate').forEach(p=>p.classList.toggle('on',on&&p.dataset.id===id));
   document.querySelectorAll('.hot').forEach(p=>p.classList.toggle('on',on&&p.dataset.id===id));
   const b=find(id);
+  if(on&&b)preloadScene(b); // 滑鼠移到建築上就先載入那間的場景圖
   if(on&&b){$('#dim').setAttribute('d',`M0 0H${W}V${H}H0Z M`+b._p.map(a=>a.join(' ')).join(' L')+'Z');$('#dim').style.opacity=.18}
   else $('#dim').style.opacity=0;
 }
@@ -323,23 +428,145 @@ function playIntro(){
     .call(end);
 }
 
-/* 大門（Placeholder：以地圖的大門局部代替 3D 場景） */
+/* 大門：分層圖片（背景 → 左右門片 → 櫻花瓣 → 按鈕）。
+   圖片、門片位置與門軸、轉場參數都在 data/site.js 的 gate；三張圖有任何一張沒載到，就退回「地圖大門局部＋按鈕」。 */
+const G={ok:false,failed:false,opening:false,tl:null,t0:0,s:1};
+function gateAnim(){return Object.assign({button:.3,open:[.3,1.4],angle:75,rebound:3,push:[1,2.2],zoom:2.5,blur:3,fade:[2,2.5],glow:.7,mapOut:1.6,perspective:1500,petals:12},(C.gate&&C.gate.anim)||{})}
 function gateBox(){const[gx,gy]=C.map.gate;return fitBox({x:gx/100*W-260,y:gy/100*H-220,w:520,h:420},1.6)}
-function toGate(){state='gate';setVB(gateBox());$('#board').style.display='none';$('#quick').style.visibility='hidden';$('#gate').hidden=false;$('#enter').focus();$('#enter').onclick=openGate}
+function gateLoad(){
+  const g=C.gate;
+  if(!g||!g.src||!g.leaves||!g.leaves.l||!g.leaves.r){gateFail();return}
+  // 三張圖直接載進畫面上的 <img>，全部載好才把大門場景亮出來
+  const imgs=[[$('#gateBg'),g.src],[$('.gleaf.l img'),g.leaves.l.src],[$('.gleaf.r img'),g.leaves.r.src]];let left=imgs.length;
+  imgs.forEach(([im,u])=>{im.onload=()=>{if(!--left&&!G.failed)gateReady()};im.onerror=gateFail;im.src=u});
+}
+function gateFail(){ // 退回暫代做法：地圖大門局部＋按鈕
+  if(G.failed)return;G.failed=true;G.ok=false;
+  const gate=$('#gate');gate.classList.remove('ready');gate.classList.add('fallback');Petals.stop();
+}
+function gateReady(){
+  const g=C.gate;
+  ['l','r'].forEach(k=>{
+    const L=g.leaves[k],el=$('.gleaf.'+k),sh=el.querySelector('i');
+    el.style.cssText=`left:${L.x}px;top:${L.y}px;width:${L.w}px;height:${L.h}px;transform-origin:${L.hinge-L.x}px 50%`; // 以門軸為旋轉中心
+    if(location.protocol==='file:')sh.style.display='none';             // 直接開本機檔案時瀏覽器不准用圖片當遮罩，光澤就不顯示
+    else sh.style.webkitMaskImage=sh.style.maskImage=`url("${L.src}")`; // 光澤只落在門片上
+  });
+  G.ok=true;$('#gate').classList.add('ready');gateLayout();
+  if(state==='gate'&&!busy)gateShow();
+}
+function gateLayout(){ // 桌機：cover 填滿、大門置中；直式螢幕：縮到兩根門柱都入鏡，上面補天空、下面補路面
+  if(!G.ok)return;
+  const g=C.gate,IW=g.width,IH=g.height,vw=innerWidth,vh=innerHeight;
+  const safe=(g.safe[1]-g.safe[0])/100*IW,fx=g.focus[0]/100*IW,fy=g.focus[1]/100*IH;
+  const s=Math.min(Math.max((vw+16)/IW,(vh+16)/IH),vw/safe);
+  const tall=IH*s<vh;
+  const tx=Math.max(vw-IW*s,Math.min(0,vw/2-fx*s));
+  const ty=tall?Math.round(vh*.53-fy*s):Math.max(vh-IH*s,Math.min(0,vh*.56-fy*s));
+  const ox=tx+fx*s,oy=ty+fy*s; // 門洞中心在畫面上的位置（鏡頭推進的原點）
+  G.s=s;
+  const world=$('#gateWorld'),bg=$('#gateBg'),lv=$('#gateLeaves'),sc=$('#gateScene');
+  world.style.width=bg.style.width=lv.style.width=IW+'px';world.style.height=bg.style.height=lv.style.height=IH+'px';
+  world.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+  lv.style.perspective=gateAnim().perspective+'px';lv.style.perspectiveOrigin=`${fx}px ${fy}px`;
+  $('#gateCam').style.transformOrigin=`${ox}px ${oy}px`;
+  if(tall){
+    const sky=g.sky||['#5a9bf8','#68a6fc'],road=g.road||['#877788','#7b6c7e'],ih=IH*s,mid=Math.round(ty+ih/2);
+    sc.style.background=`linear-gradient(to bottom,${sky[0]} 0,${sky[1]} ${Math.round(ty+ih*.05)}px,${sky[1]} ${mid}px,${road[0]} ${mid}px,${road[0]} ${Math.round(ty+ih*.97)}px,${road[1]} 100%)`;
+    bg.style.webkitMaskImage=bg.style.maskImage='linear-gradient(to bottom,#0000 0,#000 7%,#000 95%,#0000 100%)'; // 圖片上下緣淡出，接到補上的天空與路面
+  }else{sc.style.background='';bg.style.webkitMaskImage=bg.style.maskImage=''}
+  $('#gateGlow').style.background=`radial-gradient(circle at ${ox}px ${oy}px,#fff 0,#fffaf0 16%,#fff9 38%,#fff0 70%)`;
+}
+function gateShow(){
+  gsap.to('#gateScene',{opacity:1,duration:RM?.01:.45,ease:'power1.out'});
+  if(!RM){Petals.start(gateAnim().petals);gateParallax(true)} // 待機動態：櫻花瓣、滑鼠視差（門片光澤是 CSS 動畫）
+}
+function gateHide(){$('#gate').hidden=true;Petals.stop();gateParallax(false)}
+function toGate(){
+  setState('gate');setVB(gateBox());$('#board').style.display='none';$('#quick').style.visibility='hidden';$('#gate').hidden=false;$('#enter').focus();$('#enter').onclick=openGate;
+  if(G.ok){gateLayout();gateShow()}
+}
+let gpx=null;
+function gateParallax(on){ // 滑鼠移動時背景與門片各移幾 px
+  if(!FINE||RM)return;
+  if(on&&!gpx){
+    const o={duration:.9,ease:'power2.out'},bg=$('#gateBg'),lv=$('#gateLeaves');
+    const q=[gsap.quickTo(bg,'x',o),gsap.quickTo(bg,'y',o),gsap.quickTo(lv,'x',o),gsap.quickTo(lv,'y',o)];
+    gpx=e=>{if(state!=='gate'||G.opening)return;const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5,k=1/G.s;q[0](-nx*8*k);q[1](-ny*5*k);q[2](-nx*13*k);q[3](-ny*8*k)};
+    addEventListener('pointermove',gpx,{passive:true});
+  }else if(!on&&gpx){removeEventListener('pointermove',gpx);gpx=null}
+}
 function openGate(){
-  if(busy)return;busy=true;$('#gate').hidden=true;
+  if(busy)return;
+  if(!G.ok)return openGateFallback();
+  busy=true;G.opening=true;gateParallax(false);
+  const A=gateAnim(),[gx,gy]=C.map.gate,L=$('.gleaf.l'),Rf=$('.gleaf.r');
+  const dOpen=A.open[1]-A.open[0],d1=dOpen*.8,d2=dOpen*.2,dPush=A.push[1]-A.push[0],dFade=A.fade[1]-A.fade[0];
+  setVB(fitBox({x:gx/100*W-80,y:gy/100*H-200,w:160,h:140},1)); // 大門底下的地圖先停在門口近景（沿用原本 openGate 推近的範圍）
+  const tl=G.tl=gsap.timeline({onComplete:gateDone});
+  tl.to('#enter',{scale:.8,opacity:0,duration:A.button,ease:'power2.in'},0)                 // 按鈕縮小淡出
+    .to(L,{rotationY:A.angle+A.rebound,duration:d1,ease:'power2.inOut'},A.open[0])          // 兩扇門向內打開，開到底多轉一點
+    .to(L,{rotationY:A.angle,duration:d2,ease:'sine.inOut'},A.open[0]+d1)                   // 再輕輕彈回
+    .to(Rf,{rotationY:-(A.angle+A.rebound),duration:d1,ease:'power2.inOut'},A.open[0]+.05)
+    .to(Rf,{rotationY:-A.angle,duration:d2,ease:'sine.inOut'},A.open[0]+.05+d1)
+    .fromTo('.gleaf img',{filter:'brightness(1)'},{filter:'brightness(.8)',duration:dOpen,ease:'power1.in',immediateRender:false},A.open[0]) // 門片轉向深處時稍微變暗
+    .to('#gateCam',{scale:A.zoom,duration:dPush,ease:'power2.in'},A.push[0])                // 鏡頭以門洞中心為原點推進
+    .to('#petals',{opacity:0,duration:.5},A.push[0])
+    .to('#gateGlow',{opacity:A.glow,duration:Math.max(.15,dFade*.5),ease:'power1.in'},A.fade[0]-.05) // 很短的亮光過場
+    .to('#gateScene',{opacity:0,duration:dFade,ease:'power1.inOut'},A.fade[0])              // 交叉淡入地圖門口近景
+    .to('#gateGlow',{opacity:0,duration:.45,ease:'power1.out'},A.fade[0]+dFade*.5+.05)
+    .add(tweenVB(FULL(),A.mapOut,'power3.out'),A.fade[1]);                                  // 接回地圖拉遠到全圖
+  if(A.blur>0)tl.to('#gateBg',{filter:`blur(${A.blur}px)`,duration:dPush,ease:'power1.in'},A.push[0]);
+  // 轉場中鎖住其他操作（busy），但點畫面任何地方或按 Esc／Enter／空白鍵可以略過，直接到地圖全圖
+  G.t0=performance.now();addEventListener('click',gateSkip,true);addEventListener('keydown',gateSkip,true);
+}
+function gateSkip(e){
+  if(!G.opening||performance.now()-G.t0<250)return;
+  if(e.type==='keydown'&&(e.repeat||!['Escape','Enter',' '].includes(e.key)))return;
+  e.preventDefault();e.stopPropagation();
+  if(G.tl)G.tl.kill();setVB(FULL());gateDone();
+}
+function gateDone(){
+  removeEventListener('click',gateSkip,true);removeEventListener('keydown',gateSkip,true);
+  G.opening=false;G.tl=null;gateHide();
+  busy=false;setState('map');showMapUI(true);if(hid()!=='map')location.hash='map';else settle();
+}
+function openGateFallback(){ // 圖片沒載到時的暫代轉場：地圖從門口推近再拉遠
+  busy=true;$('#gate').hidden=true;
   const[gx,gy]=C.map.gate;
-  gsap.timeline({onComplete(){busy=false;state='map';showMapUI(true);if(location.hash.slice(1)!=='map')location.hash='map';else settle()}})
+  gsap.timeline({onComplete(){busy=false;setState('map');showMapUI(true);if(hid()!=='map')location.hash='map';else settle()}})
     .add(tweenVB(fitBox({x:gx/100*W-80,y:gy/100*H-200,w:160,h:140},1),.7,'power2.in'))
     .add(tweenVB(FULL(),1.6,'power3.out'));
 }
 function showMapUI(on){$('#board').style.display=on?'':'none';$('#quick').style.visibility=on?'visible':'hidden';$('#back').style.display=on?'none':'inline-flex'}
 
+// 大門前景：少量、慢慢飄落的櫻花瓣（canvas）
+const Petals=(()=>{
+  const COL=['#F4B3C8','#F9CADB','#FCE0EA','#F29FBB'];let cv,ctx,ps=[],raf=0,last=0,w=0,h=0;
+  const fit=()=>{const d=Math.min(devicePixelRatio||1,2);w=cv.clientWidth;h=cv.clientHeight;cv.width=Math.round(w*d);cv.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)};
+  const born=(p,first)=>{p.x=(Math.random()*1.2-.15)*w;p.y=first?Math.random()*h:-20-Math.random()*80;p.r=5+Math.random()*5;p.vy=16+Math.random()*20;p.vx=6+Math.random()*12;p.a=Math.random()*6.28;p.va=(.3+Math.random()*.7)*(Math.random()<.5?-1:1);p.t=Math.random()*6.28;p.c=COL[Math.random()*COL.length|0]};
+  function tick(now){
+    raf=requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000||0);last=now;
+    ctx.clearRect(0,0,w,h);
+    for(const p of ps){
+      p.t+=dt;p.y+=p.vy*dt;p.x+=(p.vx+Math.sin(p.t*1.3)*14)*dt;p.a+=p.va*dt;
+      if(p.y>h+20||p.x>w+30)born(p,false);
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.scale(1,.55+.45*Math.cos(p.t*1.7));
+      ctx.fillStyle=p.c;ctx.beginPath();ctx.moveTo(0,-p.r);ctx.bezierCurveTo(p.r*.9,-p.r*.6,p.r*.7,p.r*.7,0,p.r);ctx.bezierCurveTo(-p.r*.7,p.r*.7,-p.r*.9,-p.r*.6,0,-p.r);ctx.fill();ctx.restore();
+    }
+  }
+  return{
+    start(n){cv=$('#petals');if(!cv||raf)return;ctx=cv.getContext('2d');fit();n=innerWidth<=820?Math.ceil(n/2):n;ps=Array.from({length:n},()=>{const p={};born(p,true);return p});last=performance.now();raf=requestAnimationFrame(tick)},
+    stop(){cancelAnimationFrame(raf);raf=0},
+    fit(){if(raf)fit()}
+  };
+})();
+
 /* 路由：轉場中鎖住，結束後若網址已改變再補跑一次 */
-function settle(){const id=location.hash.slice(1)||'map';const now=state==='building'?current:state;if(id!==now&&!(state==='gate'))route()}
-function go(id){if(busy)return;if(location.hash.slice(1)===id)route();else location.hash=id}
+function settle(){const id=hid()||'map';const now=state==='building'?current:state;if(id!==now&&!(state==='gate'))route()}
+function go(id){if(busy)return;if(hid()===id)route();else location.hash=id}
 function route(){
-  const id=location.hash.slice(1)||'map';
+  const id=hid()||'map';
   document.querySelectorAll('#nav [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id));
   if(state==='intro'||state==='gate'){if(id==='map')return;}
   if(id==='map')return leave();
@@ -348,11 +575,12 @@ function route(){
 }
 function enter(b){
   if(busy)return;busy=true;
-  if(b.scene)new Image().src=b.scene.src; // 鏡頭推近的同時先載入室內場景圖
-  const show=()=>{renderRoom(b);state='building';current=b.id;busy=false;showMapUI(false);settle()};
+  if(state==='gate')gateHide(); // 在大門畫面直接點上方選單進建築
+  preloadScene(b); // 鏡頭推近的同時先載入室內場景圖
+  const show=()=>{renderRoom(b);setState('building');current=b.id;busy=false;showMapUI(false);settle()};
   if(state==='building'){ // 室內直接換到另一間
     gsap.timeline().to('#room',{opacity:0,duration:.25}).call(()=>{$('#room').style.display='none'}).add(tweenVB(fitBox(b._box,1.25),.8,'power2.inOut')).call(show);return}
-  hover(b.id,false);state='moving';$('#board').style.display='none';
+  hover(b.id,false);setState('moving');$('#board').style.display='none';
   const sel=$(`.hot[data-id="${b.id}"]`);sel&&sel.classList.add('on');
   $('#dim').setAttribute('d',`M0 0H${W}V${H}H0Z M`+b._p.map(a=>a.join(' ')).join(' L')+'Z');
   gsap.timeline()
@@ -364,13 +592,37 @@ function enter(b){
 function leave(){
   if(state!=='building'){if(state==='map')setVB(FULL());return}
   if(busy)return;busy=true;const b=find(current);
-  gsap.timeline({onComplete(){busy=false;state='map';showMapUI(true);
+  gsap.timeline({onComplete(){busy=false;setState('map');showMapUI(true);
       const s=$(`.hot[data-id="${b.id}"]`);s&&s.classList.add('on');setTimeout(()=>s&&s.classList.remove('on'),1000);settle()}})
     .to('#room',{opacity:0,duration:RM?.01:.35})
     .call(()=>{$('#room').style.display='none';showMapUI(false);$('#back').style.display='none'})
     .add(tweenVB(fitBox(b._box,1.25),.01))
     .add(tweenVB(FULL(),1.1,'power2.out'))
     .to('#dim',{opacity:0,duration:.4},'-=.6');
+}
+
+/* 室內場景圖：路徑在 data/site.js 各建築的 scene（src 手機用、srcLarge 桌機用） */
+function sceneSrc(b){const s=b.scene;return !s?'':(innerWidth>820&&s.srcLarge)?s.srcLarge:s.src}
+const preloaded={};
+function preloadScene(b){const u=sceneSrc(b);if(!u||preloaded[u])return;const im=new Image();im.decoding='async';im.src=u;preloaded[u]=im}
+function phScene(b,extra){return `<div class="scene"><div><div class="ef">${esc(b.en||'')}</div><p><span class="ph">${esc(ui('roomPh'))}</span></p>${extra||''}</div></div>`} // 斜紋暫代框
+function setupScene(b){
+  const fig=$('#sceneFig'),img=$('#sceneImg'),hint=$('#panHint');if(!fig||!img)return;
+  const fail=()=>{fig.outerHTML=phScene(b);if(hint)hint.remove()}; // 圖片載入失敗：退回斜紋暫代框
+  if(img.complete&&!img.naturalWidth){fail();return}
+  img.addEventListener('error',fail,{once:true});
+  // 進場：0.5 秒淡入，同時從 1.04 倍縮回 1 倍（等圖片載好才開始）
+  const show=()=>gsap.fromTo(img,{opacity:0,scale:1.04},{opacity:1,scale:1,duration:RM?.01:.5,ease:'power2.out'});
+  if(img.complete)show();else{gsap.set(img,{opacity:0});img.addEventListener('load',show,{once:true})}
+  if(PAN.matches){ // 手機：左右滑動平移，預設停在中央；滑過一次後提示隱藏
+    const mid=Math.max(0,(img.offsetWidth-fig.clientWidth)/2);fig.scrollLeft=mid;
+    if(store.get('sa_pan_seen'))hint.classList.add('gone');
+    else fig.addEventListener('scroll',function f(){if(Math.abs(fig.scrollLeft-mid)>12){hint.classList.add('gone');store.set('sa_pan_seen','1');fig.removeEventListener('scroll',f)}},{passive:true});
+  }else if(FINE&&!RM){ // 桌機：滑鼠在場景圖上移動時有極輕微的視差
+    const o={duration:.6,ease:'power3.out'},qx=gsap.quickTo(img,'x',o),qy=gsap.quickTo(img,'y',o);
+    fig.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=fig.getBoundingClientRect();qx(-((e.clientX-r.left)/r.width-.5)*10);qy(-((e.clientY-r.top)/r.height-.5)*6)});
+    fig.addEventListener('pointerleave',()=>{qx(0);qy(0)});
+  }
 }
 // 室內內容區塊：[site.js 的 room 鍵, 標題的 ui 鍵, 額外 class, 是否為清單]
 const ROOM_BLOCKS=[['mood','blkMood','span-2'],['todo','blkTodo',''],['features','blkFeatures','',true],['rules','blkRules',''],['rumor','blkRumor','egg']];
@@ -391,16 +643,17 @@ function renderRoom(b){
     :`<article class="bld" data-building-id="${esc(b.id)}">
       <p class="ef">${esc(lb.sub)}</p><p class="role">${esc(lb.role)}</p><h1>${esc(lb.name)}</h1><p class="lead">${esc(lb.lead)}</p>
       ${b.scene
-        ?`<figure class="scene pic"><img src="${esc(b.scene.src)}" alt="${esc(lb.alt)}" width="${+b.scene.width||1600}" height="${+b.scene.height||900}" decoding="async"></figure>`
-        :`<div class="scene"><div><div class="ef">${esc(b.en)}</div><p><span class="ph">${esc(ui('roomPh'))}</span></p>${xiaoxi}</div></div>`}
+        ?`<figure class="scene pic" id="sceneFig"><img id="sceneImg" src="${esc(sceneSrc(b))}" alt="${esc(lb.alt)}" width="${+b.scene.width||1600}" height="${+b.scene.height||900}" decoding="async" draggable="false"></figure><p class="pan-hint" id="panHint" aria-hidden="true">${esc(ui('panHint'))}</p>`
+        :phScene(b,xiaoxi)}
       ${(blocks||cast)?`<div class="grid">${blocks}${cast}</div>`:''}
       <p class="planned-label">${esc(ui('roomSoon'))}</p><ul class="planned">${lb.planned.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-      ${R?'':`<p><span class="ph">${esc(ui('roomNote'))}</span></p>`}
+      <p><span class="ph">${esc(ui('roomNote'))}</span></p>
       </article>`;
   $('#roomBody').innerHTML=body;
   const r=$('#room');r.style.display='block';r.scrollTop=0;
   gsap.fromTo(r,{opacity:0},{opacity:1,duration:RM?.01:.45});
   gsap.fromTo('#room .flash',{opacity:1},{opacity:0,duration:RM?.01:.8,ease:'power2.out'});
+  setupScene(b);
   $('#back').style.display='inline-flex';$('#back').focus();
 }
 
