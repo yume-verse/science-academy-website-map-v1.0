@@ -214,7 +214,7 @@ window.SITE_CONFIG = {
         ],
         "todo": [
           "這裡是放課後女僕研究社的第一家店，位於台中市北區博館路88號六樓之3，2026 年 12 月試營運。店舖介紹與營業資訊，都可以在社團教室裡找到。",
-          "來訪有三種放學後可以選：在遠處看著她、坐進她的日常，或走進她的故事。細節與方案以開校公告為準。"
+          "來訪有兩種放學後可以選：在遠處看著她（一般座位），或坐進她的日常（暢飲）。每次入座 90 分鐘，細節以社團教室的公告為準。"
         ],
         "features": [
           "凸窗望向玫瑰園，以及遠處的塔樓",
@@ -516,7 +516,7 @@ window.SITE_CONFIG = {
           ],
           "todo": [
             "This is the first store of the After-School Maid Club, at 6F-3, No. 88 Boguan Rd., North District, Taichung — trial opening in December 2026. Shop details and visitor information are all in the clubroom.",
-            "There are three kinds of after-school visit to choose from: watching her from a distance, taking a seat in her everyday life, or stepping into her story. Details and plans will follow the opening announcement."
+            "There are two kinds of after-school visit to choose from: watching her from a distance (regular seat), or taking a seat in her everyday life (free-flow drinks). Each seating lasts 90 minutes; see the clubroom notices for details."
           ],
           "features": [
             "A bay window looking onto the rose garden and the distant tower",
@@ -791,7 +791,7 @@ window.SITE_CONFIG = {
           ],
           "todo": [
             "ここは放課後メイド研究会の一号店です。台中市北区博館路88号6階之3、2026年12月にプレオープン。店舗紹介と営業情報は、部室の中でご覧いただけます。",
-            "ご来店では、三つの放課後からお選びいただけます。遠くから彼女を見守る、彼女の日常に腰を下ろす、あるいは彼女の物語に足を踏み入れる。詳細とプランは、開校のお知らせに準じます。"
+            "ご来店では、二つの放課後からお選びいただけます。遠くから彼女を見守る（通常席）、または彼女の日常に腰を下ろす（飲み放題）。1回90分、詳しくは部室のお知らせをご覧ください。"
           ],
           "features": [
             "バラ園と遠くの塔を望む出窓",
