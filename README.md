@@ -27,6 +27,6 @@
 
 ## GitHub 上傳版註記
 
-本 repo 為上傳版：6 張圖片已以 Base64 data URI 內嵌進 `index.html` 與 `data/site.js`
+本 repo 為上傳版：12 張圖片已以 Base64 data URI 內嵌（校徽／小希／地圖在 `index.html` 與 `data/site.js`；六張室內場景圖在 `data/images.js`，載入後自動把 `site.js` 裡的圖檔路徑換成內嵌圖）
 （解碼後與原圖檔位元組完全一致），故 repo 內沒有 `assets/img/` 實體圖檔。
 原始分檔版（含獨立圖檔）保留在製作端，要改圖時先改原圖再重新內嵌。
