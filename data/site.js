@@ -46,8 +46,8 @@ window.SITE_CONFIG = {
   "intro": {
     "lines": [
       "以學院為舞台的女僕咖啡品牌",
-      "第一家店：放課後女僕研究社",
-      "餐飲・角色・季節活動，都在這座學院裡"
+      "歡迎主人、大小姐蒞臨參觀",
+      "學院的大門，正為您敞開"
     ],
     "tagline": "放學後，來學院坐坐吧。"
   },
@@ -623,8 +623,8 @@ window.SITE_CONFIG = {
     "intro": {
       "lines": [
         "A maid café brand set in an academy",
-        "The first store: the After-School Maid Research Club",
-        "Food, characters and seasonal events — all in this academy"
+        "Welcome, masters and young ladies",
+        "The academy gates are opening for you"
       ]
     },
     "tour": {
@@ -898,8 +898,8 @@ window.SITE_CONFIG = {
     "intro": {
       "lines": [
         "学院を舞台にしたメイドカフェブランド",
-        "一号店：放課後メイド研究会",
-        "グルメ・キャラクター・季節イベント、すべてはこの学院で"
+        "ご主人様・お嬢様、ようこそ",
+        "学院の門が、あなたのために開きます"
       ]
     },
     "tour": {
