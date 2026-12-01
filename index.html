@@ -207,8 +207,6 @@ const svg=$('#map');
 
 const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 
-if(window.SITE_CONFIG)init(window.SITE_CONFIG);
-else document.body.innerHTML='<p style="padding:40px;font-size:18px">找不到設定檔 data/site.js，請確認它和 index.html 放在同一個資料夾結構裡。</p>';
 
 function pts(b){return b.poly.map(([x,y])=>[x/100*W,y/100*H])}
 function ellipsePts(e){const[cx,cy,rx,ry]=e;return Array.from({length:24},(_,i)=>{const a=i/24*Math.PI*2;return[(cx+rx*Math.cos(a))/100*W,(cy+ry*Math.sin(a))/100*H]})}
@@ -224,7 +222,7 @@ const FULL=()=>[0,0,W,H];
 function setVB(v){svg.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' '))}
 function tweenVB(to,dur,ease){
   const from=svg.getAttribute('viewBox').split(' ').map(Number),o={t:0};
-  return gsap.to(o,{t:1,duration:dur,ease:ease||'power2.inOut',onUpdate(){setVB(from.map((f,i)=>f+(to[i]-f)*o.t))}});
+  return gsap.to(o,{t:1,duration:RM?0.01:dur,ease:ease||'power2.inOut',onUpdate(){setVB(from.map((f,i)=>f+(to[i]-f)*o.t))}});
 }
 
 function init(cfg){
@@ -386,6 +384,10 @@ function ambient(){
   }
 }
 }
+
+// 所有函式與常數宣告完成後才啟動（避免網址帶 # 時出錯）
+if(window.SITE_CONFIG)init(window.SITE_CONFIG);
+else document.body.innerHTML='<p style="padding:40px;font-size:18px">找不到設定檔 data/site.js，請確認它和 index.html 放在同一個資料夾結構裡。</p>';
 </script>
 </body>
 </html>
