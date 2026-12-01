@@ -27,6 +27,6 @@
 
 ## GitHub 上傳版註記
 
-本 repo 為上傳版：21 張圖片已以 Base64 data URI 內嵌（校徽／小希在 `index.html`、地圖在 `data/site.js`；大門與室內場景圖在 `data/images.js`，載入後自動把設定裡的圖檔路徑換成內嵌圖）
+本 repo 為上傳版：33 張圖片與背景音樂已以 Base64 data URI 內嵌（校徽／小希在 `index.html`、地圖在 `data/site.js`、室內互動設定在 `data/rooms.js`；大門與場景圖在 `data/images.js`／`data/images2.js`，載入後自動把設定裡的圖檔路徑換成內嵌圖；背景音樂在 `data/audio.js`／`data/audio2.js`）
 （解碼後與原圖檔位元組完全一致），故 repo 內沒有 `assets/img/` 實體圖檔。
 原始分檔版（含獨立圖檔）保留在製作端，要改圖時先改原圖再重新內嵌。
