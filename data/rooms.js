@@ -18,7 +18,7 @@
 // 【待填】＝正式資料尚未提供，請勿自行填寫數字、地址、價格。
 window.SITE_ROOMS = {
   // 一棟有多個房間時，房間的順序（會顯示成上方的分頁）
-  buildings: { vault: ['vault', 'admission', 'discipline', 'news'] },
+  buildings: { vault: ['admission', 'vault', 'discipline', 'news'] },
 
   ui: {
     hint: { zh: '點點看房間裡發光的地方', en: 'Tap the glowing spots in the room', ja: '部屋の光っているところをタップしてみてね' },
@@ -33,8 +33,10 @@ window.SITE_ROOMS = {
     submit: { zh: '投出報名表', en: 'Submit application', ja: '応募用紙を投函する' },
     formOff: { zh: '表單尚未開放：按下送出不會傳出任何資料。', en: 'This form is not open yet. Nothing will be sent.', ja: 'フォームはまだ受付前です。送信してもデータは送られません。' },
     formMissing: { zh: '請填寫標有 * 的欄位，並勾選年滿 18 歲。', en: 'Please fill in the fields marked * and confirm you are 18 or older.', ja: '＊の項目を入力し、18歳以上であることにチェックしてください。' },
-    igOpen: { zh: '前往學院 Instagram（準備中）', en: 'Open our Instagram (coming soon)', ja: '学院の Instagram へ（準備中）' },
-    igNote: { zh: '正式上線後，照片牆會自動顯示 IG 最新九則貼文。', en: 'Once live, this wall will show our nine latest Instagram posts.', ja: '公開後は、Instagram の最新9件が自動で表示されます。' },
+    igOpen: { zh: '前往學院 Instagram', en: 'Open our Instagram', ja: '学院の Instagram へ' },
+    igNote: { zh: '照片牆是精選示意，最新貼文請到學院 Instagram 看。', en: 'The wall shows selected posts — see our Instagram for the latest.', ja: '写真ボードはセレクト表示です。最新投稿は Instagram でどうぞ。' },
+    pwAsk: { zh: '請輸入下載密碼', en: 'Enter the download password', ja: 'ダウンロードのパスワードを入力してください' },
+    pwBad: { zh: '密碼不正確', en: 'Incorrect password', ja: 'パスワードが違います' },
     go: { zh: '前往', en: 'Go to', ja: '移動：' },
     pickMonth: { zh: '選一個月份', en: 'Pick a month', ja: '月を選んでね' },
     maidName: { zh: '小希', en: 'Xiaoxi', ja: 'シャオシー' },
@@ -56,32 +58,23 @@ window.SITE_ROOMS = {
             tabs: [
               { label: { zh: '公司簡介', en: 'Company', ja: '会社概要' },
                 body: [{ zh: '希恩絲學院是以「學院」為世界觀的女僕咖啡品牌，第一家店為「放課後女僕研究社」。', en: 'Science Academy is a maid café brand set in an academy world. Our first shop is the After-School Maid Club.', ja: '希恩絲学院は「学院」を世界観にしたメイドカフェブランドです。一号店は「放課後メイド研究会」。' }],
-                list: [{ zh: '公司名稱：夢次元股份有限公司', en: 'Company name: Yume Verse Co., Ltd.', ja: '会社名：夢次元株式会社' }, { zh: '成立時間：【待填】', en: 'Founded: [TBD]', ja: '設立：【未定】' }, { zh: '所在地：台中市北區博館路88號六樓之3', en: 'Location: 6F-3, No. 88 Boguan Rd., North District, Taichung', ja: '所在地：台中市北区博館路88号6階之3' }] },
+                list: [{ zh: '公司名稱：夢次元股份有限公司', en: 'Company name: Yume Verse Co., Ltd.', ja: '会社名：夢次元株式会社' }, { zh: '成立時間：【待填】', en: 'Founded: [TBD]', ja: '設立：【未定】' }] },
               { label: { zh: '品牌與商業模式', en: 'Brand & model', ja: 'ブランドとビジネスモデル' },
-                list: [{ zh: '門市餐飲：學院主題女僕咖啡', en: 'Café: academy-themed maid café', ja: '店舗飲食：学院テーマのメイドカフェ' }, { zh: '角色 IP：學院角色與周邊商品', en: 'Character IP and merchandise', ja: 'キャラクター IP とグッズ' }, { zh: '季節活動與會員經營', en: 'Seasonal events and membership', ja: '季節イベントと会員運営' }],
+                list: [{ zh: '角色設計', en: 'Character design', ja: 'キャラクターデザイン' }, { zh: 'IP 周邊聯名', en: 'IP merchandise collaborations', ja: 'IP グッズ・コラボ' }, { zh: '女僕咖啡廳', en: 'Maid café', ja: 'メイドカフェ' }, { zh: 'App 遊戲設計', en: 'App & game design', ja: 'アプリ・ゲームデザイン' }, { zh: '品牌改造', en: 'Brand transformation', ja: 'ブランドリニューアル' }],
                 note: { zh: '詳細內容【待填】', en: 'Details [TBD]', ja: '詳細【未定】' } },
               { label: { zh: '門市與展店規劃', en: 'Shops & expansion', ja: '店舗と出店計画' },
                 body: [{ zh: '第一家店：放課後女僕研究社（台中實驗店，籌備中）。後續展店規劃：台中旗艦店、台北分校、高雄分校、大阪分校。', en: 'First shop: the After-School Maid Club (Taichung pilot shop, in preparation). Planned next: a Taichung flagship, then Taipei, Kaohsiung and Osaka branches.', ja: '一号店：放課後メイド研究会（台中実験店、準備中）。今後の出店計画：台中旗艦店、台北分校、高雄分校、大阪分校。' }] },
-              { label: { zh: '營運數據', en: 'Key figures', ja: '運営データ' },
-                list: [{ zh: '月來客數：【待填】', en: 'Monthly visitors: [TBD]', ja: '月間来客数：【未定】' }, { zh: '回訪率：【待填】', en: 'Return rate: [TBD]', ja: 'リピート率：【未定】' }, { zh: '平均客單價：【待填】', en: 'Average spend: [TBD]', ja: '平均客単価：【未定】' }],
-                note: { zh: '數字由公司提供後更新，網站不自行填寫。', en: 'Figures will be added once provided by the company.', ja: '数値は会社から提供され次第更新します。' } }
+
             ] } },
         { id: 'ledger', r: [712, 585, 235, 50], label: { zh: '攤開的帳簿', en: 'Open ledger', ja: '開いた帳簿' },
           panel: { type: 'doc', title: { zh: '理事長的話', en: 'A word from the chair', ja: '理事長のことば' },
-            body: [{ zh: '【待填】給投資人與合作夥伴的一段話。', en: '[TBD] A message to investors and partners.', ja: '【未定】投資家・パートナーの皆さまへのメッセージ。' }] } },
+            body: [{ zh: '希恩絲學院想給每一位來訪的主人、大小姐，一段能重溫青春校園時光的放課後。在這裡，不用逞強，也不用趕時間——會有女僕笑著迎接你，接住你的每一份心情。把日常的煩惱先寄放在校門口吧，剩下的時間，就安心做回那個放學後最自在的自己。', en: 'Science Academy hopes to give every guest an after-school hour where youth comes back to life. Here there is no need to hurry, and no need to hold it all together — a maid will greet you with a smile and catch whatever mood you bring. Leave the day’s worries at the gate, and for a little while, be your most carefree after-school self again.', ja: '希恩絲学院は、訪れるすべてのご主人様・お嬢様に、青春の放課後をもう一度味わってほしいと願っています。ここでは無理をしなくて大丈夫。メイドが笑顔で迎えて、あなたの気持ちをそっと受け止めます。日常の悩みは校門に預けて、放課後のいちばん自由な自分に戻ってください。' }] } },
         { id: 'cab_l', r: [0, 215, 320, 485], label: { zh: '左側檔案櫃', en: 'Left cabinet', ja: '左のキャビネット' },
           panel: { type: 'doc', title: { zh: '投資簡報下載', en: 'Investor deck', ja: '投資資料のダウンロード' },
-            body: [{ zh: '投資簡報與財務摘要將放在這裡供下載。', en: 'Our investor deck and financial summary will be available here.', ja: '投資資料と財務サマリーはここからダウンロードできるようになります。' }],
-            actions: [{ label: { zh: '下載簡報', en: 'Download deck', ja: '資料をダウンロード' }, soon: true }] } },
-        { id: 'cab_r', r: [1355, 215, 317, 485], label: { zh: '右側檔案櫃', en: 'Right cabinet', ja: '右のキャビネット' },
-          panel: { type: 'doc', title: { zh: '媒體報導', en: 'Press', ja: 'メディア掲載' },
-            body: [{ zh: '【待填】媒體報導與合作紀錄。', en: '[TBD] Press coverage and partnerships.', ja: '【未定】メディア掲載とコラボ実績。' }] } },
-        { id: 'frame', r: [372, 218, 243, 222], label: { zh: '空著的金色畫框', en: 'Empty gold frame', ja: '空の金の額縁' },
-          panel: { type: 'doc', title: { zh: '投資洽詢', en: 'Investor contact', ja: '投資のお問い合わせ' },
-            body: [{ zh: '這個畫框還空著，等著下一位合作夥伴。', en: 'This frame is still empty, waiting for our next partner.', ja: 'この額縁はまだ空いています。次のパートナーを待っています。' }],
-            list: [{ zh: '洽詢信箱：yume.verse.studio@gmail.com', en: 'Email: yume.verse.studio@gmail.com', ja: 'メール：yume.verse.studio@gmail.com' }, { zh: '聯絡窗口：【待填】', en: 'Contact person: [TBD]', ja: '担当：【未定】' }] } },
+            body: [{ zh: '面試時發給應徵者的學院介紹資料，已經整合成一份 PDF。按下載後輸入密碼，就能取得檔案。', en: 'The academy introduction handout from our interviews, combined into one PDF. Press download and enter the password to get the file.', ja: '面接でお渡しした学院紹介資料を、1つの PDF にまとめました。ダウンロードボタンを押してパスワードを入力すると取得できます。' }],
+            actions: [{ label: { zh: '下載簡報（PDF）', en: 'Download the deck (PDF)', ja: '資料をダウンロード（PDF）' }, dl: 'download/investor-handout.pdf', pw: '0909658980' }] } },
         { id: 'scales', r: [562, 515, 95, 105], label: { zh: '天秤', en: 'Scales', ja: '天秤' },
-          panel: { type: 'block', key: 'rumor' } }
+          panel: { type: 'scales' } }
       ]
     },
 
@@ -99,54 +92,38 @@ window.SITE_ROOMS = {
       info: [{ zh: '本館的招生處，負責學院的女僕招募。櫃台上有報名表與小鈴鐺，左邊人台穿著學院制服，右邊是投單箱與招生簡介。', en: 'The admissions office handles maid recruitment. Application forms and a little bell sit on the desk; the uniform is on the mannequin, and the application box and brochures are on the right.', ja: '本館の入学受付では、メイドの募集をしています。カウンターには応募用紙と呼び鈴、左のトルソーには制服、右には投函箱とパンフレットがあります。' }],
       spots: [
         { id: 'box', r: [1195, 495, 190, 295], label: { zh: '投單箱', en: 'Application box', ja: '投函箱' }, primary: true,
-          panel: { type: 'form', title: { zh: '女僕投單', en: 'Maid application', ja: 'メイド応募フォーム' },
-            intro: { zh: '填好後投進箱子，招生處會用你留下的方式聯絡你。這張表不需要照片或證件，面試時再當面確認。', en: 'Fill this in and drop it in the box. We will contact you using the details you leave. No photos or ID needed here; we confirm those in person at the interview.', ja: '記入して投函してください。いただいた連絡先にご連絡します。写真や身分証は不要です。面接のときに確認します。' },
-            fields: [
-              { name: 'nick', type: 'text', required: true, label: { zh: '稱呼（暱稱也可以）', en: 'Name (nickname is fine)', ja: 'お名前（ニックネーム可）' } },
-              { name: 'email', type: 'email', required: true, label: { zh: '聯絡 Email', en: 'Email', ja: 'メールアドレス' } },
-              { name: 'phone', type: 'tel', label: { zh: '聯絡電話（選填）', en: 'Phone (optional)', ja: '電話番号（任意）' } },
-              { name: 'job', type: 'select', label: { zh: '想應徵的工作', en: 'Position', ja: '希望の仕事' },
-                options: [{ zh: '女僕（外場服務）', en: 'Maid (floor service)', ja: 'メイド（ホール）' }, { zh: '廚房', en: 'Kitchen', ja: 'キッチン' }, { zh: '活動企劃', en: 'Event planning', ja: 'イベント企画' }] },
-              { name: 'time', type: 'checks', label: { zh: '可以上班的時段', en: 'When can you work?', ja: '勤務できる時間帯' },
-                options: [{ zh: '平日白天', en: 'Weekday daytime', ja: '平日昼' }, { zh: '平日晚上', en: 'Weekday evening', ja: '平日夜' }, { zh: '週末', en: 'Weekends', ja: '週末' }] },
-              { name: 'note', type: 'textarea', label: { zh: '想對我們說的話', en: 'Anything you would like to tell us', ja: 'ひとこと' } },
-              { name: 'adult', type: 'check', required: true, label: { zh: '我已年滿 16 歲', en: 'I am 16 or older', ja: '16歳以上です' } },
-              { name: 'privacy', type: 'check', required: true, label: { zh: '我同意學院依隱私權政策處理我的資料（政策準備中）', en: 'I agree my data will be handled under the privacy policy (policy coming soon)', ja: 'プライバシーポリシーに基づく個人情報の取り扱いに同意します（ポリシー準備中）' } }
-            ] } },
+          panel: { type: 'doc', title: { zh: '女僕投單', en: 'Maid application', ja: 'メイド応募' },
+            body: [{ zh: '投單已經搬到學院的應徵頁面了。在那裡填好送出，招生處就會用妳留下的方式聯絡妳——年齡與身分，面試時再當面確認就好。', en: 'Applications have moved to our application page. Send yours there and admissions will get in touch — age and ID are confirmed in person at the interview.', ja: '応募は学院の応募ページに移りました。送信いただければ受付からご連絡します。年齢と身分は面接のときに確認します。' }],
+            actions: [{ label: { zh: '前往應徵頁面', en: 'Go to the application page', ja: '応募ページへ' }, url: 'https://sci-maid.moe/apply' }] } },
         { id: 'papers', r: [858, 550, 112, 45], label: { zh: '櫃台上的報名表', en: 'Forms on the desk', ja: 'カウンターの応募用紙' },
           panel: { type: 'doc', title: { zh: '招募條件', en: 'Requirements', ja: '募集要項' },
             list: [
               { zh: '年滿 16 歲以上', en: '16 or older', ja: '16歳以上' },
-              { zh: '雇用公司：夢次元股份有限公司', en: 'Employer: Yume Verse Co., Ltd.', ja: '雇用会社：夢次元株式会社' },
-              { zh: '工作地點：台中市北區博館路88號六樓之3（希恩絲學院）', en: 'Location: Science Academy, 6F-3, No. 88 Boguan Rd., North District, Taichung', ja: '勤務地：台中市北区博館路88号6階之3（希恩絲学院）' },
-              { zh: '工作內容：外場服務、點餐與送餐、拍立得服務', en: 'Duties: floor service, taking and serving orders, polaroid service', ja: '仕事内容：ホール接客、注文・配膳、チェキ撮影' },
-              { zh: '待遇與時薪：【待填】', en: 'Pay: [TBD]', ja: '時給・待遇：【未定】' },
-              { zh: '沒有經驗也可以，有培訓', en: 'No experience needed; training provided', ja: '未経験OK、研修あり' }
+              { zh: '工作地點：私立希恩絲學院 女僕研究社', en: 'Workplace: Science Academy — After-School Maid Club', ja: '勤務地：私立希恩絲学院 メイド研究会' },
+              { zh: '工作內容：外場服務、表演服務、拍立得服務', en: 'Duties: floor service, performances, polaroid service', ja: '仕事内容：ホール接客、パフォーマンス、チェキ撮影' },
+              { zh: '工作報酬：面議', en: 'Pay: negotiable', ja: '報酬：面談のうえ決定' },
+              { zh: '沒有經驗也可以！有入學培訓，幫助大家進入狀態。', en: 'No experience? No problem! Entry training helps everyone settle in.', ja: '未経験でも大丈夫！入学研修があるので、安心してスタートできます。' },
+              { zh: '聯絡招生處：yume.verse.studio@gmail.com', en: 'Contact admissions: yume.verse.studio@gmail.com', ja: '入学受付への連絡：yume.verse.studio@gmail.com' },
+              { zh: 'LINE 官方帳號：@yume.verse', en: 'LINE Official Account: @yume.verse', ja: 'LINE公式アカウント：@yume.verse' }
             ],
             actions: [{ label: { zh: '去投單', en: 'Apply', ja: '応募する' }, spot: 'box' }] } },
         { id: 'mannequin', r: [25, 318, 155, 440], label: { zh: '學院女僕制服', en: 'Academy maid uniform', ja: '学院のメイド服' },
-          panel: { type: 'doc', title: { zh: '工作內容與制服', en: 'Work & uniform', ja: '仕事内容と制服' },
-            body: [{ zh: '制服由學院提供，上班時更換。主要工作是迎接客人、點餐與送餐、陪客人拍拍立得。', en: 'Uniforms are provided and worn only during shifts. You will welcome guests, take and serve orders, and take polaroids with guests.', ja: '制服は学院が貸与し、勤務中に着用します。お出迎え、注文・配膳、チェキ撮影が主なお仕事です。' }],
-            note: { zh: '詳細工作內容【待填】', en: 'Full duties [TBD]', ja: '詳細【未定】' } } },
-        { id: 'interview', r: [198, 485, 247, 170], label: { zh: '面談桌', en: 'Interview table', ja: '面談テーブル' },
-          panel: { type: 'doc', title: { zh: '面試流程', en: 'How it works', ja: '選考の流れ' },
-            list: [{ zh: '① 投單', en: '1. Apply', ja: '① 応募' }, { zh: '② 招生處聯絡你，約面試時間', en: '2. We contact you to arrange an interview', ja: '② 受付から面接日のご連絡' }, { zh: '③ 到店面試（當面確認年齡與身分）', en: '3. Interview at the shop (age and ID checked in person)', ja: '③ 店舗で面接（年齢・身分は面接時に確認）' }, { zh: '④ 錄取通知', en: '4. Offer', ja: '④ 採用のご連絡' }, { zh: '⑤ 培訓後上班', en: '5. Training, then your first shift', ja: '⑤ 研修後に勤務開始' }] } },
+          panel: { type: 'doc', title: { zh: '女僕制服設計', en: 'The maid uniform', ja: 'メイド制服デザイン' },
+            body: [{ zh: '穿上女僕裝工作，是不是許多女孩子心裡偷偷藏著的夢想？在希恩絲學院，這個夢想有確切的模樣——藏青色的大蝴蝶結、領口正中的校徽胸針、腰封上的四顆金鈕，還有圍裙左下角大大的校徽。穿上它的那一天，妳就是學院的一員了。', en: 'Working in a maid outfit is a quiet dream for many girls, isn’t it? At Science Academy that dream has a definite shape — a big navy bow, the crest brooch at the centre of the collar, four gold buttons on the waist cincher, and the large crest on the lower-left of the apron. The day you put it on, you are one of the academy.', ja: 'メイド服で働くのは、多くの女の子のひそかな夢ですよね。希恩絲学院では、その夢に決まった形があります——大きな紺のリボン、襟の真ん中の校章ブローチ、ウエストの4つの金のボタン、エプロンの左下の大きな校章。袖を通した日、あなたは学院の一員です。' }, { zh: '制服由學院提供，上班時更換。請自備白色長襪、白色蓬裙與黑色小皮鞋。', en: 'The uniform is provided by the academy and changed into during shifts. Please bring your own white long socks, a white petticoat and black leather shoes.', ja: '制服は学院が貸与し、勤務中に着替えます。白いロングソックス、白いパニエ、黒い革靴はご用意ください。' }] } },
         { id: 'bell', r: [650, 527, 72, 58], label: { zh: '櫃台鈴', en: 'Desk bell', ja: '呼び鈴' },
-          panel: { type: 'doc', title: { zh: '聯絡招生處', en: 'Contact admissions', ja: '入学受付への連絡' },
-            list: [{ zh: '招募信箱：yume.verse.studio@gmail.com', en: 'Email: yume.verse.studio@gmail.com', ja: 'メール：yume.verse.studio@gmail.com' }, { zh: 'LINE 官方帳號：@yume.verse', en: 'LINE Official Account: @yume.verse', ja: 'LINE公式アカウント：@yume.verse' }] } },
+          panel: { type: 'doc', sfx: 'bell', title: { zh: '櫃台鈴', en: 'Desk bell', ja: '呼び鈴' },
+            body: [{ zh: '叮噹——招生處聽見了！招募條件與聯絡方式，都整理在櫃台上的報名表裡。', en: 'Ding — admissions heard you! Requirements and contact details are all on the forms on the desk.', ja: 'チーン——受付に聞こえたよ！募集要項と連絡先は、カウンターの応募用紙にまとめてあります。' }],
+            actions: [{ label: { zh: '看招募條件', en: 'See the requirements', ja: '募集要項を見る' }, spot: 'papers' }] } },
         { id: 'brochure', r: [1412, 378, 213, 330], label: { zh: '招生簡介', en: 'Brochures', ja: 'パンフレット' },
           panel: { type: 'doc', title: { zh: '常見問題', en: 'FAQ', ja: 'よくある質問' },
             qa: [
-              { q: { zh: '沒有經驗可以嗎？', en: 'Do I need experience?', ja: '未経験でも大丈夫？' }, a: { zh: '可以，上班前會有培訓。', en: 'No, training is provided.', ja: '大丈夫です。研修があります。' } },
-              { q: { zh: '要自己準備服裝嗎？', en: 'Do I bring my own outfit?', ja: '服は自分で用意？' }, a: { zh: '不用，制服由學院提供。', en: 'No, uniforms are provided.', ja: 'いいえ、制服は貸与します。' } },
-              { q: { zh: '可以兼職嗎？', en: 'Part-time OK?', ja: 'アルバイトでもいい？' }, a: { zh: '【待填】', en: '[TBD]', ja: '【未定】' } }
+              { q: { zh: '幾歲可以應徵？', en: 'How old do I need to be?', ja: '何歳から応募できる？' }, a: { zh: '年滿 16 歲就可以投單。', en: 'You can apply from age 16.', ja: '16歳から応募できます。' } },
+              { q: { zh: '沒有經驗可以嗎？', en: 'Do I need experience?', ja: '未経験でも大丈夫？' }, a: { zh: '可以！沒有經驗完全沒問題。', en: 'Yes — no experience is no problem at all.', ja: '大丈夫です！未経験でもまったく問題ありません。' } },
+              { q: { zh: '入學前會有培訓嗎？', en: 'Is there training before I start?', ja: '入る前に研修はある？' }, a: { zh: '會的。錄取後、正式入學前，學院會安排入學培訓，幫助大家進入狀態。', en: 'Yes. After you are accepted and before your first day, the academy runs entry training to help everyone settle in.', ja: 'あります。採用後、正式な入学の前に研修を行い、みんなが慣れるまでサポートします。' } },
+              { q: { zh: '可以兼職嗎？', en: 'Can I do this part-time?', ja: 'アルバイトでもいい？' }, a: { zh: '可以兼職！', en: 'Part-time is welcome!', ja: 'アルバイトOKです！' } },
+              { q: { zh: '制服要自己準備嗎？', en: 'Do I need my own uniform?', ja: '制服は自分で用意するの？' }, a: { zh: '制服由學院提供。只要自備白色長襪、白色蓬裙與黑色小皮鞋。', en: 'The academy provides the uniform. Just bring white long socks, a white petticoat and black leather shoes.', ja: '制服は学院が貸与します。白いロングソックス、白いパニエ、黒い革靴だけご用意ください。' } },
+              { q: { zh: '要怎麼應徵？', en: 'How do I apply?', ja: '応募方法は？' }, a: { zh: '點招生處的投單箱，前往應徵頁面填寫送出就可以了。', en: 'Tap the application box in admissions and send the form on the application page.', ja: '入学受付の投函箱から応募ページへ進み、フォームを送信してください。' } }
             ] } },
-        { id: 'frame_l', r: [425, 222, 263, 196], label: { zh: '左邊的畫框', en: 'Left frame', ja: '左の額縁' },
-          panel: { type: 'doc', title: { zh: '工作環境', en: 'Where you will work', ja: '働く場所' },
-            body: [{ zh: '店內照片準備中。', en: 'Shop photos coming soon.', ja: '店内写真は準備中です。' }] } },
-        { id: 'frame_r', r: [1013, 222, 265, 196], label: { zh: '右邊的畫框', en: 'Right frame', ja: '右の額縁' },
-          panel: { type: 'doc', title: { zh: '前輩的話', en: 'From our staff', ja: '先輩の声' },
-            body: [{ zh: '前輩心得準備中。', en: 'Staff stories coming soon.', ja: '先輩のコメントは準備中です。' }] } }
       ]
     },
 
@@ -170,11 +147,12 @@ window.SITE_ROOMS = {
               { zh: '請勿索取私人聯絡方式', en: 'Please do not ask for personal contact details', ja: '個人の連絡先は聞かないでください' },
               { zh: '請勿在店外等候或跟隨工作人員', en: 'Please do not wait outside for or follow staff', ja: '店外での待ち伏せ・つきまといは禁止です' },
               { zh: '請遵守用餐時間', en: 'Please keep to your seating time', ja: '利用時間を守ってください' }
-            ], note: { zh: '完整規定【待定稿】', en: 'Full rules [to be finalised]', ja: '全文【確定前】' } } },
+            ], note: { zh: '完整校規，請看桌上的規則手冊', en: 'For the full rules, see the rule book on the desk', ja: '全文は机の規則の本をご覧ください' } } },
         { id: 'n2', r: [803, 225, 145, 200], label: { zh: '告示二：拍照規則', en: 'Notice 2: Photos', ja: '掲示2：撮影のきまり' },
           panel: { type: 'doc', paper: true, title: { zh: '告示二　拍照規則', en: 'Notice 2 — Photos', ja: '掲示2　撮影のきまり' },
             list: [
               { zh: '可以拍攝自己的餐點', en: 'Photos of your own food are welcome', ja: 'ご自身のお料理の撮影はOK' },
+              { zh: '全店禁止使用閃光燈拍攝', en: 'No flash photography anywhere in the academy', ja: '館内はフラッシュ撮影禁止です' },
               { zh: '店內禁止拍攝女僕與工作人員；想合照請使用拍立得服務', en: 'No photos of maids or staff; for a photo together, use the polaroid service', ja: 'メイド・スタッフの撮影は禁止。一緒に撮りたいときはチェキをどうぞ' },
               { zh: '請勿拍攝其他客人', en: 'Please do not photograph other guests', ja: '他のお客さまは撮らないでください' }
             ] } },
@@ -183,15 +161,26 @@ window.SITE_ROOMS = {
             list: [
               { zh: '第一次：風紀委員提醒', en: 'First time: a reminder from staff', ja: '1回目：風紀委員から注意' },
               { zh: '再次違規：請離店', en: 'Again: asked to leave', ja: '2回目：ご退店いただきます' },
-              { zh: '情節嚴重：謝絕再次入店', en: 'Serious cases: no future entry', ja: '悪質な場合：今後のご来店をお断りします' }
+              { zh: '情節嚴重：謝絕再次入社', en: 'Serious cases: no return to the academy', ja: '悪質な場合：今後の入社をお断りします' }
             ] } },
         { id: 'book', r: [478, 592, 290, 82], label: { zh: '規則手冊', en: 'Rule book', ja: '規則の本' },
           panel: { type: 'doc', title: { zh: '校規全文', en: 'Full rules', ja: '校則全文' },
-            body: [{ zh: '完整校規【待定稿】。目前請先參考牆上的三張告示。', en: 'Full rules [to be finalised]. For now, please see the three notices on the wall.', ja: '校則全文【確定前】。いまは壁の3枚の掲示をご覧ください。' }],
-            actions: [{ label: { zh: '看告示一', en: 'Read notice 1', ja: '掲示1を見る' }, spot: 'n1' }] } },
-        { id: 'arm', r: [1122, 588, 140, 82], label: { zh: '風紀臂章', en: 'Armbands', ja: '風紀の腕章' },
-          panel: { type: 'doc', title: { zh: '風紀委員', en: 'Prefects', ja: '風紀委員' },
-            body: [{ zh: '店內配戴藏青色臂章的是風紀委員（現場工作人員）。遇到任何不舒服的事，請直接告訴他們。', en: 'Staff wearing a navy armband are our prefects. If anything makes you uncomfortable, tell them right away.', ja: '紺色の腕章をつけているのが風紀委員（スタッフ）です。困ったことがあれば、すぐに声をかけてください。' }] } },
+            body: [{ zh: '希恩絲學院的校規全文。來訪的每位主人、大小姐，都請先讀過一遍喔。', en: 'The full academy rules. Every visiting master and young lady, please read them once before you settle in.', ja: '希恩絲学院の校則全文です。ご来校のご主人様・お嬢様は、まず一読をお願いします。' }],
+            list: [
+              { zh: '規則一・保持距離：在學院裡，所有的接觸都由女僕主動；來賓的手，請留在故事之外。請勿觸碰社員的身體、頭髮與制服；只要社員覺得不舒服，互動會立即停止，且不退費。', en: 'Rule 1 — Keep your distance: in the academy, all contact is initiated by the maids; guests’ hands stay outside the story. Never touch a maid’s body, hair or uniform; if she feels uncomfortable, the interaction stops at once, with no refund.', ja: '規則一・距離を守る：学院では、すべての接触はメイドから。お客様の手は、物語の外に置いてください。メイドの体、髪、制服に触れないでください。メイドが不快に感じたら、その場で交流は終了し、返金もありません。' },
+              { zh: '規則二・不問私事：請勿索取或交換社員的私人聯絡方式，也請勿追問社員的私人生活。', en: 'Rule 2 — No private questions: do not ask for or exchange personal contact details, and do not pry into a maid’s private life.', ja: '規則二・私事は聞かない：個人的な連絡先を聞いたり交換したりしないでください。メイドの私生活を詮索するのも禁止です。' },
+              { zh: '規則三・禁止私約：私下邀約社員外出、在社外等候或跟隨社員，都是校規大忌。社員不會赴任何私下邀約。', en: 'Rule 3 — No private dates: inviting a maid out privately, waiting for her outside, or following her is strictly against the rules. Maids never accept private invitations.', ja: '規則三・私的な誘い禁止：メイドを個人的に誘うこと、出待ちやつきまといは校則違反です。メイドが私的な誘いを受けることはありません。' },
+              { zh: '規則四・拍照守則：可以拍自己的餐點與店內佈置；禁止拍攝社員與其他客人。想和社員合照，請使用拍立得服務。', en: 'Rule 4 — Photos: your own food and the room décor are fine; never photograph maids or other guests. For a photo together, please use the polaroid service.', ja: '規則四・撮影のきまり：ご自身のお料理と店内の撮影はOK。メイドと他のお客様の撮影は禁止です。一緒に撮りたいときはチェキをご利用ください。' },
+              { zh: '規則五・禁止閃光燈：全店禁止閃光燈拍攝，也不可以使用補光燈與腳架。', en: 'Rule 5 — No flash: flash photography is banned throughout the academy, as are light panels and tripods.', ja: '規則五・フラッシュ禁止：館内はフラッシュ撮影禁止。照明機材と三脚の使用も禁止です。' },
+              { zh: '規則六・禁止錄影錄音：店內禁止錄影、錄音與直播；手機請調成靜音。', en: 'Rule 6 — No recording: video recording, audio recording and livestreaming are not allowed. Please keep phones on silent.', ja: '規則六・録画録音禁止：館内の録画、録音、配信は禁止です。携帯はマナーモードでお願いします。' },
+              { zh: '規則七・禮物守則：請勿贈送現金、禮券與貴重禮物。手寫信與小點心請交給櫃台，由學院轉交。', en: 'Rule 7 — Gifts: please do not give cash, gift vouchers or expensive gifts. Handwritten letters and small sweets can be left at the counter for us to pass on.', ja: '規則七・贈り物：現金、商品券、高価な贈り物はご遠慮ください。手紙と小さなお菓子は受付でお預かりし、学院から渡します。' },
+              { zh: '規則八・好感度禮儀：好感度是社員的心意，由社員決定給不給、給多少；請勿以消費金額要求好感或特殊待遇，也請勿比較社員。', en: 'Rule 8 — Affection etiquette: affection points are a maid’s to give — she decides whether, and how much. Never demand affection or special treatment based on spending, and never compare maids.', ja: '規則八・好感度の作法：好感度はメイドの気持ちです。あげるかどうか、どれだけあげるかはメイドが決めます。消費額で好感度や特別扱いを求めたり、メイド同士を比べたりしないでください。' },
+              { zh: '規則九・衣著與行李：穿 Cosplay 來訪很歡迎，但入社後請勿隨意走動，在座位上欣賞就好；大型道具與行李請寄放門口。', en: 'Rule 9 — Dress & belongings: cosplay visits are welcome, but once inside, please stay at your seat rather than wandering; large props and luggage go at the entrance.', ja: '規則九・服装と持ち物：コスプレでのご来校も歓迎です。ただし入校後は歩き回らず、ご自身の席でお楽しみください。大きな道具と荷物は入口でお預かりします。' },
+              { zh: '規則十・座位時間：每次入座 90 分鐘。請勿佔用他人座位、躺臥或在店內睡覺。', en: 'Rule 10 — Seating time: 90 minutes per seating. Please do not take others’ seats, lie down, or sleep in the academy.', ja: '規則十・利用時間：1回90分です。他の方の席の使用、横になること、居眠りはご遠慮ください。' },
+              { zh: '規則十一・飲食守則：可以自帶外食，不收清潔費，吃完請自己整理；禁止攜帶酒類與味道過重的食物。', en: 'Rule 11 — Food & drink: outside food is welcome, with no cleaning fee — please tidy up after yourself. Alcohol and strongly-smelling food are not allowed.', ja: '規則十一・飲食：持ち込みOK、清掃費も不要です。食べ終わったらご自身で片付けてください。お酒と匂いの強い食べ物は持ち込み禁止です。' },
+              { zh: '規則十二・彼此尊重：請勿大聲喧嘩、騷擾其他客人，或對社員說出冒犯、歧視與性騷擾的言語。讓每個人都能安心享受放課後。', en: 'Rule 12 — Respect: no loud disturbance, no harassing other guests, and no offensive, discriminatory or sexually harassing words to maids. Let everyone enjoy their after-school hour in peace.', ja: '規則十二・互いへの敬意：大声で騒ぐこと、他のお客様への迷惑行為、メイドへの暴言・差別・セクハラ発言は禁止です。みんなが安心して放課後を楽しめますように。' }
+            ],
+            note: { zh: '違反校規時：第一次由風紀委員提醒，再次違規請離社，情節嚴重者謝絕再次入社。', en: 'If rules are broken: a reminder the first time, then you will be asked to leave; serious cases will not be readmitted.', ja: '違反したとき：1回目は風紀委員から注意、2回目はご退社いただきます。悪質な場合は今後の入社をお断りします。' } } },
         { id: 'hourglass', r: [1003, 532, 88, 145], label: { zh: '沙漏', en: 'Hourglass', ja: '砂時計' },
           panel: { type: 'doc', title: { zh: '用餐時間', en: 'Seating time', ja: '利用時間' },
             body: [{ zh: '每次入座時間：90 分鐘。時間快到時，女僕會先提醒你。', en: 'Seating time: 90 minutes. A maid will let you know before time is up.', ja: '1回のご利用時間：90分。終了前にメイドがお知らせします。' }] } },
@@ -200,25 +189,25 @@ window.SITE_ROOMS = {
             list: [{ zh: '營業時間：每日 13:00–22:00', en: 'Hours: 13:00–22:00, every day', ja: '営業時間：毎日 13:00–22:00' }, { zh: '公休日：無，週一至週日皆營業', en: 'Closed: none — open seven days a week', ja: '定休日：なし（月曜から日曜まで毎日営業）' }] } },
         { id: 'cabinet', r: [230, 213, 255, 455], label: { zh: '制服櫃', en: 'Uniform cabinet', ja: '制服の棚' },
           panel: { type: 'doc', title: { zh: '服裝與攜帶物品', en: 'Dress & belongings', ja: '服装と持ち物' },
-            list: [{ zh: '一般服裝即可入場', en: 'Everyday clothes are fine', ja: '普段着でご来店いただけます' }, { zh: 'Cosplay 入場規定：【待填】', en: 'Cosplay entry: [TBD]', ja: 'コスプレでのご来店：【未定】' }, { zh: '外食：可以自帶餐點，女僕還能為餐點施魔法', en: 'Outside food: you may bring your own — a maid can even cast a spell on it', ja: '持ち込み：OK。メイドが魔法をかけることもできます' }] } }
+            list: [{ zh: '一般服裝即可入場', en: 'Everyday clothes are fine', ja: '普段着でご来店いただけます' }, { zh: 'Cosplay 入社：可以穿 Cosplay 來玩，但入社後請勿隨意走動，在自己的座位欣賞就好', en: 'Cosplay: welcome — but once inside, please stay at your seat instead of wandering', ja: 'コスプレ入校：OK。ただし入校後は歩き回らず、ご自身の席でお楽しみください' }, { zh: '拍攝：全店禁止閃光燈', en: 'Photography: no flash anywhere in the academy', ja: '撮影：館内はフラッシュ禁止' }, { zh: '大型道具：請寄放在門口', en: 'Large props: please leave them at the entrance', ja: '大きな道具：入口でお預かりします' }, { zh: '外食：可以自帶餐點，女僕還能為餐點施魔法', en: 'Outside food: you may bring your own — a maid can even cast a spell on it', ja: '持ち込み：OK。メイドが魔法をかけることもできます' }] } }
       ]
     },
 
     /* ───────── 本館：新聞室 ───────── */
     news: {
-      building: 'vault', base: [1672, 941], head: 'left', // 名牌放左上，避開照片牆
+      building: 'vault', base: [1672, 941], head: 'right', // 名牌放左上，避開照片牆
       chars: [{ src: 'assets/img/maid_wink.webp', ar: 0.472, x: 300, y: 935, h: 640, from: 'l',
         line: { zh: '最新消息都貼在牆上囉！', en: 'All the latest news is up on the wall!', ja: '最新ニュースは壁に貼ってあるよ！' },
-        actions: [{ label: { zh: '看照片牆', en: 'Photo wall', ja: '写真ボード' }, spot: 'ig0' }, { label: { zh: '最新消息', en: 'Latest news', ja: 'お知らせ' }, spot: 'laptop' }] }],
+        actions: [{ label: { zh: '看照片牆', en: 'Photo wall', ja: '写真ボード' }, spot: 'ig0' }, { label: { zh: '最新消息', en: 'Latest news', ja: 'お知らせ' }, spot: 'paper' }] }],
       scene: { src: 'assets/img/room_news-1280.webp', srcLarge: 'assets/img/room_news.webp', width: 1672, height: 941,
-        alt: { zh: '新聞室室內：九宮格照片牆、相機、筆電、報紙、拍立得與印刷機', en: 'Newsroom: a 3×3 photo wall, camera, laptop, newspapers, polaroids and a printing press', ja: '新聞部室：3×3の写真ボード、カメラ、ノートPC、新聞、チェキ、印刷機' } },
+        alt: { zh: '新聞室室內：九宮格照片牆、相機、報紙、拍立得與印刷機', en: 'Newsroom: a 3×3 photo wall, camera, newspapers, polaroids and a printing press', ja: '新聞部室：3×3の写真ボード、カメラ、新聞、チェキ、印刷機' } },
       name: { zh: '新聞室', en: 'Newsroom', ja: '新聞部室' },
       role: { zh: '學院新聞・IG', en: 'News & Instagram', ja: 'ニュース・Instagram' },
       lead: { zh: '牆上的九張照片，是學院最新的消息。', en: 'The nine photos on the wall are the latest from the academy.', ja: '壁の9枚の写真が、学院のいちばん新しいお知らせです。' },
-      info: [{ zh: '學院的校園報社。牆上的照片牆會和學院 Instagram 連動，桌上的筆電與報紙放著最新消息。', en: 'The academy newspaper. The photo wall will link to our Instagram; the laptop and newspapers hold the latest news.', ja: '学院の新聞部。写真ボードは Instagram と連動予定で、机のノートPCと新聞に最新ニュースがあります。' }],
+      info: [{ zh: '學院的校園報社。牆上的照片牆連動學院 Instagram，桌上的報紙放著最新消息。', en: 'The academy newspaper. The photo wall links to our Instagram, and the newspapers on the desk hold the latest news.', ja: '学院の新聞部。写真ボードは学院の Instagram と連動し、机の新聞に最新ニュースがあります。' }],
       // 九宮格：九個相框裡的示意貼文（正式上線改接 IG）
       ig: {
-        handle: '@sci.maid',
+        handle: '@sci.maid', url: 'https://www.instagram.com/sci.maid/',
         frames: [[640, 105, 93, 95], [789, 105, 93, 95], [938, 105, 93, 95], [640, 239, 93, 95], [789, 239, 93, 95], [938, 239, 93, 95], [640, 373, 93, 95], [789, 373, 93, 95], [938, 373, 93, 95]],
         posts: [
           { tint: ['#F4B3C8', '#FBF6EE'], cap: { zh: '【示意】新菜單試吃日', en: '[Sample] New menu tasting day', ja: '【サンプル】新メニュー試食会' } },
@@ -233,27 +222,20 @@ window.SITE_ROOMS = {
         ]
       },
       spots: [
-        { id: 'laptop', r: [597, 525, 160, 115], label: { zh: '筆電：最新消息', en: 'Laptop: latest news', ja: 'ノートPC：お知らせ' },
-          panel: { type: 'doc', title: { zh: '最新消息', en: 'Latest news', ja: 'お知らせ' },
+        { id: 'paper', r: [793, 563, 168, 78], label: { zh: '報紙：最新消息', en: 'Newspaper: latest news', ja: '新聞：お知らせ' },
+          panel: { type: 'doc', paper: true, title: { zh: '最新消息', en: 'Latest news', ja: 'お知らせ' },
             news: [
-              { date: '2026.12', t: { zh: '學院官網・互動地圖公開', en: 'The academy website and interactive map are live', ja: '学院公式サイト・インタラクティブマップ公開' } },
-              { date: '2026.12', t: { zh: '女僕招募中：招生處開放投單', en: 'Now recruiting maids — admissions are open', ja: 'メイド募集中：入学受付で応募受付中' } },
-              { date: '2026.12', t: { zh: '放課後女僕研究社・12 月試營運', en: 'After-School Maid Club: trial opening in December', ja: '放課後メイド研究会・12月プレオープン' } }
+              { date: '2026.12.02', t: { zh: '學院官網・互動地圖公開', en: 'The academy website and interactive map are live', ja: '学院公式サイト・インタラクティブマップ公開' } },
+              { date: '2026.12.01', t: { zh: '放課後女僕研究社・12 月試營運', en: 'After-School Maid Club: trial opening in December', ja: '放課後メイド研究会・12月プレオープン' } },
+              { date: '2026.11.19', t: { zh: '女僕招募中：招生處開放投單', en: 'Now recruiting maids — admissions are open', ja: 'メイド募集中：入学受付で応募受付中' } }
             ] } },
-        { id: 'paper', r: [793, 563, 168, 78], label: { zh: '學院報紙', en: 'Academy paper', ja: '学院新聞' },
-          panel: { type: 'doc', paper: true, title: { zh: '希恩絲學院報', en: 'The Science Academy Times', ja: '希恩絲学院新聞' },
-            body: [{ zh: '【示意】本期頭條：放課後女僕研究社準備開張。正式報導待撰寫。', en: '[Sample] Headline: the After-School Maid Club is getting ready to open. Full story to come.', ja: '【サンプル】今号のトップ：放課後メイド研究会、オープン準備中。記事は執筆予定です。' }] } },
         { id: 'camera', r: [450, 550, 95, 75], label: { zh: '相機', en: 'Camera', ja: 'カメラ' },
           panel: { type: 'doc', title: { zh: '採訪與合作', en: 'Press & collaborations', ja: '取材・コラボ' },
-            list: [{ zh: '媒體採訪聯絡：yume.verse.studio@gmail.com', en: 'Press contact: yume.verse.studio@gmail.com', ja: '取材窓口：yume.verse.studio@gmail.com' }, { zh: '品牌合作聯絡：yume.verse.studio@gmail.com', en: 'Collaborations: yume.verse.studio@gmail.com', ja: 'コラボ窓口：yume.verse.studio@gmail.com' }] } },
+            list: [{ zh: '採訪與合作聯絡：yume.verse.studio@gmail.com', en: 'Press & collaborations: yume.verse.studio@gmail.com', ja: '取材・コラボの連絡先：yume.verse.studio@gmail.com' }] } },
         { id: 'polaroid', r: [1000, 573, 185, 68], label: { zh: '散落的拍立得', en: 'Polaroids', ja: 'チェキ' },
-          panel: { type: 'doc', title: { zh: '活動花絮', en: 'Event photos', ja: 'イベントの様子' },
-            body: [{ zh: '活動照片準備中。', en: 'Event photos coming soon.', ja: 'イベント写真は準備中です。' }],
+          panel: { type: 'doc', title: { zh: '拍立得', en: 'Polaroids', ja: 'チェキ' },
+            list: [{ zh: '拍立得：一張 NT$200，附簡單的單色簽繪', en: 'Polaroid: NT$200 each, with a simple one-colour autograph drawing', ja: 'チェキ：1枚 NT$200、シンプルな単色サイン描き付き' }, { zh: '數位拍：NT$200', en: 'Digital photo: NT$200', ja: 'デジタル撮影：NT$200' }, { zh: '牆拍：NT$300', en: 'Wall photo: NT$300', ja: '壁撮影：NT$300' }],
             actions: [{ label: { zh: '去活動教室看年曆', en: 'See the events calendar', ja: 'イベント教室の年間予定へ' }, go: 'events' }] } },
-        { id: 'press', r: [1280, 355, 265, 230], label: { zh: '印刷機', en: 'Printing press', ja: '印刷機' },
-          panel: { type: 'doc', title: { zh: '訂閱學院報', en: 'Subscribe', ja: '学院新聞の購読' },
-            body: [{ zh: '電子報訂閱準備中。', en: 'Newsletter coming soon.', ja: 'メールマガジンは準備中です。' }],
-            actions: [{ label: { zh: '訂閱', en: 'Subscribe', ja: '購読する' }, soon: true }] } },
       ]
     },
 
@@ -267,25 +249,35 @@ window.SITE_ROOMS = {
         { id: 'shelves', r: [0, 0, 365, 610], label: { zh: '書架', en: 'Bookshelves', ja: '本棚' }, primary: true,
           panel: { type: 'tabs', style: 'books', title: { zh: '學院設定資料', en: 'Academy lore', ja: '学院の設定資料' },
             tabs: [
-              { label: { zh: '學院沿革', en: 'History', ja: '学院の沿革' }, body: [{ zh: '【待定稿】希恩絲學院的由來。', en: '[Draft] How the academy began.', ja: '【確定前】学院のはじまり。' }] },
-              { label: { zh: '校徽由來', en: 'The crest', ja: '校章の由来' }, body: [{ zh: '【待定稿】藏青色盾徽、書本與月桂葉的意思。', en: '[Draft] What the navy shield, book and laurel mean.', ja: '【確定前】紺色の盾、本、月桂樹の意味。' }] },
+              { label: { zh: '學院沿革', en: 'History', ja: '学院の沿革' }, body: [{ zh: '希恩絲學院誕生在第二次科學革命之後。那場革命把知識從少數學者與貴族的手中，交回每一個人的手裡——普通市民、工匠、學生，甚至年輕的女僕，都開始有機會參與實驗、發明與研究。', en: 'Science Academy was born after the Second Scientific Revolution — the movement that took knowledge out of the hands of a few scholars and nobles and gave it back to everyone. Ordinary citizens, craftspeople, students, and even young maids began to take part in experiments, inventions and research.', ja: '希恩絲学院は、第二次科学革命のあとに生まれました。その革命は、知識を少数の学者と貴族の手から、すべての人の手へと戻しました。普通の市民、職人、学生、そして若いメイドまでもが、実験や発明、研究に参加できるようになったのです。' }, { zh: '學院就是在這樣的浪潮裡成立的學術機構。學生們在這裡學習數學、天文學、自然哲學與材料科學，也透過手工製作、實驗與社團活動，把知識用進日常生活。學院的精神是：讓知識成為每個人的力量，讓好奇心成為探索世界的起點。', en: 'The academy was founded in that tide, as a place where students learn mathematics, astronomy, natural philosophy and materials science — and, through making, experiments and club activities, put knowledge to work in daily life. Its spirit: let knowledge become everyone’s strength, and curiosity the starting point of every exploration.', ja: '学院はその流れの中で生まれた学術機関です。学生たちは数学、天文学、自然哲学、材料科学を学び、手作りや実験、部活動を通して知識を日常に活かします。学院の精神は——知識をすべての人の力に、好奇心を世界を探索する出発点に。' }] },
+              { label: { zh: '七大不可思議', en: 'Seven mysteries', ja: '七不思議' }, body: [{ zh: '學院裡口耳相傳的七件怪事。信不信，就交給來訪的你了。', en: 'Seven strange tales passed down around the academy. Whether to believe them is up to you.', ja: '学院に伝わる七つの怪談。信じるかどうかは、訪れたあなた次第。' }], list: [
+                { zh: '一・圖書館二樓的腳步聲：閉館後，環廊上會傳來慢慢走過的腳步聲，但樓上一個人都沒有。', en: '1. Footsteps on the library’s upper floor — after closing, slow steps cross the gallery, though no one is up there.', ja: '一・図書館2階の足音：閉館後、回廊をゆっくり歩く足音がするのに、誰もいない。' },
+                { zh: '二・會自己轉的地球儀：圖書館的地球儀，偶爾會在半夜自己轉向，停在沒有人聽過的地名上。', en: '2. The globe that turns by itself — sometimes it stops, in the middle of the night, on a place name no one has ever heard.', ja: '二・ひとりでに回る地球儀：真夜中に回って、誰も聞いたことのない地名で止まることがある。' },
+                { zh: '三・金庫裡的天秤：沒有人碰的時候，天秤會自己傾斜——聽說是在稱量還沒說出口的願望。', en: '3. The vault scales — untouched, they sometimes tip, said to be weighing wishes not yet spoken aloud.', ja: '三・金庫の天秤：誰も触っていないのに傾くことがある。まだ言葉にならない願いを量っているのだという。' },
+                { zh: '四・食堂壁爐的火：最冷的夜裡，壁爐會自己燒起來，像在等最後一位客人回家。', en: '4. The canteen fireplace — on the coldest nights it lights itself, as if waiting for the last guest to come home.', ja: '四・食堂の暖炉の火：いちばん寒い夜、ひとりでに火が灯る。最後のお客様を待っているように。' },
+                { zh: '五・會多出一位的合照：活動教室的合照裡，偶爾會多出一位穿著舊制服的少女，誰也不認識她。', en: '5. The extra girl in group photos — now and then a girl in an old uniform appears in Event Hall photos, and nobody knows her.', ja: '五・集合写真の余分な一人：イベント教室の写真に、旧制服の少女が写り込むことがある。誰も彼女を知らない。' },
+                { zh: '六・風紀室的鐘：風紀室的時鐘停在某個時刻很多年了，但每到放課後，它就會準時響一聲。', en: '6. The discipline office clock — stopped at the same time for years, yet it chimes once, right on time, every day after school.', ja: '六・風紀室の時計：何年も同じ時刻で止まっているのに、放課後になると正確に一度だけ鳴る。' },
+                { zh: '七・小希知道你的名字：第一次來訪的客人，小希有時會先喊出你的名字——她說，是書頁告訴她的。', en: '7. Xiaoxi knows your name — sometimes she greets a first-time guest by name. She says the pages told her.', ja: '七・小希はあなたの名前を知っている：初めてのお客様の名前を、先に呼ぶことがある。本のページが教えてくれるのだそう。' }
+              ] },
               { label: { zh: '校規', en: 'Rules', ja: '校則' }, body: [{ zh: '校規放在本館的風紀室。', en: 'The rules are kept in the Discipline Office in the Main Hall.', ja: '校則は本館の風紀委員室にあります。' }], actions: [{ label: { zh: '去風紀室', en: 'Go to the Discipline Office', ja: '風紀委員室へ' }, go: 'discipline' }] },
-              { label: { zh: '用語集', en: 'Glossary', ja: '用語集' }, list: [{ zh: '放課後：女僕研究社的營業時間', en: 'After school: when the Maid Club is open', ja: '放課後：メイド研究会の営業時間' }, { zh: '入學：第一次來店', en: 'Enrolment: your first visit', ja: '入学：はじめてのご来店' }, { zh: '更多用語【待定稿】', en: 'More terms [draft]', ja: 'ほかの用語【確定前】' }] },
+              { label: { zh: '詳細世界觀', en: 'The world in detail', ja: '世界観の詳細' }, body: [{ zh: '希恩絲學院所在的地方，是一個與我們的世界有著相同自然法則、卻走上不同道路的平行世界。這裡沒有經歷工業革命，人類沒有把文明建立在大型機械與電子設備上，而是在漫長的探索裡，發現自然界除了物質與能量，還存在著尚未被完全理解的資訊秩序。', en: 'The academy stands in a parallel world — the same laws of nature as ours, but a different road taken. There was no industrial revolution here. Instead of building civilisation on heavy machinery and electronics, people slowly discovered that nature holds not only matter and energy, but an order of information not yet fully understood.', ja: '希恩絲学院のある場所は、私たちの世界と同じ自然法則を持ちながら、違う道を歩んだ平行世界です。ここでは産業革命が起こらず、人類は文明を大型機械と電子機器の上に築きませんでした。長い探索の中で、自然には物質とエネルギーのほかに、まだ完全には理解されていない情報の秩序があると気づいたのです。' }, { zh: '這個世界最具代表性的技術，叫做自然資訊工藝：讓晶體、礦物、植物與菌絲這些天然材料，透過結構、排列與交互作用，形成能處理資訊的系統。它有四大領域——結晶學、礦物學、生物資訊學與複合工藝學。而把這套技術推進到彷彿擁有智慧的程度，就是自然智慧：它不是會說話的機器人，也不是螢幕裡的助理，而是融進材料與工具之中的運算。', en: 'Its signature technology is Natural Information Craft: crystals, minerals, plants and mycelium arranged so their structures and interactions process information. It has four fields — crystallography, mineralogy, bioinformatics and composite craft. Pushed far enough, it becomes Natural Intelligence: not a talking robot, not an assistant on a screen, but computation woven into materials and tools themselves.', ja: 'この世界を代表する技術は「自然情報工芸」。結晶、鉱物、植物、菌糸といった天然素材が、構造と配列と相互作用によって情報を処理する仕組みです。分野は四つ——結晶学、鉱物学、生物情報学、複合工芸学。そしてこの技術が知性のように振る舞うところまで進んだものが「自然知性」。話すロボットでも、画面の中のアシスタントでもなく、素材と道具の中に溶け込んだ演算です。' }, { zh: '所以這個世界的科技，常常不像科技：一件木製小玩具、一組玻璃器皿、一顆漂亮的水晶，都可能藏著複雜的設計。城市與學院保留著歐洲古典的模樣——石材、木材與玻璃，手稿、書信與圖書館。人們相信，科學與藝術、工藝從來沒有分開過。', en: 'So technology here rarely looks like technology: a small wooden toy, a set of glassware, a beautiful crystal may hide intricate design. Cities and academies keep a classical European face — stone, wood and glass; manuscripts, letters and libraries. Here, science, art and craft were never separate things.', ja: 'だからこの世界の技術は、技術らしく見えないことが多いのです。小さな木のおもちゃ、ガラス器具、美しい水晶の中に、複雑な設計が隠れていることも。街と学院はヨーロッパ古典の姿を保ち——石材、木材、ガラス、手稿、手紙、図書館。科学と芸術と工芸は、ここでは決して分かれていません。' }], actions: [{ label: { zh: '回地球儀看簡介', en: 'Back to the globe', ja: '地球儀の紹介へ' }, spot: 'globe' }] },
               { label: { zh: '季節與傳統', en: 'Seasons', ja: '季節と伝統' }, body: [{ zh: '學院一年的活動在活動教室的年曆上。', en: 'The year’s events are on the calendar in the Event Hall.', ja: '1年の行事はイベント教室の年間予定にあります。' }], actions: [{ label: { zh: '看年曆', en: 'See the calendar', ja: '年間予定を見る' }, go: 'events' }] }
             ] } },
         { id: 'globe', r: [770, 460, 140, 225], label: { zh: '地球儀', en: 'Globe', ja: '地球儀' },
           panel: { type: 'doc', title: { zh: '世界觀', en: 'The world', ja: '世界観' },
-            body: [{ zh: '【待定稿】學院座落在哪裡、是什麼樣的地方。', en: '[Draft] Where the academy is and what kind of place it is.', ja: '【確定前】学院はどこにあって、どんな場所なのか。' }] } },
-        { id: 'banner', r: [775, 295, 165, 110], label: { zh: '二樓布幔', en: 'Balcony banner', ja: '2階の垂れ幕' },
-          panel: { type: 'doc', title: { zh: '校訓', en: 'Motto', ja: '校訓' },
-            body: [{ zh: '布幔還沒繡上字。校訓【待定稿】。', en: 'The banner hasn’t been embroidered yet. Motto [draft].', ja: '垂れ幕にはまだ刺繍がありません。校訓【確定前】。' }] } },
+            body: [{ zh: '這顆地球儀畫的，不是你熟悉的那個世界。希恩絲學院所在的世界沒有經歷工業革命——人們發現，自然材料本身就能處理資訊：晶體會記憶狀態、菌絲會傳遞訊號。於是文明沿著「自然資訊工藝」的路走下去，把智慧織進木頭、玻璃與水晶裡，城市也留住了歐洲古典的模樣。想讀完整的世界設定，左邊書架上有分冊。', en: 'This globe does not show the world you know. In the academy’s world there was no industrial revolution — people found that natural materials themselves can process information: crystals remember states, mycelium carries signals. So civilisation followed Natural Information Craft, weaving intelligence into wood, glass and crystal, and the cities kept their classical European face. The full setting is shelved on the left, in volumes.', ja: 'この地球儀に描かれているのは、あなたの知る世界ではありません。学院のある世界では産業革命が起こらず、人々は天然素材そのものが情報を処理できると発見しました——結晶は状態を記憶し、菌糸は信号を伝えます。文明は「自然情報工芸」の道を進み、知性を木とガラスと水晶に織り込み、街はヨーロッパ古典の姿を保ちました。詳しい設定は、左の本棚の分冊でどうぞ。' }],
+            actions: [{ label: { zh: '看詳細世界觀', en: 'Read the detailed worldview', ja: '詳しい世界観を読む' }, spot: 'shelves', tab: 3 }] } },
+        { id: 'banner', r: [775, 295, 165, 110], label: { zh: '學院標誌', en: 'Academy emblem', ja: '学院のエンブレム' },
+          panel: { type: 'doc', title: { zh: '學院標誌', en: 'The academy emblem', ja: '学院のエンブレム' },
+            body: [{ zh: '二樓布幔上繡著的，是希恩絲學院的校徽。藏青色的盾徽中央，是字母 S 與環繞它的軌道環——象徵知識像星辰一樣運轉，永遠繞著好奇心前進。盾裡有一本攤開的書，盾外環著月桂葉，頂上繫著一朵百合花結。', en: 'Embroidered on the balcony banner is the crest of Science Academy. At the centre of the navy shield, the letter S wears a ring like an orbit — knowledge turning like the stars, forever circling curiosity. Inside the shield is an open book; laurel leaves wreath it, and a single lily knot crowns the top.', ja: '2階の垂れ幕に刺繍されているのは、希恩絲学院の校章です。紺色の盾の中央には、軌道の環をまとった文字 S——知識が星のように巡り、好奇心のまわりを回り続ける象徴。盾の中には開かれた本、周りには月桂樹の葉、上には一輪の百合の結び目。' }, { zh: '校徽只用兩種顏色：學院藏青與香檳奶油。正式場合寫作「私立希恩絲學院」，下方是 SCIENCE ACADEMY。它出現在制服的胸針上、圍裙的左下角，還有學院的每一面旗幟上。', en: 'The crest uses only two colours: Academy Navy and Champagne Cream. In formal use it reads 私立希恩絲學院 above the words SCIENCE ACADEMY. You will find it on the uniform brooch, on the lower-left of the apron, and on every banner the academy flies.', ja: '校章の色は二色だけ——アカデミーネイビーとシャンパンクリーム。正式には「私立希恩絲学院」、下に SCIENCE ACADEMY と記します。制服のブローチ、エプロンの左下、そして学院のすべての旗に、この校章があります。' }] } },
         { id: 'stairs', r: [1360, 195, 170, 365], label: { zh: '螺旋梯', en: 'Spiral stairs', ja: 'らせん階段' },
           panel: { type: 'doc', title: { zh: '二樓', en: 'Upper floor', ja: '2階' },
             body: [{ zh: '二樓環廊還沒開放，之後會放更多資料。', en: 'The upper gallery isn’t open yet. More to come.', ja: '2階の回廊はまだ開いていません。今後公開予定です。' }] } },
         { id: 'crystals', r: [1345, 590, 325, 75], label: { zh: '礦晶標本', en: 'Crystal specimens', ja: '鉱石の標本' },
-          panel: { type: 'block', key: 'rumor' } },
-        { id: 'tables', r: [40, 585, 600, 280], label: { zh: '閱覽桌', en: 'Reading tables', ja: '閲覧机' },
-          panel: { type: 'block', key: 'rules' } }
+          panel: { type: 'doc', title: { zh: '礦晶標本', en: 'Crystal specimens', ja: '鉱石の標本' },
+            body: [{ zh: '右邊櫃子裡排著的礦晶標本，是自然資訊工藝的起點。在這個世界裡，晶體不只是漂亮的石頭——它們的結構能回應訊號、保留受過刺激後的狀態，是把「資訊」寫進自然材料的第一把鑰匙。', en: 'The crystal specimens in the right-hand cabinet are where Natural Information Craft begins. In this world, crystals are not merely beautiful stones — their structures answer signals and retain the states that stimuli leave behind: the first key to writing information into natural materials.', ja: '右の棚に並ぶ鉱石の標本は、自然情報工芸の出発点です。この世界では、結晶はただの美しい石ではありません——その構造は信号に応答し、受けた刺激の状態を保ちます。自然素材に「情報」を書き込む、最初の鍵です。' }],
+            list: [{ zh: '晶體計時器：利用晶體規律的振盪來測量時間', en: 'Crystal timers: measuring time by a crystal’s regular oscillation', ja: '結晶時計：結晶の規則的な振動で時間を測る' }, { zh: '狀態記憶：晶體保留受刺激後的物理狀態，成為自然演算的材料', en: 'State memory: crystals keep the physical state a stimulus leaves, becoming material for natural computation', ja: '状態記憶：刺激を受けた状態を保ち、自然演算の材料になる' }, { zh: '訊號反應：不同礦物組合，會產生單一材料沒有的功能', en: 'Signal response: combined minerals gain functions no single material has', ja: '信号応答：鉱物の組み合わせで、単体にはない機能が生まれる' }, { zh: '自然演算盒：以複合材料模組完成簡單的資訊判斷，礦晶是它的核心', en: 'Natural computing boxes: composite modules making simple judgements — with crystals at their core', ja: '自然演算ボックス：複合素材のモジュールで簡単な情報判断を行う、その核が鉱石' }] } }
+
       ]
     },
 
@@ -299,36 +291,35 @@ window.SITE_ROOMS = {
       props: [{ type: 'menu', x: 312, y: 668, w: 62 }, { type: 'menu', x: 806, y: 700, w: 62 }, { type: 'menu', x: 1300, y: 668, w: 62 }],
       menu: {
         title: { zh: '學生食堂菜單', en: 'Canteen menu', ja: '学生食堂メニュー' },
-        note: { zh: '主餐由杉盒便當製所 博館店供應，價格依店家公告為準', en: 'Mains are supplied by Shan He Bento (Boguan); prices follow the shop’s announcements', ja: 'メインは杉盒便當製所 博館店の提供です。価格は店舗の表示に準じます' },
+        note: null,
         tabs: [
           { key: 'main', label: { zh: '主餐', en: 'Mains', ja: 'メイン' }, items: [
-            { name: { zh: '海南舒肥雞胸', en: 'Hainan sous-vide chicken breast', ja: '海南スービエ鶏むね' }, desc: { zh: '鮮嫩舒肥雞胸搭配鹹香蔥油醬，清爽順口，每一口都吃得到蔥香。', en: 'Tender sous-vide chicken breast with savoury scallion oil — light and full of flavour.', ja: 'しっとりスービエ鶏むねに香りよいネギ油ソース。あっさり爽やか。' }, price: 'NT$169', tag: { zh: '人氣', en: 'Popular', ja: '人気' } },
-            { name: { zh: '口水舒肥雞胸', en: 'Sous-vide chicken breast, mouth-watering style', ja: 'よだれ鶏むね（スービエ）' }, desc: { zh: '鮮嫩舒肥雞胸淋上香辣口水醬，微麻帶勁、香氣十足，開胃又下飯。', en: 'Sous-vide chicken breast under a spicy, gently numbing sauce — very appetising.', ja: 'スービエ鶏むねに香辣ダレ。ほのかなシビれが食欲をそそります。' }, price: 'NT$169' },
-            { name: { zh: '泰式檸香舒肥雞胸', en: 'Thai lemon sous-vide chicken breast', ja: 'タイ風レモン鶏むね（スービエ）' }, desc: { zh: '舒肥雞肉鮮嫩多汁，搭配泰式檸香，酸香清爽。※ 含香菜。', en: 'Juicy sous-vide chicken with Thai lemon — bright and refreshing. *Contains coriander.', ja: 'タイ風レモンの酸味が爽やか。※パクチー入り。' }, price: 'NT$169' },
-            { name: { zh: '簡單素餐盒', en: 'Simple vegetarian box', ja: 'シンプルベジタブルボックス' }, desc: { zh: '以時蔬與半顆蛋為主的素餐盒，簡單清爽。', en: 'A simple vegetarian box with seasonal vegetables and half an egg.', ja: '旬の野菜と半分の卵の、シンプルなベジボックス。' }, price: 'NT$169' },
-            { name: { zh: '蔥油海南雞', en: 'Hainan chicken with scallion oil', ja: 'ネギ油の海南チキン' }, desc: { zh: '使用新鮮雞腿肉舒肥，搭配經典蔥油醬，清爽油嫩多汁。', en: 'Sous-vide chicken leg with classic scallion oil — juicy and light.', ja: 'スービエ鶏ももに定番のネギ油。ジューシーで爽やか。' }, price: 'NT$189' },
-            { name: { zh: '香辣口水雞', en: 'Spicy mouth-watering chicken', ja: '香辣よだれ鶏' }, desc: { zh: '使用新鮮雞腿肉舒肥，搭配自製獨門口水醬，香而微辣。', en: 'Sous-vide chicken leg with the house spicy sauce — fragrant with a gentle kick.', ja: 'スービエ鶏ももに自家製の香辣ダレ。香り高く、ほどよい辛さ。' }, price: 'NT$189' },
-            { name: { zh: '泰式檸香舒肥雞', en: 'Thai lemon sous-vide chicken', ja: 'タイ風レモンチキン（スービエ）' }, desc: { zh: '舒肥雞肉鮮嫩多汁，搭配泰式檸香風味，酸香清爽、開胃順口。※ 含香菜。', en: 'Juicy sous-vide chicken leg with Thai lemon. *Contains coriander.', ja: 'タイ風レモンの酸味が爽やか。※パクチー入り。' }, price: 'NT$189' },
-            { name: { zh: '義式香料爐烤雞', en: 'Italian-spiced roast chicken', ja: 'イタリアンスパイスのローストチキン' }, desc: { zh: '選用去骨雞腿肉，以義式香料醃製爐烤，杉盒獨特風味。', en: 'Boneless chicken leg marinated in Italian spices and roasted.', ja: '骨なし鶏ももをイタリアンスパイスで漬け込み、炉焼きに。' }, price: 'NT$199' },
-            { name: { zh: '香蒜雞腿排', en: 'Garlic chicken leg steak', ja: 'ガーリックチキンステーキ' }, desc: { zh: '選用去骨雞腿肉，拌入新鮮蒜頭及椒鹽，經典台味。', en: 'Boneless chicken leg with fresh garlic and pepper salt — a classic Taiwanese flavour.', ja: '骨なし鶏ももに生ニンニクと椒塩。定番の台湾の味。' }, price: 'NT$199', tag: { zh: '人氣', en: 'Popular', ja: '人気' } },
-            { name: { zh: '醬香照燒雞', en: 'Teriyaki-glazed chicken', ja: '照り焼きチキン' }, desc: { zh: '去骨雞腿裹上醬香照燒醬，鹹甜下飯。', en: 'Boneless chicken leg in a savoury-sweet teriyaki glaze.', ja: '骨なし鶏ももに照り焼きソース。甘辛くてごはんが進みます。' }, price: 'NT$199' },
-            { name: { zh: '義式香料蝦', en: 'Italian-spiced prawns', ja: 'イタリアンスパイス海老' }, desc: { zh: '去殼鮮蝦以匈牙利紅椒與義式香料醃製，鮮甜彈牙，無需剝殼。', en: 'Peeled prawns marinated with Hungarian paprika and Italian spices — sweet and springy.', ja: '殻むき海老をパプリカとイタリアンスパイスで。甘くてぷりぷり、殻むき不要。' }, price: 'NT$230' },
-            { name: { zh: '檸檬椒鹽鮭魚', en: 'Lemon pepper-salt salmon', ja: 'レモン椒塩サーモン' }, desc: { zh: '鮮嫩鮭魚搭配檸檬清香與椒鹽提味，清爽不失鮮美。', en: 'Tender salmon with lemon and pepper salt — fresh and delicate.', ja: '柔らかなサーモンにレモンの香りと椒塩。爽やかで旨みたっぷり。' }, price: 'NT$230' },
-            { name: { zh: '檸香慢蒸鱸魚', en: 'Lemon slow-steamed sea bass', ja: 'レモンの慢蒸スズキ' }, desc: { zh: '選用新鮮鱸魚低溫慢蒸，保留細嫩口感，搭配自製香檸醬，清爽滑嫩。※ 含香菜。', en: 'Fresh sea bass slow-steamed with a house lemon sauce. *Contains coriander.', ja: '新鮮なスズキを低温でじっくり蒸し、自家製レモンソースで。※パクチー入り。' }, price: 'NT$230' },
-            { name: { zh: '黑胡椒骰牛', en: 'Black-pepper diced beef', ja: '黒胡椒サイコロ牛' }, desc: { zh: '選用美國 Choice 板腱舒肥，骰子牛撒上特選粗黑胡椒鹽。', en: 'US Choice flat-iron sous-vide, diced and dusted with coarse black-pepper salt.', ja: 'アメリカ産Choice板腱のスービエをサイコロ状に。粗挽き黒胡椒塩で。' }, price: 'NT$240' },
-            { name: { zh: '老饕嫩牛', en: 'Gourmet tender beef', ja: '老饕嫩牛' }, desc: { zh: '精選嫩牛肉，口感軟嫩，專為懂吃的客人準備。', en: 'Selected tender beef, soft and rich — for those who know.', ja: '厳選した嫩牛肉。柔らかく、味わい深く。' }, price: 'NT$240' },
-            { name: { zh: '山藥排骨湯', en: 'Yam and pork-rib soup', ja: '山芋とスペアリブのスープ' }, desc: { zh: '山藥的自然甜味融進湯裡，山藥綿、排骨香，清爽又好喝。', en: 'Yam melts into the broth with pork ribs — clear, sweet and comforting.', ja: '山芋の自然な甘みが溶け込む澄んだスープ。ほっとする味。' }, price: 'NT$99' },
-            { name: { zh: '海南雞拼骰牛', en: 'Hainan chicken & diced beef', ja: '海南雞拼骰牛' }, desc: { zh: '招牌蔥油海南雞配上一整份美國 Choice 板腱舒肥骰子牛，一次滿足想吃雞與牛的慾望。', en: 'Signature Hainan chicken plus a full portion of diced beef.', ja: '看板の海南チキンとサイコロ牛の盛り合わせ。' }, price: 'NT$280' },
-            { name: { zh: '海南雞拼義式蝦', en: 'Hainan chicken & Italian prawns', ja: '海南雞拼義式蝦' }, desc: { zh: '蔥油海南雞＋義式香料蝦，雞肉與海鮮一次滿足。', en: 'Hainan chicken + Italian-spiced prawns.', ja: '海南チキン＋イタリアンスパイス海老。' }, price: 'NT$280' },
-            { name: { zh: '口水雞拼骰牛', en: 'Mouth-watering chicken & diced beef', ja: '口水雞拼骰牛' }, desc: { zh: '獨門香辣口水雞，配上一整份美國 Choice 板腱骰子牛。', en: 'Spicy mouth-watering chicken + diced beef.', ja: '香辣よだれ鶏＋サイコロ牛。' }, price: 'NT$280' },
-            { name: { zh: '口水雞拼義式蝦', en: 'Mouth-watering chicken & Italian prawns', ja: '口水雞拼義式蝦' }, desc: { zh: '香辣口水雞＋義式香料蝦，香辣與鮮甜。', en: 'Spicy chicken + Italian-spiced prawns.', ja: '香辣よだれ鶏＋イタリアンスパイス海老。' }, price: 'NT$280' },
-            { name: { zh: '爐烤雞拼骰牛', en: 'Roast chicken & diced beef', ja: '爐烤雞拼骰牛' }, desc: { zh: '義式香料爐烤雞＋骰子牛。', en: 'Italian roast chicken + diced beef.', ja: 'イタリアンローストチキン＋サイコロ牛。' }, price: 'NT$280' },
-            { name: { zh: '爐烤雞拼義式蝦', en: 'Roast chicken & Italian prawns', ja: '爐烤雞拼義式蝦' }, desc: { zh: '義式香料爐烤雞＋義式香料蝦。', en: 'Italian roast chicken + Italian-spiced prawns.', ja: 'イタリアンローストチキン＋イタリアンスパイス海老。' }, price: 'NT$280' },
-            { name: { zh: '香蒜雞拼骰牛', en: 'Garlic chicken & diced beef', ja: '香蒜雞拼骰牛' }, desc: { zh: '香蒜雞腿排＋骰子牛，蒜香與肉香。', en: 'Garlic chicken + diced beef.', ja: 'ガーリックチキン＋サイコロ牛。' }, price: 'NT$280' },
-            { name: { zh: '香蒜雞拼義式蝦', en: 'Garlic chicken & Italian prawns', ja: '香蒜雞拼義式蝦' }, desc: { zh: '香蒜雞腿排＋義式香料蝦。', en: 'Garlic chicken + Italian-spiced prawns.', ja: 'ガーリックチキン＋イタリアンスパイス海老。' }, price: 'NT$280' },
-            { name: { zh: '義式蝦拼骰牛', en: 'Italian prawns & diced beef', ja: '義式蝦拼骰牛' }, desc: { zh: '義式香料蝦＋骰子牛，海陸雙拼。', en: 'Italian-spiced prawns + diced beef — surf and turf.', ja: 'イタリアンスパイス海老＋サイコロ牛の海陸盛り。' }, price: 'NT$300' },
-            { name: { zh: '檸檬鮭魚拼義式蝦', en: 'Lemon salmon & Italian prawns', ja: '檸檬鮭魚拼義式蝦' }, desc: { zh: '檸檬椒鹽鮭魚＋義式香料蝦，海鮮雙拼。', en: 'Lemon salmon + Italian-spiced prawns — a seafood duo.', ja: 'レモンサーモン＋イタリアンスパイス海老の海鮮盛り。' }, price: 'NT$300' },
-            { name: { zh: '檸檬鮭魚拼骰牛', en: 'Lemon salmon & diced beef', ja: '檸檬鮭魚拼骰牛' }, desc: { zh: '一整份檸檬椒鹽鮭魚配上美國 Choice 板腱牛，豪華享受，營養和蛋白質爆表。', en: 'A whole lemon salmon with US Choice beef — the deluxe choice.', ja: 'レモンサーモンと板腱牛の豪華な盛り合わせ。' }, price: 'NT$320' }
+            { name: { zh: '海南舒肥雞胸', en: 'Hainan sous-vide chicken breast', ja: '海南スービエ鶏むね' }, img: 'assets/img/dish-01.webp', desc: { zh: '鮮嫩舒肥雞胸搭配鹹香蔥油醬，清爽順口，每一口都吃得到蔥香。', en: 'Tender sous-vide chicken breast with savoury scallion oil — light and full of flavour.', ja: 'しっとりスービエ鶏むねに香りよいネギ油ソース。あっさり爽やか。' }, price: 'NT$209', tag: { zh: '人氣', en: 'Popular', ja: '人気' } },
+            { name: { zh: '口水舒肥雞胸', en: 'Sous-vide chicken breast, mouth-watering style', ja: 'よだれ鶏むね（スービエ）' }, img: 'assets/img/dish-02.webp', desc: { zh: '鮮嫩舒肥雞胸淋上香辣口水醬，微麻帶勁、香氣十足，開胃又下飯。', en: 'Sous-vide chicken breast under a spicy, gently numbing sauce — very appetising.', ja: 'スービエ鶏むねに香辣ダレ。ほのかなシビれが食欲をそそります。' }, price: 'NT$209' },
+            { name: { zh: '泰式檸香舒肥雞胸', en: 'Thai lemon sous-vide chicken breast', ja: 'タイ風レモン鶏むね（スービエ）' }, img: 'assets/img/dish-03.webp', desc: { zh: '舒肥雞肉鮮嫩多汁，搭配泰式檸香，酸香清爽。※ 含香菜。', en: 'Juicy sous-vide chicken with Thai lemon — bright and refreshing. *Contains coriander.', ja: 'タイ風レモンの酸味が爽やか。※パクチー入り。' }, price: 'NT$209' },
+            { name: { zh: '簡單素餐盒', en: 'Simple vegetarian box', ja: 'シンプルベジタブルボックス' }, img: 'assets/img/dish-04.webp', desc: { zh: '以時蔬與半顆蛋為主的素餐盒，簡單清爽。', en: 'A simple vegetarian box with seasonal vegetables and half an egg.', ja: '旬の野菜と半分の卵の、シンプルなベジボックス。' }, price: 'NT$209' },
+            { name: { zh: '蔥油海南雞', en: 'Hainan chicken with scallion oil', ja: 'ネギ油の海南チキン' }, img: 'assets/img/dish-05.webp', desc: { zh: '使用新鮮雞腿肉舒肥，搭配經典蔥油醬，清爽油嫩多汁。', en: 'Sous-vide chicken leg with classic scallion oil — juicy and light.', ja: 'スービエ鶏ももに定番のネギ油。ジューシーで爽やか。' }, price: 'NT$229' },
+            { name: { zh: '香辣口水雞', en: 'Spicy mouth-watering chicken', ja: '香辣よだれ鶏' }, img: 'assets/img/dish-06.webp', desc: { zh: '使用新鮮雞腿肉舒肥，搭配自製獨門口水醬，香而微辣。', en: 'Sous-vide chicken leg with the house spicy sauce — fragrant with a gentle kick.', ja: 'スービエ鶏ももに自家製の香辣ダレ。香り高く、ほどよい辛さ。' }, price: 'NT$229' },
+            { name: { zh: '泰式檸香舒肥雞', en: 'Thai lemon sous-vide chicken', ja: 'タイ風レモンチキン（スービエ）' }, img: 'assets/img/dish-07.webp', desc: { zh: '舒肥雞肉鮮嫩多汁，搭配泰式檸香風味，酸香清爽、開胃順口。※ 含香菜。', en: 'Juicy sous-vide chicken leg with Thai lemon. *Contains coriander.', ja: 'タイ風レモンの酸味が爽やか。※パクチー入り。' }, price: 'NT$229' },
+            { name: { zh: '義式香料爐烤雞', en: 'Italian-spiced roast chicken', ja: 'イタリアンスパイスのローストチキン' }, img: 'assets/img/dish-08.webp', desc: { zh: '選用去骨雞腿肉，以義式香料醃製爐烤，杉盒獨特風味。', en: 'Boneless chicken leg marinated in Italian spices and roasted.', ja: '骨なし鶏ももをイタリアンスパイスで漬け込み、炉焼きに。' }, price: 'NT$239' },
+            { name: { zh: '香蒜雞腿排', en: 'Garlic chicken leg steak', ja: 'ガーリックチキンステーキ' }, img: 'assets/img/dish-09.webp', desc: { zh: '選用去骨雞腿肉，拌入新鮮蒜頭及椒鹽，經典台味。', en: 'Boneless chicken leg with fresh garlic and pepper salt — a classic Taiwanese flavour.', ja: '骨なし鶏ももに生ニンニクと椒塩。定番の台湾の味。' }, price: 'NT$239', tag: { zh: '人氣', en: 'Popular', ja: '人気' } },
+            { name: { zh: '醬香照燒雞', en: 'Teriyaki-glazed chicken', ja: '照り焼きチキン' }, img: 'assets/img/dish-10.webp', desc: { zh: '去骨雞腿裹上醬香照燒醬，鹹甜下飯。', en: 'Boneless chicken leg in a savoury-sweet teriyaki glaze.', ja: '骨なし鶏ももに照り焼きソース。甘辛くてごはんが進みます。' }, price: 'NT$239' },
+            { name: { zh: '義式香料蝦', en: 'Italian-spiced prawns', ja: 'イタリアンスパイス海老' }, img: 'assets/img/dish-11.webp', desc: { zh: '去殼鮮蝦以匈牙利紅椒與義式香料醃製，鮮甜彈牙，無需剝殼。', en: 'Peeled prawns marinated with Hungarian paprika and Italian spices — sweet and springy.', ja: '殻むき海老をパプリカとイタリアンスパイスで。甘くてぷりぷり、殻むき不要。' }, price: 'NT$270' },
+            { name: { zh: '檸檬椒鹽鮭魚', en: 'Lemon pepper-salt salmon', ja: 'レモン椒塩サーモン' }, img: 'assets/img/dish-12.webp', desc: { zh: '鮮嫩鮭魚搭配檸檬清香與椒鹽提味，清爽不失鮮美。', en: 'Tender salmon with lemon and pepper salt — fresh and delicate.', ja: '柔らかなサーモンにレモンの香りと椒塩。爽やかで旨みたっぷり。' }, price: 'NT$270' },
+            { name: { zh: '檸香慢蒸鱸魚', en: 'Lemon slow-steamed sea bass', ja: 'レモンの慢蒸スズキ' }, img: 'assets/img/dish-13.webp', desc: { zh: '選用新鮮鱸魚低溫慢蒸，保留細嫩口感，搭配自製香檸醬，清爽滑嫩。※ 含香菜。', en: 'Fresh sea bass slow-steamed with a house lemon sauce. *Contains coriander.', ja: '新鮮なスズキを低温でじっくり蒸し、自家製レモンソースで。※パクチー入り。' }, price: 'NT$270' },
+            { name: { zh: '黑胡椒骰牛', en: 'Black-pepper diced beef', ja: '黒胡椒サイコロ牛' }, img: 'assets/img/dish-14.webp', desc: { zh: '選用美國 Choice 板腱舒肥，骰子牛撒上特選粗黑胡椒鹽。', en: 'US Choice flat-iron sous-vide, diced and dusted with coarse black-pepper salt.', ja: 'アメリカ産Choice板腱のスービエをサイコロ状に。粗挽き黒胡椒塩で。' }, price: 'NT$280' },
+            { name: { zh: '老饕嫩牛', en: 'Gourmet tender beef', ja: '老饕嫩牛' }, img: 'assets/img/dish-15.webp', desc: { zh: '精選嫩牛肉，口感軟嫩，專為懂吃的客人準備。', en: 'Selected tender beef, soft and rich — for those who know.', ja: '厳選した嫩牛肉。柔らかく、味わい深く。' }, price: 'NT$240' },
+            { name: { zh: '海南雞拼骰牛', en: 'Hainan chicken & diced beef', ja: '海南雞拼骰牛' }, img: 'assets/img/dish-16.webp', desc: { zh: '招牌蔥油海南雞配上一整份美國 Choice 板腱舒肥骰子牛，一次滿足想吃雞與牛的慾望。', en: 'Signature Hainan chicken plus a full portion of diced beef.', ja: '看板の海南チキンとサイコロ牛の盛り合わせ。' }, price: 'NT$320' },
+            { name: { zh: '海南雞拼義式蝦', en: 'Hainan chicken & Italian prawns', ja: '海南雞拼義式蝦' }, img: 'assets/img/dish-17.webp', desc: { zh: '蔥油海南雞＋義式香料蝦，雞肉與海鮮一次滿足。', en: 'Hainan chicken + Italian-spiced prawns.', ja: '海南チキン＋イタリアンスパイス海老。' }, price: 'NT$320' },
+            { name: { zh: '口水雞拼骰牛', en: 'Mouth-watering chicken & diced beef', ja: '口水雞拼骰牛' }, img: 'assets/img/dish-18.webp', desc: { zh: '獨門香辣口水雞，配上一整份美國 Choice 板腱骰子牛。', en: 'Spicy mouth-watering chicken + diced beef.', ja: '香辣よだれ鶏＋サイコロ牛。' }, price: 'NT$320' },
+            { name: { zh: '口水雞拼義式蝦', en: 'Mouth-watering chicken & Italian prawns', ja: '口水雞拼義式蝦' }, img: 'assets/img/dish-19.webp', desc: { zh: '香辣口水雞＋義式香料蝦，香辣與鮮甜。', en: 'Spicy chicken + Italian-spiced prawns.', ja: '香辣よだれ鶏＋イタリアンスパイス海老。' }, price: 'NT$320' },
+            { name: { zh: '爐烤雞拼骰牛', en: 'Roast chicken & diced beef', ja: '爐烤雞拼骰牛' }, img: 'assets/img/dish-20.webp', desc: { zh: '義式香料爐烤雞＋骰子牛。', en: 'Italian roast chicken + diced beef.', ja: 'イタリアンローストチキン＋サイコロ牛。' }, price: 'NT$320' },
+            { name: { zh: '爐烤雞拼義式蝦', en: 'Roast chicken & Italian prawns', ja: '爐烤雞拼義式蝦' }, img: 'assets/img/dish-21.webp', desc: { zh: '義式香料爐烤雞＋義式香料蝦。', en: 'Italian roast chicken + Italian-spiced prawns.', ja: 'イタリアンローストチキン＋イタリアンスパイス海老。' }, price: 'NT$320' },
+            { name: { zh: '香蒜雞拼骰牛', en: 'Garlic chicken & diced beef', ja: '香蒜雞拼骰牛' }, img: 'assets/img/dish-22.webp', desc: { zh: '香蒜雞腿排＋骰子牛，蒜香與肉香。', en: 'Garlic chicken + diced beef.', ja: 'ガーリックチキン＋サイコロ牛。' }, price: 'NT$320' },
+            { name: { zh: '香蒜雞拼義式蝦', en: 'Garlic chicken & Italian prawns', ja: '香蒜雞拼義式蝦' }, img: 'assets/img/dish-23.webp', desc: { zh: '香蒜雞腿排＋義式香料蝦。', en: 'Garlic chicken + Italian-spiced prawns.', ja: 'ガーリックチキン＋イタリアンスパイス海老。' }, price: 'NT$320' },
+            { name: { zh: '義式蝦拼骰牛', en: 'Italian prawns & diced beef', ja: '義式蝦拼骰牛' }, img: 'assets/img/dish-24.webp', desc: { zh: '義式香料蝦＋骰子牛，海陸雙拼。', en: 'Italian-spiced prawns + diced beef — surf and turf.', ja: 'イタリアンスパイス海老＋サイコロ牛の海陸盛り。' }, price: 'NT$340' },
+            { name: { zh: '檸檬鮭魚拼義式蝦', en: 'Lemon salmon & Italian prawns', ja: '檸檬鮭魚拼義式蝦' }, img: 'assets/img/dish-25.webp', desc: { zh: '檸檬椒鹽鮭魚＋義式香料蝦，海鮮雙拼。', en: 'Lemon salmon + Italian-spiced prawns — a seafood duo.', ja: 'レモンサーモン＋イタリアンスパイス海老の海鮮盛り。' }, price: 'NT$340' },
+            { name: { zh: '檸檬鮭魚拼骰牛', en: 'Lemon salmon & diced beef', ja: '檸檬鮭魚拼骰牛' }, img: 'assets/img/dish-26.webp', desc: { zh: '一整份檸檬椒鹽鮭魚配上美國 Choice 板腱牛，豪華享受，營養和蛋白質爆表。', en: 'A whole lemon salmon with US Choice beef — the deluxe choice.', ja: 'レモンサーモンと板腱牛の豪華な盛り合わせ。' }, price: 'NT$360' }
           ] },
           { key: 'set', label: { zh: '套餐服務', en: 'Set services', ja: 'セットサービス' }, items: [
             { name: { zh: '畫盤', en: 'Plate drawing', ja: 'お皿アート' }, desc: { zh: '在學院的餐盤上，用巧克力醬為你畫圖；送兩塊英國餅乾，並為你鋪好桌墊。', en: 'A drawing in chocolate sauce on an academy plate; includes two British biscuits, and we lay your table mat.', ja: '学院のお皿にチョコレートソースで絵を描きます。イギリスのビスケット2枚付き、テーブルマットも敷きます。' }, price: 'NT$150' },
@@ -338,7 +329,9 @@ window.SITE_ROOMS = {
             { name: { zh: '可樂', en: 'Cola', ja: 'コーラ' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
             { name: { zh: '雪碧', en: 'Sprite', ja: 'スプライト' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
             { name: { zh: '咖啡', en: 'Coffee', ja: 'コーヒー' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
-            { name: { zh: '果汁', en: 'Juice', ja: 'ジュース' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } }
+            { name: { zh: '果汁', en: 'Juice', ja: 'ジュース' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
+            { name: { zh: '黃金蕎麥茶', en: 'Golden buckwheat tea', ja: '黄金そば茶' }, desc: { zh: '杉盒便當製所的黃金蕎麥茶，茶香清爽、回甘順口。', en: 'Golden buckwheat tea from Shan He Bento — light, fragrant and smooth.', ja: '杉盒便當製所の黄金そば茶。香ばしく、すっきりした後味。' }, price: 'NT$100' },
+            { name: { zh: '玫瑰烏龍茶', en: 'Rose oolong tea', ja: 'ローズ烏龍茶' }, desc: { zh: '杉盒便當製所的玫瑰烏龍茶，烏龍茶香裡帶著淡淡玫瑰氣息。', en: 'Rose oolong tea from Shan He Bento — oolong with a whisper of rose.', ja: '杉盒便當製所のローズ烏龍茶。烏龍の香りにバラの気配。' }, price: 'NT$100' }
           ] }
         ]
       },
@@ -350,34 +343,29 @@ window.SITE_ROOMS = {
       ]
     },
 
-    /* ───────── 部活教室（放課後女僕研究社）───────── */
+    /* ───────── 女僕咖啡廳───────── */
     club: {
       building: 'club', base: [1671, 941],
       chars: [{ src: 'assets/img/maid_curtsy.webp', ar: 0.556, x: 735, y: 905, h: 560, from: 'l',
         line: { zh: '歡迎回來，主人。放學後辛苦了。', en: 'Welcome home. You must be tired after school.', ja: 'おかえりなさいませ。放課後おつかれさまです。' },
-        actions: [{ label: { zh: '店舖資訊', en: 'Shop info', ja: '店舗情報' }, spot: 'window' }, { label: { zh: '預約訂位', en: 'Reservations', ja: 'ご予約' }, spot: 'table_l' }] }],
+        actions: [{ label: { zh: '店舖資訊', en: 'Shop info', ja: '店舗情報' }, spot: 'shopinfo' }, { label: { zh: '預約方案', en: 'Plans & booking', ja: 'ご利用プラン' }, spot: 'table_r' }] }],
+      info: [{ zh: '希恩絲學院女僕咖啡廳的經營理念很簡單：給來訪的人一個重溫青春校園生活的地方。放學後推開門，會有女僕笑著迎接你、接住你的每一份心情；把日常的煩惱先寄放在門口，在這裡安心做回最自在的自己。每一杯茶、每一次陪伴，都是為了讓你帶著笑容回家。', en: 'The philosophy of the Science Academy maid café is simple: a place to live your school days once more. Push the door open after school and a maid will greet you with a smile and catch whatever mood you bring. Leave the day’s worries at the door, and be your most carefree self. Every cup of tea, every moment of company, is here to send you home smiling.', ja: '希恩絲学院メイドカフェの理念はシンプルです。訪れる人に、青春の学生生活をもう一度味わってもらうこと。放課後に扉を開ければ、メイドが笑顔で迎えて、あなたの気持ちを受け止めます。日常の悩みは扉の外に預けて、ここではいちばん自由な自分に。お茶の一杯、寄り添う時間のすべてが、あなたを笑顔で帰すためです。' }],
+      panels: {
+        shopinfo: { type: 'doc', title: { zh: '店舖資訊', en: 'Shop info', ja: '店舗情報' },
+          list: [{ zh: '地址：待公布', en: 'Address: to be announced', ja: '住所：公開をお待ちください' }, { zh: '營業時間：每日 13:00–22:00', en: 'Hours: 13:00–22:00, every day', ja: '営業時間：毎日 13:00–22:00' }, { zh: '公休日：無，週一至週日皆營業', en: 'Closed: none — open seven days a week', ja: '定休日：なし（月曜から日曜まで毎日営業）' }] }
+      },
       spots: [
-        { id: 'banner', r: [1015, 15, 82, 235], label: { zh: '社團旗幟', en: 'Club banner', ja: '部の旗' }, primary: true,
-          panel: { type: 'doc', title: { zh: '放課後女僕研究社', en: 'After-School Maid Club', ja: '放課後メイド研究会' },
-            body: [{ zh: '學院的第一家店。放學後來社團教室坐坐，喝杯茶、吃塊點心，和女僕聊聊天。', en: 'The academy’s first shop. Drop by the clubroom after school for tea, a sweet and a chat with the maids.', ja: '学院の一号店。放課後に部室へどうぞ。お茶とお菓子、メイドとのおしゃべりを。' }],
-            actions: [{ label: { zh: '看菜單（學生食堂）', en: 'See the menu (Canteen)', ja: 'メニューを見る（学生食堂）' }, go: 'canteen' }] } },
-        { id: 'window', r: [130, 60, 420, 300], label: { zh: '窗戶：店舖資訊', en: 'Windows: shop info', ja: '窓：店舗情報' },
-          panel: { type: 'doc', title: { zh: '店舖資訊', en: 'Shop info', ja: '店舗情報' },
-            list: [{ zh: '地址：台中市北區博館路88號六樓之3', en: 'Address: 6F-3, No. 88 Boguan Rd., North District, Taichung', ja: '住所：台中市北区博館路88号6階之3' }, { zh: '營業時間：每日 13:00–22:00', en: 'Hours: 13:00–22:00, every day', ja: '営業時間：毎日 13:00–22:00' }, { zh: '公休日：無，週一至週日皆營業', en: 'Closed: none — open seven days a week', ja: '定休日：なし（月曜から日曜まで毎日営業）' }, { zh: '交通方式：【待填】', en: 'Getting here: [TBD]', ja: 'アクセス：【未定】' }],
-            actions: [{ label: { zh: '開啟地圖', en: 'Open map', ja: '地図を開く' }, soon: true }] } },
-        { id: 'table_r', r: [1095, 490, 525, 330], label: { zh: '前方茶桌：體驗方案', en: 'Front table: how it works', ja: '手前のテーブル：ご利用方法' },
-          panel: { type: 'doc', title: { zh: '體驗方案', en: 'How a visit works', ja: 'ご利用の流れ' },
-            list: [{ zh: '入座後點一份餐點或飲品', en: 'Order a dish or drink after you sit down', ja: '席についたらお料理かドリンクを注文' }, { zh: '每次入座時間：90 分鐘', en: 'Seating time: 90 minutes', ja: 'ご利用時間：90分' }, { zh: '座位費：一般座位 NT$200／暢飲 NT$300（每次入座 90 分鐘）', en: 'Seat fee: NT$200 regular seat / NT$300 free-flow drinks, per 90-minute seating', ja: 'シート料金：通常席 NT$200／飲み放題 NT$300（1回90分）' }, { zh: '拍立得合照另計', en: 'Polaroids are extra', ja: 'チェキは別料金' }] } },
-        { id: 'table_l', r: [125, 440, 400, 300], label: { zh: '左邊茶桌：預約訂位', en: 'Left table: reservations', ja: '左のテーブル：ご予約' },
-          panel: { type: 'doc', title: { zh: '預約訂位', en: 'Reservations', ja: 'ご予約' },
-            body: [{ zh: '訂位方式：客人 App、Instagram（@sci.maid）私訊，或希恩絲學院 LINE 官方帳號（即將開通）。', en: 'Book through the guest app, by Instagram DM (@sci.maid), or via the Science Academy LINE official account (coming soon).', ja: 'ご予約は、ゲストアプリ、Instagram（@sci.maid）のDM、または希恩絲学院のLINE公式アカウント（近日開設）から。' }],
-            actions: [{ label: { zh: '線上訂位', en: 'Book online', ja: 'オンライン予約' }, soon: true }] } },
-        { id: 'table_b', r: [845, 390, 315, 180], label: { zh: '後方茶桌：入社須知', en: 'Back table: before you visit', ja: '奥のテーブル：入部のきまり' },
-          panel: { type: 'doc', title: { zh: '入社須知', en: 'Before you visit', ja: '入部のきまり' },
-            body: [{ zh: '請勿觸碰女僕、店內禁止拍攝女僕，想合照請點拍立得。完整規定在本館的風紀室。', en: 'No touching the maids and no photos of them; ask for a polaroid instead. Full rules are in the Discipline Office.', ja: 'メイドへのお触り・撮影は禁止。一緒に撮るならチェキをどうぞ。全文は本館の風紀委員室に。' }],
-            actions: [{ label: { zh: '去風紀室', en: 'Go to the Discipline Office', ja: '風紀委員室へ' }, go: 'discipline' }] } },
-        { id: 'frame', r: [888, 132, 78, 115], label: { zh: '玫瑰畫框', en: 'Rose frame', ja: 'バラの額' },
-          panel: { type: 'block', key: 'rumor' } }
+        { id: 'window', r: [130, 60, 420, 300], label: { zh: '窗戶：室外花園', en: 'Windows: the garden', ja: '窓：庭園' },
+          panel: { type: 'doc', title: { zh: '室外花園', en: 'The garden', ja: '庭園' },
+            body: [{ zh: '窗外是學院的玫瑰花園。這張地圖還沒有開放到花園——等玫瑰開的時候，再一起去散步吧。', en: 'Outside the window is the academy rose garden. This map does not reach the garden yet — when the roses bloom, let us take a walk together.', ja: '窓の外は学院のバラ園です。このマップはまだ庭園まで開いていません——バラの咲くころ、一緒にお散歩しましょう。' }] } },
+        { id: 'table_r', r: [1095, 490, 525, 330], label: { zh: '前方茶桌：預約方案', en: 'Front table: plans & booking', ja: '手前のテーブル：ご利用プラン' },
+          panel: { type: 'doc', title: { zh: '預約方案', en: 'Plans & booking', ja: 'ご利用プランとご予約' },
+            list: [{ zh: '一般座位 NT$200（每次入座 90 分鐘）', en: 'Regular seat NT$200 (90 minutes per seating)', ja: '通常席 NT$200（1回90分）' }, { zh: '暢飲 NT$300（每次入座 90 分鐘）', en: 'Free-flow drinks NT$300 (90 minutes per seating)', ja: '飲み放題 NT$300（1回90分）' }, { zh: '拍立得合照另計', en: 'Polaroids are extra', ja: 'チェキは別料金' }, { zh: '訂位方式：學院 App、Instagram（@sci.maid）私訊，或希恩絲學院 LINE 官方帳號（@sci.maid）', en: 'Book via the academy app, Instagram DM (@sci.maid), or the Science Academy LINE official account (@sci.maid)', ja: 'ご予約は、学院アプリ、Instagram（@sci.maid）のDM、または希恩絲学院のLINE公式アカウント（@sci.maid）から' }],
+            actions: [{ label: { zh: '線上訂位', en: 'Book online', ja: 'オンライン予約' }, url: 'https://sci-maid.moe/reservation' }] } },
+        { id: 'table_l', r: [125, 440, 400, 300], label: { zh: '左邊茶桌：菜單介紹', en: 'Left table: the menu', ja: '左のテーブル：メニュー紹介' },
+          panel: { type: 'doc', title: { zh: '菜單介紹', en: 'About the menu', ja: 'メニューについて' },
+            body: [{ zh: '咖啡廳的餐點在學生食堂：主餐、套餐服務與飲料都整理在食堂的菜單裡。學院沒有廚房，是用一點神奇的方法，把好吃的餐點送到你面前。', en: 'The café’s food lives in the Student Canteen: mains, set services and drinks are all on the canteen menu. The academy has no kitchen — your meal arrives by a slightly magical method.', ja: 'カフェのお食事は学生食堂で。メイン、セットサービス、ドリンクは食堂のメニューにまとめてあります。学院に厨房はありません——お料理は、ちょっと不思議な方法であなたの前に届きます。' }],
+            actions: [{ label: { zh: '去學生食堂看菜單', en: 'See the canteen menu', ja: '学生食堂のメニューへ' }, go: 'canteen' }] } },
       ]
     },
 
