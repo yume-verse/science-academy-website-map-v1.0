@@ -798,7 +798,7 @@ function playIntro(){
     .fromTo('#intro .en',{clipPath:'inset(0 50% 0 50%)',letterSpacing:'.4em'},{clipPath:'inset(0 0% 0 0%)',duration:.3,ease:'power2.out'})
     .to('#intro .dia span',{scale:1,duration:.4,stagger:{from:'center',each:.08},ease:'back.out(2)'})
     .to('#intro .lines p',{opacity:1,y:0,duration:.4,stagger:.55},'+=.05')
-    .to('#intro .box',{y:-30,opacity:0,duration:.5},'+=.4')
+    .to('#intro .box',{y:-30,opacity:0,duration:.5},'+=1.6')
     .call(end);
 }
 
