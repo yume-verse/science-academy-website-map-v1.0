@@ -376,12 +376,12 @@ window.SITE_ROOMS = {
         { id: 'calendar', r: [1105, 175, 550, 290], label: { zh: '年曆', en: 'Year calendar', ja: '年間予定' }, primary: true,
           panel: { type: 'calendar', title: { zh: '學院一年活動', en: 'The academy year', ja: '学院の一年' },
             months: [
-              { zh: '新年茶會', en: 'New Year tea party', ja: '新春お茶会' }, { zh: '情人節', en: 'Valentine’s Day', ja: 'バレンタイン' },
-              { zh: '春日音樂會', en: 'Spring concert', ja: '春の音楽会' }, { zh: '入學式・櫻花祭', en: 'Entrance ceremony & cherry blossoms', ja: '入学式・桜まつり' },
-              { zh: '社團招新週', en: 'Club recruitment week', ja: '部活勧誘週間' }, { zh: '新娘服活動', en: 'Bridal outfit event', ja: '花嫁衣装イベント' },
-              { zh: '夏日祭', en: 'Summer festival', ja: '夏祭り' }, { zh: '浴衣週', en: 'Yukata week', ja: '浴衣ウィーク' },
-              { zh: '學園祭準備', en: 'Festival prep', ja: '学園祭準備' }, { zh: '學園祭・萬聖節', en: 'School festival & Halloween', ja: '学園祭・ハロウィン' },
-              { zh: '秋日讀書會', en: 'Autumn reading club', ja: '秋の読書会' }, { zh: '聖誕晚會', en: 'Christmas party', ja: 'クリスマス会' }
+              { img: 'assets/img/cal-01.webp', zh: '新年茶會', en: 'New Year tea party', ja: '新春お茶会' }, { img: 'assets/img/cal-02.webp', zh: '情人節', en: 'Valentine’s Day', ja: 'バレンタイン' },
+              { img: 'assets/img/cal-03.webp', zh: '春日音樂會', en: 'Spring concert', ja: '春の音楽会' }, { img: 'assets/img/cal-04.webp', zh: '入學式・櫻花祭', en: 'Entrance ceremony & cherry blossoms', ja: '入学式・桜まつり' },
+              { img: 'assets/img/cal-05.webp', zh: '社團招新週', en: 'Club recruitment week', ja: '部活勧誘週間' }, { img: 'assets/img/cal-06.webp', zh: '新娘服活動', en: 'Bridal outfit event', ja: '花嫁衣装イベント' },
+              { img: 'assets/img/cal-07.webp', zh: '夏日祭', en: 'Summer festival', ja: '夏祭り' }, { img: 'assets/img/cal-08.webp', zh: '浴衣週', en: 'Yukata week', ja: '浴衣ウィーク' },
+              { img: 'assets/img/cal-09.webp', zh: '學園祭準備', en: 'Festival prep', ja: '学園祭準備' }, { img: 'assets/img/cal-10.webp', zh: '學園祭・萬聖節', en: 'School festival & Halloween', ja: '学園祭・ハロウィン' },
+              { img: 'assets/img/cal-11.webp', zh: '秋日讀書會', en: 'Autumn reading club', ja: '秋の読書会' }, { img: 'assets/img/cal-12.webp', zh: '聖誕晚會', en: 'Christmas party', ja: 'クリスマス会' }
             ],
             } },
         { id: 'stage', r: [500, 195, 600, 360], label: { zh: '舞台', en: 'Stage', ja: 'ステージ' },
