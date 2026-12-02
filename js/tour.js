@@ -513,6 +513,7 @@ const CSS = `
 .t-hint,.t-load{position:absolute;left:50%;transform:translateX(-50%);padding:6px 16px;border-radius:999px;background:#2B3158e0;color:#fff;font-size:13px;letter-spacing:.06em;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
 .t-hint{top:76px}.t-load{top:50%;margin-top:-16px}
 .t-hint.on,.t-load.on{opacity:1}
+.t-fade{position:absolute;inset:0;background:#131A3A;opacity:0;pointer-events:none;z-index:60}
 .t-flat{position:absolute;left:50%;top:86px;transform:translateX(-50%);width:min(520px,calc(100vw - 32px));border:2px solid #22295a;border-radius:12px;box-shadow:0 5px 0 #22295a;overflow:hidden;background:#e8d9c3;aspect-ratio:16/9;opacity:0;transition:opacity .4s}
 .t-flat img{width:100%;height:100%;object-fit:cover;display:block}.t-flat.on{opacity:1}
 #tour.flat{background:transparent;pointer-events:none}#tour.flat>*{pointer-events:auto}#tour.flat .t-vig,#tour.flat .t-sweep,#tour.flat .t-labs,#tour.flat .t-hint,#tour.flat .t-load{pointer-events:none}
@@ -549,11 +550,11 @@ function buildDOM() {
   el.innerHTML = `<canvas id="tourGl" aria-hidden="true"></canvas><canvas id="tourFx" aria-hidden="true"></canvas><div class="t-vig"></div><div class="t-sweep"></div>
     <div class="t-labs" aria-hidden="true"></div><div class="t-flat" aria-hidden="true"><img alt=""></div>
     <div class="t-card" id="tTitle"></div><div class="t-card" id="tCap" aria-live="polite"></div><div class="t-card" id="tEnd"></div>
-    <div class="t-hint"></div><div class="t-load"></div>
+    <div class="t-hint"></div><div class="t-load"></div><div class="t-fade"></div>
     <div class="t-ctl"><button id="tPrev" type="button">${ICON.prev}</button><button id="tPlay" type="button"></button><button id="tNext" type="button">${ICON.next}</button><span class="t-now"></span><div class="t-rail" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100"><i></i><s>${ICON.star}</s></div></div>`;
   document.body.append(el);
   const q = s => el.querySelector(s);
-  DOM = { root: el, gl: q('#tourGl'), fx: q('#tourFx'), vig: q('.t-vig'), sweep: q('.t-sweep'), labs: q('.t-labs'), title: q('#tTitle'), cap: q('#tCap'), end: q('#tEnd'), hint: q('.t-hint'), load: q('.t-load'), ctl: q('.t-ctl'), prev: q('#tPrev'), play: q('#tPlay'), next: q('#tNext'), now: q('.t-now'), rail: q('.t-rail'), bar: q('.t-rail i'), star: q('.t-rail s'), flat: q('.t-flat'), flatImg: q('.t-flat img'), labEls: {}, dots: [] };
+  DOM = { root: el, gl: q('#tourGl'), fx: q('#tourFx'), vig: q('.t-vig'), sweep: q('.t-sweep'), labs: q('.t-labs'), title: q('#tTitle'), cap: q('#tCap'), end: q('#tEnd'), hint: q('.t-hint'), load: q('.t-load'), ctl: q('.t-ctl'), prev: q('#tPrev'), play: q('#tPlay'), next: q('#tNext'), now: q('.t-now'), rail: q('.t-rail'), bar: q('.t-rail i'), star: q('.t-rail s'), flat: q('.t-flat'), flatImg: q('.t-flat img'), fade: q('.t-fade'), labEls: {}, dots: [] };
   DOM.prev.addEventListener('click', () => jump(-1)); DOM.next.addEventListener('click', () => jump(1));
   DOM.play.addEventListener('click', () => { if (!S || S.closing) return; if (S.T >= S.tl.total - .05) { restart(); return; } S.playing = !S.playing; S.holdUntil = 0; syncCtl(); });
   DOM.rail.addEventListener('pointerdown', e => { if (!S || S.closing) return; const r = DOM.rail.getBoundingClientRect(), set = ev => { if (S.fading) return; seek(clamp((ev.clientX - r.left) / r.width) * S.tl.total, true); }; const t0 = clamp((e.clientX - r.left) / r.width) * S.tl.total; if (Math.abs(t0 - S.T) > 3) fadeSeek(t0); else set(e); const up = () => { removeEventListener('pointermove', set); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); }; addEventListener('pointermove', set); addEventListener('pointerup', up); addEventListener('pointercancel', up); e.preventDefault(); });
@@ -581,10 +582,10 @@ function fadeSeek(T) {           // 跳到另一個時間點：快速淡出→�
   T = clamp(T, 0, S.tl.total);
   if (Math.abs(T - S.T) < .01) return;
   S.fading = true; S.touched = true; hint(false);
-  A.gsap.to(DOM.root, { opacity: 0, duration: .22, ease: 'power1.in', onComplete() {
+  A.gsap.to(DOM.fade, { opacity: 1, duration: .25, ease: 'power1.in', onComplete() {
     if (!S) return;
     S.T = S.Ts = T; S.capShown = null; S.capTok++; S.holdUntil = performance.now() + 500; syncCtl();
-    A.gsap.to(DOM.root, { opacity: 1, duration: .38, ease: 'power1.out', onComplete() { if (S) S.fading = false; } });
+    A.gsap.to(DOM.fade, { opacity: 0, duration: .45, ease: 'power1.out', onComplete() { if (S) S.fading = false; } });
   } });
 }
 function jump(dir) {             // 上一站／下一站
