@@ -393,8 +393,8 @@ window.SITE_ROOMS = {
             tracks: [{ src: 'assets/audio/bgm.mp3', title: { zh: '學院的背景音樂', en: 'Academy background music', ja: '学院のBGM' } }] } },
         { id: 'chairs', r: [130, 515, 545, 300], label: { zh: '觀眾席：活動報名', en: 'Seats: sign up', ja: '客席：参加申し込み' },
           panel: { type: 'doc', title: { zh: '活動報名', en: 'Sign up', ja: '参加申し込み' },
-            body: [{ zh: '活動報名將在 sci-maid.moe/event 開放，採用投單表單（與招募表單相同的形式）。', en: 'Event sign-ups will open at sci-maid.moe/event, using a submission form like the recruitment form.', ja: '参加申し込みは sci-maid.moe/event で、応募フォームと同じ形式の投函フォームで受け付けます。' }],
-            actions: [{ label: { zh: '我要報名', en: 'Sign up', ja: '申し込む' }, soon: true }] } },
+            body: [{ zh: '學院活動日的報名預約即將開放，敬請期待！', en: 'Sign-ups for Academy event days will open soon — stay tuned!', ja: '学院のイベントデーの申込予約は、まもなく受付開始です。お楽しみに！' }],
+            actions: [{ label: { zh: '我要報名', en: 'Sign up', ja: '申し込む' }, url: 'https://sci-maid.moe/event' }] } },
         { id: 'bunting', r: [330, 40, 1080, 115], label: { zh: '三角旗', en: 'Bunting', ja: 'ガーランド' },
           panel: { type: 'block', key: 'rumor' } }
       ]
