@@ -31,7 +31,7 @@ window.SITE_ROOMS = {
     priceNote: { zh: '價格待定', en: 'Prices to be announced', ja: '価格は未定です' },
     hall: { zh: '本館', en: 'Main Hall', ja: '本館' },
     submit: { zh: '投出報名表', en: 'Submit application', ja: '応募用紙を投函する' },
-    formOff: { zh: '測試版：表單尚未連線，按下送出不會傳出任何資料。', en: 'Test version: this form is not connected yet. Nothing will be sent.', ja: 'テスト版：フォームはまだ接続されていません。送信してもデータは送られません。' },
+    formOff: { zh: '表單尚未開放：按下送出不會傳出任何資料。', en: 'This form is not open yet. Nothing will be sent.', ja: 'フォームはまだ受付前です。送信してもデータは送られません。' },
     formMissing: { zh: '請填寫標有 * 的欄位，並勾選年滿 18 歲。', en: 'Please fill in the fields marked * and confirm you are 18 or older.', ja: '＊の項目を入力し、18歳以上であることにチェックしてください。' },
     igOpen: { zh: '前往學院 Instagram（準備中）', en: 'Open our Instagram (coming soon)', ja: '学院の Instagram へ（準備中）' },
     igNote: { zh: '正式上線後，照片牆會自動顯示 IG 最新九則貼文。', en: 'Once live, this wall will show our nine latest Instagram posts.', ja: '公開後は、Instagram の最新9件が自動で表示されます。' },
@@ -45,6 +45,9 @@ window.SITE_ROOMS = {
     /* ───────── 本館：金庫 ───────── */
     vault: {
       building: 'vault', base: [1672, 941],
+      chars: [{ src: 'assets/img/maid_key.webp', ar: 0.667, x: 430, y: 938, h: 610, from: 'l',
+        line: { zh: '這裡是學院的金庫。帳簿跟鑰匙，都由小希保管喔。', en: 'This is the academy vault. Xiaoxi keeps the ledger — and the key.', ja: 'ここは学院の金庫。帳簿と鍵は、シャオシーが預かっているよ。' },
+        actions: [{ label: { zh: '看投資資料', en: 'Investor files', ja: '投資資料を見る' }, spot: 'door' }] }],
       name: { zh: '金庫', en: 'Vault', ja: '金庫' },
       role: { zh: '投資人', en: 'Investors', ja: '投資家の方へ' },
       spots: [
@@ -150,6 +153,9 @@ window.SITE_ROOMS = {
     /* ───────── 本館：風紀室 ───────── */
     discipline: {
       building: 'vault', base: [1671, 941],
+      chars: [{ src: 'assets/img/maid_rulebook.webp', ar: 0.667, x: 1400, y: 938, h: 590, from: 'r',
+        line: { zh: '風紀室裡要輕聲細語喔。校規都在這本手冊裡。', en: 'Soft voices in the Discipline Office, please. All the rules are in this book.', ja: '風紀委員室ではお静かに。校則はこの手帳の中だよ。' },
+        actions: [{ label: { zh: '看規則手冊', en: 'Read the rule book', ja: '規則の本を見る' }, spot: 'book' }] }],
       scene: { src: 'assets/img/room_discipline-1280.webp', srcLarge: 'assets/img/room_discipline.webp', width: 1671, height: 941,
         alt: { zh: '風紀室室內：牆上三張告示、厚重辦公桌、規則手冊、沙漏、臂章與掛鐘', en: 'Discipline office: three notices on the board, a heavy desk with rule book, hourglass and armbands, wall clock', ja: '風紀委員室：掲示板の3枚の掲示、重厚な机、規則の本、砂時計、腕章、掛け時計' } },
       name: { zh: '風紀室', en: 'Discipline Office', ja: '風紀委員室' },
@@ -400,6 +406,9 @@ window.SITE_ROOMS = {
     /* ───────── 交誼廳 ───────── */
     lounge: {
       building: 'lounge', base: [1675, 939],
+      chars: [{ src: 'assets/img/maid_teatray.webp', ar: 0.667, x: 1200, y: 932, h: 550, from: 'r',
+        line: { zh: '茶泡好了。要不要先認識一下學院的大家？', en: 'The tea is ready. Shall we meet everyone in the academy?', ja: 'お茶が入ったよ。学院のみんなを紹介しようか。' },
+        actions: [{ label: { zh: '看人物介紹', en: 'Meet the characters', ja: 'キャラクターを見る' }, spot: 'frames_l' }] }],
       spots: [
         { id: 'frames_l', r: [228, 272, 180, 105], label: { zh: '左邊的橢圓相框：人物介紹', en: 'Oval frames: characters', ja: '楕円の額縁：キャラクター' }, primary: true, panel: { type: 'profiles' } },
         { id: 'frames_r', r: [740, 318, 128, 78], label: { zh: '右邊的橢圓相框：人物介紹', en: 'Oval frames: characters', ja: '楕円の額縁：キャラクター' }, panel: { type: 'profiles' } },
