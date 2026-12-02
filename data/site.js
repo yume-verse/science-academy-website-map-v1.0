@@ -261,7 +261,7 @@ window.SITE_CONFIG = {
           "天花板上掛著粉、米白與藏青的三角旗，像把一年的節慶預先掛好。右側牆上一字排開的空畫框，每個框上都繫著不同顏色的蝴蝶結，框裡卻還沒有名字。左側高大的窗通向花園，光會沿著走道一直鋪到舞台。"
         ],
         "todo": [
-          "活動教室是學院一年行事的舞台：入學式、季節祭典、學園祭與畢業式，都會在這裡舉行。開校式、女僕日、June Bride，以及聖誕與鐘塔跨年，也會把座位重新排過。"
+          "這裡是女僕們準備表演的地方。點舞台上的平台鋼琴，可以看學院的主題曲；點舞台，可以看女僕們的表演歌單；點牆上的年曆，可以看學院一整年的活動；坐進觀眾席，可以看活動報名的方式。抬頭點一點三角旗，還能聽到學院裡的小傳聞。"
         ],
         "features": [
           "低舞台、深藍帷幕與校徽豎旗",
@@ -288,7 +288,7 @@ window.SITE_CONFIG = {
         "聖誕節",
         "新年",
         "情人節",
-        "畢業式"
+        "春日音樂會"
       ]
     },
     {
@@ -560,7 +560,7 @@ window.SITE_CONFIG = {
             "Pennants in pink, cream and navy hang from the ceiling, as if a whole year of festivals had been strung up in advance. Along the right-hand wall runs a row of empty frames, each tied with a bow of a different color, yet none of them holds a name. The tall windows on the left open onto the garden, and the light runs along the aisle all the way to the stage."
           ],
           "todo": [
-            "The Event Hall is the stage for the academy's year: the entrance ceremony, the seasonal festivals, the school festival and graduation are all held here. For the opening ceremony, Maid Day, June Bride, and Christmas and the clock-tower New Year's Eve, the seats will be rearranged as well."
+            "This is where the maids get ready to perform. Tap the grand piano on the stage for the academy's theme songs; tap the stage for the maids' performance setlists; tap the calendar on the wall for the academy's year of events; take a seat in the audience to see how to sign up for events. And tap the bunting overhead for a little academy gossip."
           ],
           "features": [
             "A low stage, navy curtains and a crest banner",
@@ -587,7 +587,7 @@ window.SITE_CONFIG = {
           "Christmas",
           "New Year",
           "Valentine's Day",
-          "Graduation"
+          "Spring Concert"
         ]
       },
       "lounge": {
@@ -841,7 +841,7 @@ window.SITE_CONFIG = {
             "天井にはピンク、生成り、紺の三角旗が渡され、一年分の祝祭をあらかじめ飾りつけてあるかのよう。右手の壁には空の額縁が一列に並び、それぞれに色の違う蝶結びのリボンが結ばれているが、中にはまだ名前がない。左手の背の高い窓は庭園へと続き、光は通路に沿って舞台まで伸びていく。"
           ],
           "todo": [
-            "イベントホールは、学院の年間行事の舞台です。入学式、季節の祭り、学園祭、そして卒業式が、ここで行われます。開校式、メイドの日、ジューンブライド、クリスマスや時計塔の年越しにも、席を並べ替えてお迎えします。"
+            "ここはメイドたちが公演の準備をする場所。ステージのグランドピアノを押すと学院のテーマソング、ステージを押すとメイドたちの演目リスト、壁の年間予定を押すと学院の一年の行事が見られます。客席に座れば、イベントへの参加申し込みも確認できます。天井のガーランドを押すと、学院の小さなうわさ話も聞けます。"
           ],
           "features": [
             "低い舞台、濃紺のカーテン、校章の垂れ幕",
@@ -868,7 +868,7 @@ window.SITE_CONFIG = {
           "クリスマス",
           "お正月",
           "バレンタイン",
-          "卒業式"
+          "春の音楽会"
         ]
       },
       "lounge": {
