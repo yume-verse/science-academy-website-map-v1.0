@@ -556,7 +556,7 @@ function buildDOM() {
   DOM = { root: el, gl: q('#tourGl'), fx: q('#tourFx'), vig: q('.t-vig'), sweep: q('.t-sweep'), labs: q('.t-labs'), title: q('#tTitle'), cap: q('#tCap'), end: q('#tEnd'), hint: q('.t-hint'), load: q('.t-load'), ctl: q('.t-ctl'), prev: q('#tPrev'), play: q('#tPlay'), next: q('#tNext'), now: q('.t-now'), rail: q('.t-rail'), bar: q('.t-rail i'), star: q('.t-rail s'), flat: q('.t-flat'), flatImg: q('.t-flat img'), labEls: {}, dots: [] };
   DOM.prev.addEventListener('click', () => jump(-1)); DOM.next.addEventListener('click', () => jump(1));
   DOM.play.addEventListener('click', () => { if (!S || S.closing) return; if (S.T >= S.tl.total - .05) { restart(); return; } S.playing = !S.playing; S.holdUntil = 0; syncCtl(); });
-  DOM.rail.addEventListener('pointerdown', e => { if (!S || S.closing) return; const r = DOM.rail.getBoundingClientRect(), set = ev => seek(clamp((ev.clientX - r.left) / r.width) * S.tl.total, true); set(e); const up = () => { removeEventListener('pointermove', set); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); }; addEventListener('pointermove', set); addEventListener('pointerup', up); addEventListener('pointercancel', up); e.preventDefault(); });
+  DOM.rail.addEventListener('pointerdown', e => { if (!S || S.closing) return; const r = DOM.rail.getBoundingClientRect(), set = ev => { if (S.fading) return; seek(clamp((ev.clientX - r.left) / r.width) * S.tl.total, true); }; const t0 = clamp((e.clientX - r.left) / r.width) * S.tl.total; if (Math.abs(t0 - S.T) > 3) fadeSeek(t0); else set(e); const up = () => { removeEventListener('pointermove', set); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); }; addEventListener('pointermove', set); addEventListener('pointerup', up); addEventListener('pointercancel', up); e.preventDefault(); });
   DOM.rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.stopPropagation(); e.preventDefault(); seek(S.T + (e.key === 'ArrowRight' ? 3 : -3), true); } });
   el.addEventListener('click', e => { const a = e.target.closest('[data-tour]'); if (!a) return; if (a.dataset.tour === 'again') restart(); else if (a.dataset.tour === 'close') close(); });
   // 滾輪、觸控拖動：自己控制前進後退
@@ -571,17 +571,27 @@ function buildDOM() {
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); jump(1); }
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); jump(-1); }
     else if (e.key === ' ' && !(e.target.closest && e.target.closest('button,a,input'))) { e.preventDefault(); DOM.play.click(); }
-    else if (e.key === 'Home') { e.preventDefault(); seek(0, true); }
+    else if (e.key === 'Home') { e.preventDefault(); fadeSeek(0); }
   });
   addEventListener('resize', () => { if (S && SATour.active) { clearTimeout(S.rz); S.rz = setTimeout(relayout, 140); } });
 }
 function seek(T, user) { if (!S || S.closing) return; S.T = clamp(T, 0, S.tl.total); if (user) { S.holdUntil = performance.now() + 1500; S.touched = true; hint(false); } }
+function fadeSeek(T) {           // 跳到另一個時間點：快速淡出→跳過去→淡入，不快轉／倒帶
+  if (!S || S.closing || S.fading) return;
+  T = clamp(T, 0, S.tl.total);
+  if (Math.abs(T - S.T) < .01) return;
+  S.fading = true; S.touched = true; hint(false);
+  A.gsap.to(DOM.root, { opacity: 0, duration: .22, ease: 'power1.in', onComplete() {
+    if (!S) return;
+    S.T = S.Ts = T; S.capShown = null; S.capTok++; S.holdUntil = performance.now() + 500; syncCtl();
+    A.gsap.to(DOM.root, { opacity: 1, duration: .38, ease: 'power1.out', onComplete() { if (S) S.fading = false; } });
+  } });
+}
 function jump(dir) {             // 上一站／下一站
   if (!S || S.closing) return;
   const tl = S.tl; let i = -1; tl.stops.forEach((s, k) => { if (S.T >= s.tArr - .6) i = k; });
   const n = dir > 0 ? i + 1 : (i >= 0 && S.T > tl.stops[i].tArr + 2.2 ? i : i - 1);
-  if (n >= tl.stops.length) seek(tl.total); else seek(n < 0 ? 0 : tl.stops[n].tArr - .25);
-  S.holdUntil = 0; S.touched = true; hint(false);
+  fadeSeek(n >= tl.stops.length ? tl.total : (n < 0 ? 0 : tl.stops[n].tArr - .25));
 }
 function restart() {             // 再看一次：淡出、回到開頭、淡入（底下就是官網地圖，跟開頭的畫面一樣）
   if (!S || S.fading) return; S.fading = true; S.closing = false;
