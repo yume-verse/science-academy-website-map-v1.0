@@ -1059,7 +1059,7 @@ function renderRV(b,rid){
     const [x,y,w,h]=s.r;
     const inner=props.filter(p=>p.x>=x&&p.x<=x+w&&p.y>=y&&p.y<=y+h).map(p=>`<span class="prop" style="left:${((p.x-x)/w*100).toFixed(2)}%;top:${((p.y-y)/h*100).toFixed(2)}%;width:${(p.w/w*100).toFixed(2)}%">${PROP_SVG[p.type]||MENU_SVG}</span>`).join('');
     const tile=s.tile?`<span class="igt" style="background:linear-gradient(135deg,${esc((s.tint||['#34417A','#F4B3C8'])[0])},${esc((s.tint||['#34417A','#F4B3C8'])[1])})"></span>`:'';
-    return `<button class="spot${s.primary?' pri':''}${s.tile?' tile':''}" data-spot="${esc(s.id)}" style="left:${pct(x,0)};top:${pct(y,1)};width:${pct(w,0)};height:${pct(h,1)}" aria-label="${esc(T(s.label))}">${tile}${inner}<i class="mk"${s.mk?` style="left:${s.mk[0]}%;top:${s.mk[1]}%"`:}></i><span class="lb">${esc(T(s.label))}</span></button>`;
+    return `<button class="spot${s.primary?' pri':''}${s.tile?' tile':''}" data-spot="${esc(s.id)}" style="left:${pct(x,0)};top:${pct(y,1)};width:${pct(w,0)};height:${pct(h,1)}" aria-label="${esc(T(s.label))}">${tile}${inner}<i class="mk"${s.mk?` style="left:${s.mk[0]}%;top:${s.mk[1]}%"`:''}></i><span class="lb">${esc(T(s.label))}</span></button>`;
   }).join('');
   // 站在房間裡的女僕（圖片不擋點擊，只有身體中段可以點）＋台詞泡泡
   const CH=(rd.chars||[]).map((c,i)=>{const h=c.h,w=h*(c.ar||.5),L=c.x-w/2,Tp=c.y-h,left=c.x<base[0]/2;
@@ -1291,6 +1291,7 @@ RV.show=function(id,from,tab){
     const draw=(i,anim)=>{const t=panel.tabs[i];c.innerHTML=`<h3>${esc(T(t.label))}</h3>`+paras(t.body)+list(t.list)+note(t.note)+acts(t.actions);
       pn.querySelectorAll('[data-ti]').forEach(x=>x.setAttribute('aria-current',+x.dataset.ti===i));
       c.querySelectorAll('[data-act-go]').forEach(x=>x.addEventListener('click',()=>{const g=x.dataset.actGo;RV.close();setTimeout(()=>go(g),RM?0:200)}));
+      c.querySelectorAll('[data-act-spot]').forEach(x=>x.addEventListener('click',()=>RV.show(x.dataset.actSpot,null,x.dataset.tab!=null?+x.dataset.tab:undefined)));
       if(anim&&!RM)gsap.fromTo(c,{opacity:0,x:panel.style==='drawers'?-18:0,y:panel.style==='books'?10:0},{opacity:1,x:0,y:0,duration:.3,ease:'power2.out'})};
     draw(panel._initTab||0,false);
     pn.querySelectorAll('[data-ti]').forEach(x=>x.addEventListener('click',()=>draw(+x.dataset.ti,true)));
