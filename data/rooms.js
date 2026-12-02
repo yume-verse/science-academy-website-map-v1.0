@@ -70,7 +70,7 @@ window.SITE_ROOMS = {
           panel: { type: 'doc', title: { zh: '投資簡報下載', en: 'Investor deck', ja: '投資資料のダウンロード' },
             body: [{ zh: '面試時發給應徵者的學院介紹資料，已經整合成一份 PDF。按下載後輸入密碼，就能取得檔案。', en: 'The academy introduction handout from our interviews, combined into one PDF. Press download and enter the password to get the file.', ja: '面接でお渡しした学院紹介資料を、1つの PDF にまとめました。ダウンロードボタンを押してパスワードを入力すると取得できます。' }],
             actions: [{ label: { zh: '下載簡報（PDF）', en: 'Download the deck (PDF)', ja: '資料をダウンロード（PDF）' }, dl: 'download/investor-handout.pdf', pw: '0909658980' }] } },
-        { id: 'scales', r: [562, 515, 95, 105], label: { zh: '天秤', en: 'Scales', ja: '天秤' },
+        { id: 'scales', bare: true, r: [562, 515, 95, 105], label: { zh: '天秤', en: 'Scales', ja: '天秤' },
           panel: { type: 'scales' } }
       ]
     },
@@ -336,7 +336,7 @@ window.SITE_ROOMS = {
         { id: 'table_l', r: [175, 590, 425, 215], label: { zh: '左邊長桌：套餐服務', en: 'Left table: set services', ja: '左の長机：セットサービス' }, primary: true, panel: { type: 'menu', tab: 'set' } },
         { id: 'table_m', r: [660, 590, 350, 220], label: { zh: '中間長桌：主餐菜單', en: 'Middle table: mains', ja: '中央の長机：メイン' }, panel: { type: 'menu', tab: 'main' } },
         { id: 'table_r', r: [1075, 590, 430, 215], label: { zh: '右邊長桌：飲料', en: 'Right table: drinks', ja: '右の長机：ドリンク' }, panel: { type: 'menu', tab: 'drink' } },
-        { id: 'fireplace', r: [65, 415, 230, 250], label: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, panel: { type: 'doc', title: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, body: [{ zh: '點一下，爐火就燒起來了。坐下來烤烤火，聽一會兒木柴燃燒的聲音。', en: 'One tap, and the fire lights. Sit down, warm up, and listen to the wood crackle.', ja: 'タップすると、暖炉に火が灯ります。座って温まって、薪のはぜる音を聞いていって。' }], sfx: 'fire' } }
+        { id: 'fireplace', bare: true, r: [65, 415, 230, 250], label: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, panel: { type: 'fire' } }
       ]
     },
 
@@ -408,7 +408,7 @@ window.SITE_ROOMS = {
         actions: [{ label: { zh: '看人物介紹', en: 'Meet the characters', ja: 'キャラクターを見る' }, spot: 'frames_l' }] }],
       spots: [
         { id: 'frames_l', r: [228, 272, 180, 105], label: { zh: '左邊的橢圓相框：人物介紹', en: 'Oval frames: characters', ja: '楕円の額縁：キャラクター' }, primary: true, panel: { type: 'profiles', note: false } },
-        { id: 'fireplace', r: [410, 370, 325, 250], label: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, panel: { type: 'doc', title: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, body: [{ zh: '爐火燒得正暖。坐下來，聽一會兒木柴燃燒的聲音。', en: 'The fire is burning warm. Sit a while and listen to the wood crackle.', ja: '暖炉の火があたたかく燃えています。しばらく、薪のはぜる音を聞いていってください。' }], sfx: 'fire' } },
+        { id: 'fireplace', bare: true, r: [410, 370, 325, 250], label: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, panel: { type: 'fire' } },
         { id: 'chess', r: [668, 585, 160, 50], label: { zh: '下到一半的西洋棋', en: 'Unfinished chess game', ja: '指しかけのチェス' }, panel: { type: 'chess', title: { zh: '和小希下西洋棋', en: 'Chess with Kisa-chan', ja: 'きさちゃんとチェス' } } },
         { id: 'piano', r: [20, 462, 250, 235], label: { zh: '直立鋼琴', en: 'Upright piano', ja: 'アップライトピアノ' },
           panel: { type: 'player', title: { zh: '學院主題曲', en: 'Academy theme songs', ja: '学院テーマソング' },
