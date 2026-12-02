@@ -294,47 +294,59 @@ window.SITE_ROOMS = {
       building: 'canteen', base: [1672, 941],
       chars: [{ src: 'assets/img/maid_wave.webp', ar: 0.517, x: 1042, y: 830, h: 470, from: 'r',
         line: { zh: '歡迎光臨！今天想吃點什麼呢？', en: 'Welcome! What would you like today?', ja: 'いらっしゃいませ！今日は何にしますか？' },
-        actions: [{ label: { zh: '看菜單', en: 'See the menu', ja: 'メニューを見る' }, spot: 'table_l' }, { label: { zh: '今日推薦', en: 'Today’s pick', ja: '本日のおすすめ' }, spot: 'glass' }] }],
+        actions: [{ label: { zh: '看菜單', en: 'See the menu', ja: 'メニューを見る' }, spot: 'table_m' }, { label: { zh: '套餐服務', en: 'Set services', ja: 'セットサービス' }, spot: 'table_l' }] }],
       // 桌上的菜單本（畫在場景上的小道具，位置是像素）
       props: [{ type: 'menu', x: 312, y: 668, w: 62 }, { type: 'menu', x: 806, y: 700, w: 62 }, { type: 'menu', x: 1300, y: 668, w: 62 }],
       menu: {
         title: { zh: '學生食堂菜單', en: 'Canteen menu', ja: '学生食堂メニュー' },
+        note: { zh: '主餐由杉盒便當製所 博館店供應，價格依店家公告為準', en: 'Mains are supplied by Shan He Bento (Boguan); prices follow the shop’s announcements', ja: 'メインは杉盒便當製所 博館店の提供です。価格は店舗の表示に準じます' },
         tabs: [
           { key: 'main', label: { zh: '主餐', en: 'Mains', ja: 'メイン' }, items: [
-            { name: { zh: '魔法蛋包飯', en: 'Magic omelette rice', ja: '魔法のオムライス' }, desc: { zh: '女僕會用番茄醬在上面畫圖', en: 'A maid draws on it with ketchup', ja: 'メイドがケチャップで絵を描きます' }, tag: { zh: '人氣', en: 'Popular', ja: '人気' } },
-            { name: { zh: '學院咖哩飯', en: 'Academy curry', ja: '学院カレー' }, desc: { zh: '加了蘋果、微甜微辣的日式咖哩', en: 'Mild Japanese curry with apple', ja: 'りんご入りの甘口カレー' } },
-            { name: { zh: '拿坡里義大利麵', en: 'Napolitan spaghetti', ja: 'ナポリタン' }, desc: { zh: '番茄醬炒出來的懷舊口味', en: 'Old-school ketchup spaghetti', ja: 'なつかしのケチャップ味' } },
-            { name: { zh: '漢堡排定食', en: 'Hamburg steak set', ja: 'ハンバーグ定食' }, desc: { zh: '附白飯與湯', en: 'With rice and soup', ja: 'ごはん・スープ付き' } }
+            { name: { zh: '海南舒肥雞胸', en: 'Hainan sous-vide chicken breast', ja: '海南スービエ鶏むね' }, desc: { zh: '鮮嫩舒肥雞胸搭配鹹香蔥油醬，清爽順口，每一口都吃得到蔥香。', en: 'Tender sous-vide chicken breast with savoury scallion oil — light and full of flavour.', ja: 'しっとりスービエ鶏むねに香りよいネギ油ソース。あっさり爽やか。' }, price: 'NT$169', tag: { zh: '人氣', en: 'Popular', ja: '人気' } },
+            { name: { zh: '口水舒肥雞胸', en: 'Sous-vide chicken breast, mouth-watering style', ja: 'よだれ鶏むね（スービエ）' }, desc: { zh: '鮮嫩舒肥雞胸淋上香辣口水醬，微麻帶勁、香氣十足，開胃又下飯。', en: 'Sous-vide chicken breast under a spicy, gently numbing sauce — very appetising.', ja: 'スービエ鶏むねに香辣ダレ。ほのかなシビれが食欲をそそります。' }, price: 'NT$169' },
+            { name: { zh: '泰式檸香舒肥雞胸', en: 'Thai lemon sous-vide chicken breast', ja: 'タイ風レモン鶏むね（スービエ）' }, desc: { zh: '舒肥雞肉鮮嫩多汁，搭配泰式檸香，酸香清爽。※ 含香菜。', en: 'Juicy sous-vide chicken with Thai lemon — bright and refreshing. *Contains coriander.', ja: 'タイ風レモンの酸味が爽やか。※パクチー入り。' }, price: 'NT$169' },
+            { name: { zh: '簡單素餐盒', en: 'Simple vegetarian box', ja: 'シンプルベジタブルボックス' }, desc: { zh: '以時蔬與半顆蛋為主的素餐盒，簡單清爽。', en: 'A simple vegetarian box with seasonal vegetables and half an egg.', ja: '旬の野菜と半分の卵の、シンプルなベジボックス。' }, price: 'NT$169' },
+            { name: { zh: '蔥油海南雞', en: 'Hainan chicken with scallion oil', ja: 'ネギ油の海南チキン' }, desc: { zh: '使用新鮮雞腿肉舒肥，搭配經典蔥油醬，清爽油嫩多汁。', en: 'Sous-vide chicken leg with classic scallion oil — juicy and light.', ja: 'スービエ鶏ももに定番のネギ油。ジューシーで爽やか。' }, price: 'NT$189' },
+            { name: { zh: '香辣口水雞', en: 'Spicy mouth-watering chicken', ja: '香辣よだれ鶏' }, desc: { zh: '使用新鮮雞腿肉舒肥，搭配自製獨門口水醬，香而微辣。', en: 'Sous-vide chicken leg with the house spicy sauce — fragrant with a gentle kick.', ja: 'スービエ鶏ももに自家製の香辣ダレ。香り高く、ほどよい辛さ。' }, price: 'NT$189' },
+            { name: { zh: '泰式檸香舒肥雞', en: 'Thai lemon sous-vide chicken', ja: 'タイ風レモンチキン（スービエ）' }, desc: { zh: '舒肥雞肉鮮嫩多汁，搭配泰式檸香風味，酸香清爽、開胃順口。※ 含香菜。', en: 'Juicy sous-vide chicken leg with Thai lemon. *Contains coriander.', ja: 'タイ風レモンの酸味が爽やか。※パクチー入り。' }, price: 'NT$189' },
+            { name: { zh: '義式香料爐烤雞', en: 'Italian-spiced roast chicken', ja: 'イタリアンスパイスのローストチキン' }, desc: { zh: '選用去骨雞腿肉，以義式香料醃製爐烤，杉盒獨特風味。', en: 'Boneless chicken leg marinated in Italian spices and roasted.', ja: '骨なし鶏ももをイタリアンスパイスで漬け込み、炉焼きに。' }, price: 'NT$199' },
+            { name: { zh: '香蒜雞腿排', en: 'Garlic chicken leg steak', ja: 'ガーリックチキンステーキ' }, desc: { zh: '選用去骨雞腿肉，拌入新鮮蒜頭及椒鹽，經典台味。', en: 'Boneless chicken leg with fresh garlic and pepper salt — a classic Taiwanese flavour.', ja: '骨なし鶏ももに生ニンニクと椒塩。定番の台湾の味。' }, price: 'NT$199', tag: { zh: '人氣', en: 'Popular', ja: '人気' } },
+            { name: { zh: '醬香照燒雞', en: 'Teriyaki-glazed chicken', ja: '照り焼きチキン' }, desc: { zh: '去骨雞腿裹上醬香照燒醬，鹹甜下飯。', en: 'Boneless chicken leg in a savoury-sweet teriyaki glaze.', ja: '骨なし鶏ももに照り焼きソース。甘辛くてごはんが進みます。' }, price: 'NT$199' },
+            { name: { zh: '義式香料蝦', en: 'Italian-spiced prawns', ja: 'イタリアンスパイス海老' }, desc: { zh: '去殼鮮蝦以匈牙利紅椒與義式香料醃製，鮮甜彈牙，無需剝殼。', en: 'Peeled prawns marinated with Hungarian paprika and Italian spices — sweet and springy.', ja: '殻むき海老をパプリカとイタリアンスパイスで。甘くてぷりぷり、殻むき不要。' }, price: 'NT$230' },
+            { name: { zh: '檸檬椒鹽鮭魚', en: 'Lemon pepper-salt salmon', ja: 'レモン椒塩サーモン' }, desc: { zh: '鮮嫩鮭魚搭配檸檬清香與椒鹽提味，清爽不失鮮美。', en: 'Tender salmon with lemon and pepper salt — fresh and delicate.', ja: '柔らかなサーモンにレモンの香りと椒塩。爽やかで旨みたっぷり。' }, price: 'NT$230' },
+            { name: { zh: '檸香慢蒸鱸魚', en: 'Lemon slow-steamed sea bass', ja: 'レモンの慢蒸スズキ' }, desc: { zh: '選用新鮮鱸魚低溫慢蒸，保留細嫩口感，搭配自製香檸醬，清爽滑嫩。※ 含香菜。', en: 'Fresh sea bass slow-steamed with a house lemon sauce. *Contains coriander.', ja: '新鮮なスズキを低温でじっくり蒸し、自家製レモンソースで。※パクチー入り。' }, price: 'NT$230' },
+            { name: { zh: '黑胡椒骰牛', en: 'Black-pepper diced beef', ja: '黒胡椒サイコロ牛' }, desc: { zh: '選用美國 Choice 板腱舒肥，骰子牛撒上特選粗黑胡椒鹽。', en: 'US Choice flat-iron sous-vide, diced and dusted with coarse black-pepper salt.', ja: 'アメリカ産Choice板腱のスービエをサイコロ状に。粗挽き黒胡椒塩で。' }, price: 'NT$240' },
+            { name: { zh: '老饕嫩牛', en: 'Gourmet tender beef', ja: '老饕嫩牛' }, desc: { zh: '精選嫩牛肉，口感軟嫩，專為懂吃的客人準備。', en: 'Selected tender beef, soft and rich — for those who know.', ja: '厳選した嫩牛肉。柔らかく、味わい深く。' }, price: 'NT$240' },
+            { name: { zh: '山藥排骨湯', en: 'Yam and pork-rib soup', ja: '山芋とスペアリブのスープ' }, desc: { zh: '山藥的自然甜味融進湯裡，山藥綿、排骨香，清爽又好喝。', en: 'Yam melts into the broth with pork ribs — clear, sweet and comforting.', ja: '山芋の自然な甘みが溶け込む澄んだスープ。ほっとする味。' }, price: 'NT$99' },
+            { name: { zh: '海南雞拼骰牛', en: 'Hainan chicken & diced beef', ja: '海南雞拼骰牛' }, desc: { zh: '招牌蔥油海南雞配上一整份美國 Choice 板腱舒肥骰子牛，一次滿足想吃雞與牛的慾望。', en: 'Signature Hainan chicken plus a full portion of diced beef.', ja: '看板の海南チキンとサイコロ牛の盛り合わせ。' }, price: 'NT$280' },
+            { name: { zh: '海南雞拼義式蝦', en: 'Hainan chicken & Italian prawns', ja: '海南雞拼義式蝦' }, desc: { zh: '蔥油海南雞＋義式香料蝦，雞肉與海鮮一次滿足。', en: 'Hainan chicken + Italian-spiced prawns.', ja: '海南チキン＋イタリアンスパイス海老。' }, price: 'NT$280' },
+            { name: { zh: '口水雞拼骰牛', en: 'Mouth-watering chicken & diced beef', ja: '口水雞拼骰牛' }, desc: { zh: '獨門香辣口水雞，配上一整份美國 Choice 板腱骰子牛。', en: 'Spicy mouth-watering chicken + diced beef.', ja: '香辣よだれ鶏＋サイコロ牛。' }, price: 'NT$280' },
+            { name: { zh: '口水雞拼義式蝦', en: 'Mouth-watering chicken & Italian prawns', ja: '口水雞拼義式蝦' }, desc: { zh: '香辣口水雞＋義式香料蝦，香辣與鮮甜。', en: 'Spicy chicken + Italian-spiced prawns.', ja: '香辣よだれ鶏＋イタリアンスパイス海老。' }, price: 'NT$280' },
+            { name: { zh: '爐烤雞拼骰牛', en: 'Roast chicken & diced beef', ja: '爐烤雞拼骰牛' }, desc: { zh: '義式香料爐烤雞＋骰子牛。', en: 'Italian roast chicken + diced beef.', ja: 'イタリアンローストチキン＋サイコロ牛。' }, price: 'NT$280' },
+            { name: { zh: '爐烤雞拼義式蝦', en: 'Roast chicken & Italian prawns', ja: '爐烤雞拼義式蝦' }, desc: { zh: '義式香料爐烤雞＋義式香料蝦。', en: 'Italian roast chicken + Italian-spiced prawns.', ja: 'イタリアンローストチキン＋イタリアンスパイス海老。' }, price: 'NT$280' },
+            { name: { zh: '香蒜雞拼骰牛', en: 'Garlic chicken & diced beef', ja: '香蒜雞拼骰牛' }, desc: { zh: '香蒜雞腿排＋骰子牛，蒜香與肉香。', en: 'Garlic chicken + diced beef.', ja: 'ガーリックチキン＋サイコロ牛。' }, price: 'NT$280' },
+            { name: { zh: '香蒜雞拼義式蝦', en: 'Garlic chicken & Italian prawns', ja: '香蒜雞拼義式蝦' }, desc: { zh: '香蒜雞腿排＋義式香料蝦。', en: 'Garlic chicken + Italian-spiced prawns.', ja: 'ガーリックチキン＋イタリアンスパイス海老。' }, price: 'NT$280' },
+            { name: { zh: '義式蝦拼骰牛', en: 'Italian prawns & diced beef', ja: '義式蝦拼骰牛' }, desc: { zh: '義式香料蝦＋骰子牛，海陸雙拼。', en: 'Italian-spiced prawns + diced beef — surf and turf.', ja: 'イタリアンスパイス海老＋サイコロ牛の海陸盛り。' }, price: 'NT$300' },
+            { name: { zh: '檸檬鮭魚拼義式蝦', en: 'Lemon salmon & Italian prawns', ja: '檸檬鮭魚拼義式蝦' }, desc: { zh: '檸檬椒鹽鮭魚＋義式香料蝦，海鮮雙拼。', en: 'Lemon salmon + Italian-spiced prawns — a seafood duo.', ja: 'レモンサーモン＋イタリアンスパイス海老の海鮮盛り。' }, price: 'NT$300' },
+            { name: { zh: '檸檬鮭魚拼骰牛', en: 'Lemon salmon & diced beef', ja: '檸檬鮭魚拼骰牛' }, desc: { zh: '一整份檸檬椒鹽鮭魚配上美國 Choice 板腱牛，豪華享受，營養和蛋白質爆表。', en: 'A whole lemon salmon with US Choice beef — the deluxe choice.', ja: 'レモンサーモンと板腱牛の豪華な盛り合わせ。' }, price: 'NT$320' }
           ] },
-          { key: 'dessert', label: { zh: '甜點', en: 'Desserts', ja: 'デザート' }, items: [
-            { name: { zh: '草莓芭菲', en: 'Strawberry parfait', ja: 'いちごパフェ' }, desc: { zh: '高腳杯裡疊滿草莓與鮮奶油', en: 'Strawberries and cream in a tall glass', ja: 'いちごと生クリームをたっぷり' }, tag: { zh: '人氣', en: 'Popular', ja: '人気' } },
-            { name: { zh: '舒芙蕾鬆餅', en: 'Soufflé pancakes', ja: 'スフレパンケーキ' }, desc: { zh: '鬆鬆軟軟，會晃動的厚鬆餅', en: 'Fluffy and wobbly', ja: 'ふわふわでぷるぷる' } },
-            { name: { zh: '焦糖布丁', en: 'Caramel pudding', ja: 'カスタードプリン' }, desc: { zh: '偏硬的復古口感', en: 'Firm, old-fashioned style', ja: 'かためのレトロプリン' } },
-            { name: { zh: '季節蛋糕', en: 'Seasonal cake', ja: '季節のケーキ' }, desc: { zh: '每季更換', en: 'Changes every season', ja: '季節ごとに変わります' } }
+          { key: 'set', label: { zh: '套餐服務', en: 'Set services', ja: 'セットサービス' }, items: [
+            { name: { zh: '畫盤', en: 'Plate drawing', ja: 'お皿アート' }, desc: { zh: '在學院的餐盤上，用巧克力醬為你畫圖；送兩塊英國餅乾，並為你鋪好桌墊。', en: 'A drawing in chocolate sauce on an academy plate; includes two British biscuits, and we lay your table mat.', ja: '学院のお皿にチョコレートソースで絵を描きます。イギリスのビスケット2枚付き、テーブルマットも敷きます。' }, price: 'NT$150' },
+            { name: { zh: '施魔法', en: 'Magic spell', ja: '魔法' }, desc: { zh: '為你鋪好桌墊，再為外食施上變好吃的魔法。', en: 'We lay your table mat, then cast the make-it-delicious spell on your food.', ja: 'テーブルマットを敷いて、お持ち込みの料理に「おいしくなる魔法」をかけます。' }, price: 'NT$50' }
           ] },
-          { key: 'drink', label: { zh: '飲品', en: 'Drinks', ja: 'ドリンク' }, items: [
-            { name: { zh: '拉花拿鐵', en: 'Latte art', ja: 'ラテアート' }, desc: { zh: '可以請女僕畫指定圖案', en: 'Ask for a design', ja: '絵柄のリクエストOK' } },
-            { name: { zh: '哈密瓜漂浮汽水', en: 'Melon cream soda', ja: 'メロンクリームソーダ' }, desc: { zh: '綠色汽水加一球香草冰淇淋', en: 'Green soda with vanilla ice cream', ja: 'バニラアイスのせ' } },
-            { name: { zh: '皇家奶茶', en: 'Royal milk tea', ja: 'ロイヤルミルクティー' }, desc: { zh: '用牛奶煮的濃郁奶茶', en: 'Tea simmered in milk', ja: 'ミルクで煮出した濃いめの紅茶' } },
-            { name: { zh: '熱可可', en: 'Hot cocoa', ja: 'ホットココア' }, desc: { zh: '加棉花糖', en: 'With marshmallows', ja: 'マシュマロ入り' } }
-          ] },
-          { key: 'set', label: { zh: '套餐與服務', en: 'Sets & extras', ja: 'セット・サービス' }, items: [
-            { name: { zh: '下午茶套餐', en: 'Afternoon tea set', ja: 'アフタヌーンティーセット' }, desc: { zh: '任選甜點＋飲品', en: 'Any dessert + drink', ja: 'デザート＋ドリンク' } },
-            { name: { zh: '拍立得合照', en: 'Polaroid photo', ja: 'チェキ撮影' }, desc: { zh: '和女僕合照一張', en: 'One photo with a maid', ja: 'メイドと一緒に1枚' } },
-            { name: { zh: '生日慶祝方案', en: 'Birthday plan', ja: 'バースデープラン' }, desc: { zh: '生日當月可預約', en: 'Book during your birthday month', ja: 'お誕生月にご予約できます' } }
+          { key: 'drink', label: { zh: '飲料', en: 'Drinks', ja: 'ドリンク' }, items: [
+            { name: { zh: '可樂', en: 'Cola', ja: 'コーラ' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
+            { name: { zh: '雪碧', en: 'Sprite', ja: 'スプライト' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
+            { name: { zh: '咖啡', en: 'Coffee', ja: 'コーヒー' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
+            { name: { zh: '果汁', en: 'Juice', ja: 'ジュース' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } }
           ] }
         ]
       },
       spots: [
-        { id: 'table_l', r: [175, 590, 425, 215], label: { zh: '左邊長桌：主餐菜單', en: 'Left table: mains', ja: '左の長机：メイン' }, primary: true, panel: { type: 'menu', tab: 'main' } },
-        { id: 'table_m', r: [660, 590, 350, 220], label: { zh: '中間長桌：甜點菜單', en: 'Middle table: desserts', ja: '中央の長机：デザート' }, panel: { type: 'menu', tab: 'dessert' } },
-        { id: 'table_r', r: [1075, 590, 430, 215], label: { zh: '右邊長桌：飲品菜單', en: 'Right table: drinks', ja: '右の長机：ドリンク' }, panel: { type: 'menu', tab: 'drink' } },
-        { id: 'fireplace', r: [65, 415, 230, 250], label: { zh: '壁爐：套餐與服務', en: 'Fireplace: sets & extras', ja: '暖炉：セット・サービス' }, panel: { type: 'menu', tab: 'set' } },
-        { id: 'glass', r: [668, 160, 340, 360], label: { zh: '彩繪玻璃：今日推薦', en: 'Stained glass: today’s pick', ja: 'ステンドグラス：本日のおすすめ' },
-          panel: { type: 'doc', title: { zh: '今日推薦', en: 'Today’s pick', ja: '本日のおすすめ' },
-            body: [{ zh: '魔法蛋包飯＋拉花拿鐵。點餐時告訴女僕你想要的圖案。', en: 'Magic omelette rice + latte art. Tell your maid what you’d like drawn.', ja: '魔法のオムライス＋ラテアート。描いてほしい絵をメイドに伝えてね。' }],
-            note: { zh: '【示意】每日推薦待定稿', en: '[Sample] Daily pick to be finalised', ja: '【サンプル】日替わりは確定前' },
-            actions: [{ label: { zh: '打開菜單', en: 'Open the menu', ja: 'メニューを開く' }, spot: 'table_l' }] } }
+        { id: 'table_l', r: [175, 590, 425, 215], label: { zh: '左邊長桌：套餐服務', en: 'Left table: set services', ja: '左の長机：セットサービス' }, primary: true, panel: { type: 'menu', tab: 'set' } },
+        { id: 'table_m', r: [660, 590, 350, 220], label: { zh: '中間長桌：主餐菜單', en: 'Middle table: mains', ja: '中央の長机：メイン' }, panel: { type: 'menu', tab: 'main' } },
+        { id: 'table_r', r: [1075, 590, 430, 215], label: { zh: '右邊長桌：飲料', en: 'Right table: drinks', ja: '右の長机：ドリンク' }, panel: { type: 'menu', tab: 'drink' } },
+        { id: 'fireplace', r: [65, 415, 230, 250], label: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, panel: { type: 'doc', title: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, body: [{ zh: '點一下，爐火就燒起來了。坐下來烤烤火，聽一會兒木柴燃燒的聲音。', en: 'One tap, and the fire lights. Sit down, warm up, and listen to the wood crackle.', ja: 'タップすると、暖炉に火が灯ります。座って温まって、薪のはぜる音を聞いていって。' }], sfx: 'fire' } }
       ]
     },
 
@@ -391,8 +403,9 @@ window.SITE_ROOMS = {
           panel: { type: 'doc', title: { zh: '表演歌單', en: 'Performance setlist', ja: '演目リスト' },
             body: [{ zh: '女僕們的表演都在這個舞台上，她們的表演歌單未來會公布在這裡。', en: 'This is the stage where the maids perform — their setlists will be posted here.', ja: 'メイドたちの公演はこのステージで。演目リストは今後ここに掲載します。' }] } },
         { id: 'piano', r: [560, 338, 155, 145], label: { zh: '平台鋼琴', en: 'Grand piano', ja: 'グランドピアノ' },
-          panel: { type: 'doc', title: { zh: '學院主題曲', en: 'Academy theme songs', ja: '学院テーマソング' },
-            body: [{ zh: '學院的主題曲未來都會放在這裡，敬請期待。', en: 'The academy’s theme songs will be gathered here — coming soon.', ja: '学院のテーマソングは今後ここに集めます。お楽しみに。' }] } },
+          panel: { type: 'player', title: { zh: '學院主題曲', en: 'Academy theme songs', ja: '学院テーマソング' },
+            intro: { zh: '學院的主題曲都收在這裡。點一首，就把它換成現在的背景音樂。', en: 'The academy’s theme songs live here. Pick one to make it the background music.', ja: '学院のテーマソングはここに。選ぶと、その曲がBGMになります。' },
+            tracks: [{ src: 'assets/audio/bgm.mp3', title: { zh: '學院的背景音樂', en: 'Academy background music', ja: '学院のBGM' } }] } },
         { id: 'chairs', r: [130, 515, 545, 300], label: { zh: '觀眾席：活動報名', en: 'Seats: sign up', ja: '客席：参加申し込み' },
           panel: { type: 'doc', title: { zh: '活動報名', en: 'Sign up', ja: '参加申し込み' },
             body: [{ zh: '活動報名將在 sci-maid.moe/event 開放，採用投單表單（與招募表單相同的形式）。', en: 'Event sign-ups will open at sci-maid.moe/event, using a submission form like the recruitment form.', ja: '参加申し込みは sci-maid.moe/event で、応募フォームと同じ形式の投函フォームで受け付けます。' }],
@@ -409,24 +422,36 @@ window.SITE_ROOMS = {
         line: { zh: '茶泡好了。要不要先認識一下學院的大家？', en: 'The tea is ready. Shall we meet everyone in the academy?', ja: 'お茶が入ったよ。学院のみんなを紹介しようか。' },
         actions: [{ label: { zh: '看人物介紹', en: 'Meet the characters', ja: 'キャラクターを見る' }, spot: 'frames_l' }] }],
       spots: [
-        { id: 'frames_l', r: [228, 272, 180, 105], label: { zh: '左邊的橢圓相框：人物介紹', en: 'Oval frames: characters', ja: '楕円の額縁：キャラクター' }, primary: true, panel: { type: 'profiles' } },
-        { id: 'frames_r', r: [740, 318, 128, 78], label: { zh: '右邊的橢圓相框：人物介紹', en: 'Oval frames: characters', ja: '楕円の額縁：キャラクター' }, panel: { type: 'profiles' } },
-        { id: 'fireplace', r: [410, 370, 325, 250], label: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, panel: { type: 'block', key: 'rules' } },
-        { id: 'chess', r: [668, 585, 160, 50], label: { zh: '下到一半的西洋棋', en: 'Unfinished chess game', ja: '指しかけのチェス' }, panel: { type: 'block', key: 'rumor' } },
+        { id: 'frames_l', r: [228, 272, 180, 105], label: { zh: '左邊的橢圓相框：人物介紹', en: 'Oval frames: characters', ja: '楕円の額縁：キャラクター' }, primary: true, panel: { type: 'profiles', note: false } },
+        { id: 'fireplace', r: [410, 370, 325, 250], label: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, panel: { type: 'doc', title: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, body: [{ zh: '爐火燒得正暖。坐下來，聽一會兒木柴燃燒的聲音。', en: 'The fire is burning warm. Sit a while and listen to the wood crackle.', ja: '暖炉の火があたたかく燃えています。しばらく、薪のはぜる音を聞いていってください。' }], sfx: 'fire' } },
+        { id: 'chess', r: [668, 585, 160, 50], label: { zh: '下到一半的西洋棋', en: 'Unfinished chess game', ja: '指しかけのチェス' }, panel: { type: 'chess', title: { zh: '和小希下西洋棋', en: 'Chess with Xiaoxi', ja: 'シャオシーとチェス' } } },
         { id: 'piano', r: [20, 462, 250, 235], label: { zh: '直立鋼琴', en: 'Upright piano', ja: 'アップライトピアノ' },
-          panel: { type: 'doc', title: { zh: '角色主題曲', en: 'Character songs', ja: 'キャラクターソング' }, body: [{ zh: '準備中。', en: 'Coming soon.', ja: '準備中です。' }] } },
-        { id: 'banners', r: [437, 198, 280, 155], label: { zh: '牆上的垂幕', en: 'Hanging banners', ja: '壁の垂れ幕' },
-          panel: { type: 'doc', title: { zh: '還有一個空位', en: 'One more place', ja: 'まだ空いている席' },
-            body: [{ zh: '空白的垂幕，留給還沒加入的那一位。', en: 'The blank banner is kept for the one who hasn’t joined yet.', ja: '無地の垂れ幕は、まだ加わっていない誰かのために。' }],
-            actions: [{ label: { zh: '去招生處', en: 'Go to Admissions', ja: '入学受付へ' }, go: 'admission' }] } }
+          panel: { type: 'player', title: { zh: '學院主題曲', en: 'Academy theme songs', ja: '学院テーマソング' },
+            intro: { zh: '學院的主題曲都收在這裡。點一首，就把它換成現在的背景音樂。', en: 'The academy’s theme songs live here. Pick one to make it the background music.', ja: '学院のテーマソングはここに。選ぶと、その曲がBGMになります。' },
+            tracks: [{ src: 'assets/audio/bgm.mp3', title: { zh: '學院的背景音樂', en: 'Academy background music', ja: '学院のBGM' } }] } },
       ],
       profiles: [
-        { img: 'xiaoxi', name: { zh: '小希', en: 'Xiaoxi', ja: 'シャオシー' }, role: { zh: '學院看板娘・2D 虛擬女僕', en: 'Academy mascot — 2D virtual maid', ja: '学院の看板娘・2Dバーチャルメイド' }, desc: { zh: '住在客人 App 裡的看板娘，也可以被攻略。幸運物：小星星、月亮胸針；幸運色：月光金。', en: 'The mascot who lives in the guest app — and yes, she can be courted too. Lucky items: little stars and a moon brooch; lucky colour: moonlight gold.', ja: 'ゲストアプリに住む看板娘。攻略もできます。ラッキーアイテム：小さな星と月のブローチ。ラッキーカラー：月光ゴールド。' } },
-        { name: { zh: '浣熊', en: 'Raccoon', ja: '浣熊' }, role: { zh: '學號 07・正式女僕', en: 'No. 07 — House Maid', ja: '学籍番号07・正式メイド' }, desc: { zh: '幸運物：松果、蜂蜜罐、格紋緞帶；幸運色：焦糖棕。', en: 'Lucky items: pine cones, a honey jar and a plaid ribbon; lucky colour: caramel brown.', ja: 'ラッキーアイテム：松ぼっくり、蜂蜜の瓶、チェックのリボン。ラッキーカラー：キャラメルブラウン。' } },
-        { name: { zh: 'Cocoa', en: 'Cocoa', ja: 'Cocoa' }, role: { zh: '學號 03・客廳女僕', en: 'No. 03 — Parlour Maid', ja: '学籍番号03・パーラーメイド' }, desc: { zh: '幸運物：兔子吊飾、草莓糖、白色蕾絲；幸運色：櫻花粉。', en: 'Lucky items: a bunny charm, strawberry candy and white lace; lucky colour: sakura pink.', ja: 'ラッキーアイテム：うさぎのチャーム、いちごキャンディ、白いレース。ラッキーカラー：桜ピンク。' } },
-        { name: { zh: '巧巧', en: 'Chiao Chiao', ja: 'チャオチャオ' }, role: { zh: '學號 12・客廳女僕', en: 'No. 12 — Parlour Maid', ja: '学籍番号12・パーラーメイド' }, desc: { zh: '幸運物：星星髮夾、月亮墜子、藍色緞帶；幸運色：星空藍。', en: 'Lucky items: a star hairpin, a moon pendant and a blue ribbon; lucky colour: starry-sky blue.', ja: 'ラッキーアイテム：星のヘアピン、月のペンダント、青いリボン。ラッキーカラー：星空ブルー。' } },
-        { name: { zh: '尚未入學', en: 'Not yet enrolled', ja: '未入学' }, role: { zh: '準備中', en: 'Coming soon', ja: '準備中' } },
-        { name: { zh: '尚未入學', en: 'Not yet enrolled', ja: '未入学' }, role: { zh: '準備中', en: 'Coming soon', ja: '準備中' } }
+        { img: 'xiaoxi', name: { zh: '小希', en: 'Xiaoxi', ja: 'シャオシー' }, role: { zh: '學院看板娘・2D 虛擬女僕', en: 'Academy mascot — 2D virtual maid', ja: '学院の看板娘・2Dバーチャルメイド' }, desc: { zh: '住在客人 App 裡的學院看板娘。幸運物：小星星、月亮胸針；幸運色：月光金。', en: 'The academy mascot who lives in the guest app. Lucky items: little stars and a moon brooch; lucky colour: moonlight gold.', ja: 'ゲストアプリに住む学院の看板娘。ラッキーアイテム：小さな星と月のブローチ。ラッキーカラー：月光ゴールド。' } },
+        { name: { zh: '第一位已招募女僕', en: 'Recruited maid No. 1', ja: '採用メイド1人目' } },
+        { name: { zh: '第二位已招募女僕', en: 'Recruited maid No. 2', ja: '採用メイド2人目' } },
+        { name: { zh: '第三位已招募女僕', en: 'Recruited maid No. 3', ja: '採用メイド3人目' } },
+        { name: { zh: '第四位已招募女僕', en: 'Recruited maid No. 4', ja: '採用メイド4人目' } },
+        { name: { zh: '第五位已招募女僕', en: 'Recruited maid No. 5', ja: '採用メイド5人目' } },
+        { name: { zh: '第六位已招募女僕', en: 'Recruited maid No. 6', ja: '採用メイド6人目' } },
+        { name: { zh: '第七位已招募女僕', en: 'Recruited maid No. 7', ja: '採用メイド7人目' } },
+        { name: { zh: '第八位已招募女僕', en: 'Recruited maid No. 8', ja: '採用メイド8人目' } },
+        { name: { zh: '第九位已招募女僕', en: 'Recruited maid No. 9', ja: '採用メイド9人目' } },
+        { name: { zh: '第十位已招募女僕', en: 'Recruited maid No. 10', ja: '採用メイド10人目' } },
+        { name: { zh: '第十一位已招募女僕', en: 'Recruited maid No. 11', ja: '採用メイド11人目' } },
+        { name: { zh: '第十二位已招募女僕', en: 'Recruited maid No. 12', ja: '採用メイド12人目' } },
+        { name: { zh: '第十三位已招募女僕', en: 'Recruited maid No. 13', ja: '採用メイド13人目' } },
+        { name: { zh: '第十四位已招募女僕', en: 'Recruited maid No. 14', ja: '採用メイド14人目' } },
+        { name: { zh: '第十五位已招募女僕', en: 'Recruited maid No. 15', ja: '採用メイド15人目' } },
+        { name: { zh: '第十六位已招募女僕', en: 'Recruited maid No. 16', ja: '採用メイド16人目' } },
+        { name: { zh: '第十七位已招募女僕', en: 'Recruited maid No. 17', ja: '採用メイド17人目' } },
+        { name: { zh: '第十八位已招募女僕', en: 'Recruited maid No. 18', ja: '採用メイド18人目' } },
+        { name: { zh: '第十九位已招募女僕', en: 'Recruited maid No. 19', ja: '採用メイド19人目' } },
+        { name: { zh: '第二十位已招募女僕', en: 'Recruited maid No. 20', ja: '採用メイド20人目' } }
       ]
     }
   }

@@ -169,7 +169,7 @@ window.SITE_CONFIG = {
           "前方講台上有一張雕花長桌與深藍高背椅，像在等主持開餐的人。三列長桌鋪著白桌旗，淡粉玫瑰疏疏落落地插在淺瓶裡。左右牆面分別是石雕壁爐、風景畫，以及四幅不同顏色的直幡：藏青、深綠、赭棕與淡紫。"
         ],
         "todo": [
-          "這裡將公布學院的餐飲菜單：主餐、輕食、甜點、飲品，以及套餐與服務。正式宴會與開校式的座席，也會從這間廳堂擺起。"
+          "學院不供餐，但吃飯一點都不難。你可以攜帶外食進來，不收清潔費；想吃熱騰騰的餐點，學院有個神奇的方法——和隔壁的杉盒便當製所 博館店說好了，餐點就像被施了魔法一樣送過來。主餐、套餐服務與飲料，都寫在長桌上的菜單本裡。"
         ],
         "features": [
           "木構尖頂與三盞枝形吊燈",
@@ -180,7 +180,8 @@ window.SITE_CONFIG = {
           "右側高窗通向花園"
         ],
         "rules": [
-          "隨早、午、晚三餐開放；活動日或開校式可能改為正式宴會座位。來賓可在此享用學院餐點，菜單將於食堂頁公布。",
+          "攜帶外食完全免費，不收清潔費；只是吃完之後，請把自己的桌面整理乾淨哦。",
+          "飲料由學院贈送：可樂、雪碧、咖啡與果汁，都附紙吸管。想吃主餐，跟女僕說一聲，杉盒便當製所 博館店的餐盒就會送到。",
           "取餐與入座請依現場指引。講台上的高背椅是儀式座位，日常用餐請不要坐上去。"
         ],
         "rumor": [
@@ -189,10 +190,8 @@ window.SITE_CONFIG = {
       },
       "planned": [
         "主餐",
-        "輕食",
-        "甜點",
-        "飲品",
-        "套餐與服務"
+        "套餐服務",
+        "飲品"
       ]
     },
     {
@@ -346,6 +345,26 @@ window.SITE_CONFIG = {
       7.2
     ]
   },
+  "gatepost": {
+    "id": "gatepost",
+    "name": "學院大門",
+    "en": "ACADEMY GATE",
+    "poly": [[44.2, 83.5], [55.8, 83.5], [55.8, 94.5], [44.2, 94.5]],
+    "panel": {
+      "title": { "zh": "學院大門", "en": "The Academy Gate", "ja": "学院の正門" },
+      "head": { "zh": "其他地圖，待開放", "en": "More maps, coming soon", "ja": "ほかの地図は、近日公開" },
+      "body": [
+        { "zh": "這扇門通往的地方，不只這座校園。學院的版圖，正在一點一點往外擴張——等每一條新路都鋪好，門就會為你打開。", "en": "This gate leads to more than this campus. The academy is growing, path by path — when each new road is ready, the gate will open for you.", "ja": "この門の先は、このキャンパスだけではありません。学院は少しずつ広がっています——新しい道ができたら、そのたびに門が開きます。" },
+        { "zh": "在那之前，先把校園裡的每個房間走遍吧。下次你推開這扇門的時候，說不定就多了一條沒走過的路。", "en": "Until then, explore every room on campus. The next time you push this gate open, there may be a road you have never walked.", "ja": "それまでは、キャンパスの部屋を全部めぐってみて。次にこの門を開けるとき、まだ歩いたことのない道が増えているかもしれません。" }
+      ],
+      "list": [
+        { "zh": "教學樓——新的教室與社團，正在籌備", "en": "The Teaching Building — new classrooms and clubs, in preparation", "ja": "教学棟——新しい教室と部室を準備中" },
+        { "zh": "學院街道——商店、食堂與日常生活的一條街", "en": "Academy Street — shops, eateries and everyday life", "ja": "学院ストリート——お店と食堂のある、日常の通り" },
+        { "zh": "公園——噴泉、長椅，還有四季的花", "en": "The Park — a fountain, benches and flowers for every season", "ja": "公園——噴水とベンチ、四季の花" },
+        { "zh": "……以及還不能說的地方", "en": "…and one more place we can't tell you about yet", "ja": "……そして、まだ内緒の場所" }
+      ]
+    }
+  },
   "tour": {
     "title": "第一次來？跟著導覽走一圈",
     "time": "約 60–90 秒",
@@ -486,7 +505,7 @@ window.SITE_CONFIG = {
             "On the dais at the front stand a carved long table and a navy high-backed chair, as if waiting for whoever will open the meal. Three rows of long tables are laid with white runners, with pale pink roses arranged here and there in shallow vases. The walls to the left and right hold a carved stone fireplace, landscape paintings, and four banners, each a different color: navy, deep green, russet brown and pale purple."
           ],
           "todo": [
-            "The academy's food and drink menu will be posted here: mains, light meals, desserts, drinks, and sets and services. The seating for formal banquets and for the opening ceremony will also be laid out from this hall."
+            "The academy serves no food of its own, but eating here is easy. You are welcome to bring your own food, and there is no cleaning fee. For a hot meal, the academy has a magical method: a standing arrangement with Shan He Bento next door, whose boxed meals arrive as if by magic. Mains, set services and drinks are all in the menu books on the long tables."
           ],
           "features": [
             "A pitched timber roof and three chandeliers",
@@ -497,7 +516,8 @@ window.SITE_CONFIG = {
             "Tall windows on the right, opening onto the garden"
           ],
           "rules": [
-            "Open for the three meals of the day — breakfast, lunch and dinner; on event days or for the opening ceremony, the hall may be reset as formal banquet seating. Guests are welcome to enjoy the academy's dishes here, and the menu will be posted on the Canteen page.",
+            "Outside food is welcome, with no cleaning fee — just tidy your own table when you finish, please.",
+            "Drinks are on the academy: cola, Sprite, coffee and juice, each with a paper straw. For a main, just tell a maid, and a boxed meal from Shan He Bento (Boguan) will be brought over.",
             "Please follow the directions on site when collecting your meal and taking a seat. The high-backed chair on the dais is a ceremonial seat; please do not sit in it during everyday meals."
           ],
           "rumor": [
@@ -506,10 +526,8 @@ window.SITE_CONFIG = {
         },
         "planned": [
           "Mains",
-          "Light Meals",
-          "Desserts",
-          "Drinks",
-          "Sets & Services"
+          "Set Services",
+          "Drinks"
         ]
       },
       "club": {
@@ -589,6 +607,9 @@ window.SITE_CONFIG = {
           "Valentine's Day",
           "Spring Concert"
         ]
+      },
+      "gatepost": {
+        "name": "Academy Gate"
       },
       "lounge": {
         "name": "Lounge",
@@ -767,7 +788,7 @@ window.SITE_CONFIG = {
             "正面の壇上には、彫刻をほどこした長テーブルと濃紺のハイバックチェアが置かれ、食事の始まりを告げる人を待っているかのよう。三列の長テーブルには白いテーブルランナーが敷かれ、淡いピンクのバラが浅い花瓶にぽつぽつと生けられている。左右の壁には、石彫りの暖炉と風景画、そして色の異なる四枚の垂れ幕——紺、深緑、赤茶、淡い紫。"
           ],
           "todo": [
-            "ここでは学院のメニューを公開します。メイン、軽食、デザート、ドリンク、そしてセットとサービス。正式な晩餐会や開校式の席も、この広間から整えられます。"
+            "学院に給食はありませんが、食事に困ることはありません。お持ち込みは自由で、清掃料もかかりません。温かい食事がほしいときは、魔法のような方法があります——隣の杉盒便當製所 博館店と約束していて、お弁当が魔法みたいに届くのです。メイン、セットサービス、ドリンクは、長テーブルのメニューブックに。"
           ],
           "features": [
             "木組みの尖り屋根と、三基のシャンデリア",
@@ -778,7 +799,8 @@ window.SITE_CONFIG = {
             "右手の高窓は庭園へと続く"
           ],
           "rules": [
-            "朝・昼・夕の三食に合わせて開放します。イベントの日や開校式には、正式な晩餐会の席に変わることがあります。お客さまはここで学院の料理をお楽しみいただけます。メニューは食堂のページで公開します。",
+            "お持ち込みは無料で、清掃料もかかりません。食べ終わったら、自分のテーブルをきれいに片づけてくださいね。",
+            "ドリンクは学院からの贈り物です。コーラ、スプライト、コーヒー、ジュースに、紙ストロー付き。メインがほしいときは、メイドに声をかけてください。杉盒便當製所 博館店のお弁当が届きます。",
             "お料理の受け取りとご着席は、その場の案内に従ってください。壇上のハイバックチェアは儀式用の席です。ふだんのお食事ではお座りにならないようお願いします。"
           ],
           "rumor": [
@@ -787,10 +809,8 @@ window.SITE_CONFIG = {
         },
         "planned": [
           "メイン",
-          "軽食",
-          "デザート",
-          "ドリンク",
-          "セットとサービス"
+          "セットサービス",
+          "ドリンク"
         ]
       },
       "club": {
@@ -870,6 +890,9 @@ window.SITE_CONFIG = {
           "バレンタイン",
           "春の音楽会"
         ]
+      },
+      "gatepost": {
+        "name": "学院の正門"
       },
       "lounge": {
         "name": "談話室",
