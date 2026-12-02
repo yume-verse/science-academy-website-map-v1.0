@@ -1681,7 +1681,7 @@ window.ChessUI = (function () {
   const T = window.SA.T, esc = window.SA.esc;
   const GLYPH = { K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙', k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
   const MOOD_IMG = { // 下棋專用鎖骨以上圖
-    smug: 'assets/img/xiaoxi-chess-default.webp', think: 'assets/img/xiaoxi-chess-think.webp', pout: 'assets/img/xiaoxi-chess-pout.webp'
+    smug: 'assets/img/xiaoxi-chess-default.webp', think: 'assets/img/xiaoxi-chess-think.webp', pout: 'assets/img/xiaoxi-chess-pout.webp', win: 'assets/img/xiaoxi-chess-win.webp'
   };
   const L3 = {
     yourTurn: { zh: '你的回合（白棋）', en: 'Your move (White)', ja: 'あなたの番です（白）' },
@@ -1809,7 +1809,7 @@ window.ChessUI = (function () {
         over = true;
         if (chInCheck(st, whiteTurn)) {
           if (justMovedWhite) { status.textContent = T(L3.youWin); setMood('pout', 'lose'); }
-          else { status.textContent = T(L3.aiWin); setMood('smug', 'win'); }
+          else { status.textContent = T(L3.aiWin); setMood('win', 'win'); }
         } else { status.textContent = T(L3.draw); setMood('think', 'draw'); }
         return true;
       }
@@ -1860,7 +1860,7 @@ window.ChessUI = (function () {
     });
     root.querySelector('[data-ch="resign"]').addEventListener('click', () => {
       if (over) return;
-      over = true; status.textContent = T(L3.resigned); setMood('smug', 'win');
+      over = true; status.textContent = T(L3.resigned); setMood('win', 'win');
     });
     render(); status.textContent = T(L3.yourTurn); setMood('smug', 'start');
   }
