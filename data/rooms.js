@@ -319,16 +319,16 @@ window.SITE_ROOMS = {
             { name: { zh: '檸檬鮭魚拼骰牛', en: 'Lemon salmon & diced beef', ja: '檸檬鮭魚拼骰牛' }, img: 'assets/img/dish-26.webp', desc: { zh: '一整份檸檬椒鹽鮭魚配上美國 Choice 板腱牛，豪華享受，營養和蛋白質爆表。', en: 'A whole lemon salmon with US Choice beef — the deluxe choice.', ja: 'レモンサーモンと板腱牛の豪華な盛り合わせ。' }, price: 'NT$360' }
           ] },
           { key: 'set', label: { zh: '套餐服務', en: 'Set services', ja: 'セットサービス' }, items: [
-            { name: { zh: '畫盤', en: 'Plate drawing', ja: 'お皿アート' }, desc: { zh: '在學院的餐盤上，用巧克力醬為你畫圖；送兩塊英國餅乾，並為你鋪好桌墊。', en: 'A drawing in chocolate sauce on an academy plate; includes two British biscuits, and we lay your table mat.', ja: '学院のお皿にチョコレートソースで絵を描きます。イギリスのビスケット2枚付き、テーブルマットも敷きます。' }, price: 'NT$150' },
-            { name: { zh: '施魔法', en: 'Magic spell', ja: '魔法' }, desc: { zh: '為你鋪好桌墊，再為外食施上變好吃的魔法。', en: 'We lay your table mat, then cast the make-it-delicious spell on your food.', ja: 'テーブルマットを敷いて、お持ち込みの料理に「おいしくなる魔法」をかけます。' }, price: 'NT$50' }
+            { img: 'assets/img/dish-27.webp', name: { zh: '畫盤', en: 'Plate drawing', ja: 'お皿アート' }, desc: { zh: '在學院的餐盤上，用巧克力醬為你畫圖；送兩塊英國餅乾，並為你鋪好桌墊。', en: 'A drawing in chocolate sauce on an academy plate; includes two British biscuits, and we lay your table mat.', ja: '学院のお皿にチョコレートソースで絵を描きます。イギリスのビスケット2枚付き、テーブルマットも敷きます。' }, price: 'NT$150' },
+            { img: 'assets/img/dish-28.webp', name: { zh: '施魔法', en: 'Magic spell', ja: '魔法' }, desc: { zh: '為你鋪好桌墊，再為外食施上變好吃的魔法。', en: 'We lay your table mat, then cast the make-it-delicious spell on your food.', ja: 'テーブルマットを敷いて、お持ち込みの料理に「おいしくなる魔法」をかけます。' }, price: 'NT$50' }
           ] },
           { key: 'drink', label: { zh: '飲料', en: 'Drinks', ja: 'ドリンク' }, items: [
-            { name: { zh: '可樂', en: 'Cola', ja: 'コーラ' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
-            { name: { zh: '雪碧', en: 'Sprite', ja: 'スプライト' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
-            { name: { zh: '咖啡', en: 'Coffee', ja: 'コーヒー' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
-            { name: { zh: '果汁', en: 'Juice', ja: 'ジュース' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
-            { name: { zh: '黃金蕎麥茶', en: 'Golden buckwheat tea', ja: '黄金そば茶' }, desc: { zh: '黃金蕎麥茶，茶香清爽、回甘順口。', en: 'Golden buckwheat tea — fragrant, with a clean, smooth finish.', ja: '黄金そば茶。香ばしく、すっきりした後味。' }, price: 'NT$100' },
-            { name: { zh: '玫瑰烏龍茶', en: 'Rose oolong tea', ja: 'ローズ烏龍茶' }, desc: { zh: '玫瑰烏龍茶，烏龍茶香裡帶著淡淡玫瑰氣息。', en: 'Rose oolong tea — oolong with a whisper of rose.', ja: 'ローズ烏龍茶。烏龍の香りにバラの気配。' }, price: 'NT$100' }
+            { img: 'assets/img/dish-29.webp', name: { zh: '可樂', en: 'Cola', ja: 'コーラ' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
+            { img: 'assets/img/dish-30.webp', name: { zh: '雪碧', en: 'Sprite', ja: 'スプライト' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
+            { img: 'assets/img/dish-31.webp', name: { zh: '咖啡', en: 'Coffee', ja: 'コーヒー' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
+            { img: 'assets/img/dish-32.webp', name: { zh: '果汁', en: 'Juice', ja: 'ジュース' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
+            { img: 'assets/img/dish-33.webp', name: { zh: '黃金蕎麥茶', en: 'Golden buckwheat tea', ja: '黄金そば茶' }, desc: { zh: '黃金蕎麥茶，茶香清爽、回甘順口。', en: 'Golden buckwheat tea — fragrant, with a clean, smooth finish.', ja: '黄金そば茶。香ばしく、すっきりした後味。' }, price: 'NT$100' },
+            { img: 'assets/img/dish-34.webp', name: { zh: '玫瑰烏龍茶', en: 'Rose oolong tea', ja: 'ローズ烏龍茶' }, desc: { zh: '玫瑰烏龍茶，烏龍茶香裡帶著淡淡玫瑰氣息。', en: 'Rose oolong tea — oolong with a whisper of rose.', ja: 'ローズ烏龍茶。烏龍の香りにバラの気配。' }, price: 'NT$100' }
           ] }
         ]
       },
