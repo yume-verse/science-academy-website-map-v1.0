@@ -37,7 +37,7 @@ window.SITE_ROOMS = {
     pwBad: { zh: '密碼不正確', en: 'Incorrect password', ja: 'パスワードが違います' },
     go: { zh: '前往', en: 'Go to', ja: '移動：' },
     pickMonth: { zh: '選一個月份', en: 'Pick a month', ja: '月を選んでね' },
-    maidName: { zh: '小希', en: 'Xiaoxi', ja: 'シャオシー' },
+    maidName: { zh: '小希', en: 'Kisa-chan', ja: 'きさちゃん' },
     talk: { zh: '和她說話', en: 'Talk to her', ja: '話しかける' }
   },
 
@@ -46,7 +46,7 @@ window.SITE_ROOMS = {
     vault: {
       building: 'vault', base: [1672, 941],
       chars: [{ src: 'assets/img/maid_key.webp', ar: 0.667, x: 430, y: 938, h: 610, from: 'l',
-        line: { zh: '這裡是學院的金庫。帳簿跟鑰匙，都由小希保管喔。', en: 'This is the academy vault. Xiaoxi keeps the ledger — and the key.', ja: 'ここは学院の金庫。帳簿と鍵は、シャオシーが預かっているよ。' },
+        line: { zh: '這裡是學院的金庫。帳簿跟鑰匙，都由小希保管喔。', en: 'This is the academy vault. Kisa-chan keeps the ledger — and the key.', ja: 'ここは学院の金庫。帳簿と鍵は、きさちゃんが預かっているよ。' },
         actions: [{ label: { zh: '看投資資料', en: 'Investor files', ja: '投資資料を見る' }, spot: 'door' }] }],
       name: { zh: '金庫', en: 'Vault', ja: '金庫' },
       role: { zh: '投資人', en: 'Investors', ja: '投資家の方へ' },
@@ -254,7 +254,7 @@ window.SITE_ROOMS = {
                 { zh: '四・食堂壁爐的火：最冷的夜裡，壁爐會自己燒起來，像在等最後一位客人回家。', en: '4. The canteen fireplace — on the coldest nights it lights itself, as if waiting for the last guest to come home.', ja: '四・食堂の暖炉の火：いちばん寒い夜、ひとりでに火が灯る。最後のお客様を待っているように。' },
                 { zh: '五・會多出一位的合照：活動教室的合照裡，偶爾會多出一位穿著舊制服的少女，誰也不認識她。', en: '5. The extra girl in group photos — now and then a girl in an old uniform appears in Event Hall photos, and nobody knows her.', ja: '五・集合写真の余分な一人：イベント教室の写真に、旧制服の少女が写り込むことがある。誰も彼女を知らない。' },
                 { zh: '六・風紀室的鐘：風紀室的時鐘停在某個時刻很多年了，但每到放課後，它就會準時響一聲。', en: '6. The discipline office clock — stopped at the same time for years, yet it chimes once, right on time, every day after school.', ja: '六・風紀室の時計：何年も同じ時刻で止まっているのに、放課後になると正確に一度だけ鳴る。' },
-                { zh: '七・小希知道你的名字：第一次來訪的客人，小希有時會先喊出你的名字——她說，是書頁告訴她的。', en: '7. Xiaoxi knows your name — sometimes she greets a first-time guest by name. She says the pages told her.', ja: '七・小希はあなたの名前を知っている：初めてのお客様の名前を、先に呼ぶことがある。本のページが教えてくれるのだそう。' }
+                { zh: '七・小希知道你的名字：第一次來訪的客人，小希有時會先喊出你的名字——她說，是書頁告訴她的。', en: '7. Kisa-chan knows your name — sometimes she greets a first-time guest by name. She says the pages told her.', ja: '七・きさちゃんはあなたの名前を知っている：初めてのお客様の名前を、先に呼ぶことがある。本のページが教えてくれるのだそう。' }
               ] },
               { label: { zh: '校規', en: 'Rules', ja: '校則' }, body: [{ zh: '校規放在本館的風紀室。', en: 'The rules are kept in the Discipline Office in the Main Hall.', ja: '校則は本館の風紀委員室にあります。' }], actions: [{ label: { zh: '去風紀室', en: 'Go to the Discipline Office', ja: '風紀委員室へ' }, go: 'discipline' }] },
               { label: { zh: '詳細世界觀', en: 'The world in detail', ja: '世界観の詳細' }, body: [{ zh: '希恩絲學院所在的地方，是一個與我們的世界有著相同自然法則、卻走上不同道路的平行世界。這裡沒有經歷工業革命，人類沒有把文明建立在大型機械與電子設備上，而是在漫長的探索裡，發現自然界除了物質與能量，還存在著尚未被完全理解的資訊秩序。', en: 'The academy stands in a parallel world — the same laws of nature as ours, but a different road taken. There was no industrial revolution here. Instead of building civilisation on heavy machinery and electronics, people slowly discovered that nature holds not only matter and energy, but an order of information not yet fully understood.', ja: '希恩絲学院のある場所は、私たちの世界と同じ自然法則を持ちながら、違う道を歩んだ平行世界です。ここでは産業革命が起こらず、人類は文明を大型機械と電子機器の上に築きませんでした。長い探索の中で、自然には物質とエネルギーのほかに、まだ完全には理解されていない情報の秩序があると気づいたのです。' }, { zh: '這個世界最具代表性的技術，叫做自然資訊工藝：讓晶體、礦物、植物與菌絲這些天然材料，透過結構、排列與交互作用，形成能處理資訊的系統。它有四大領域——結晶學、礦物學、生物資訊學與複合工藝學。而把這套技術推進到彷彿擁有智慧的程度，就是自然智慧：它不是會說話的機器人，也不是螢幕裡的助理，而是融進材料與工具之中的運算。', en: 'Its signature technology is Natural Information Craft: crystals, minerals, plants and mycelium arranged so their structures and interactions process information. It has four fields — crystallography, mineralogy, bioinformatics and composite craft. Pushed far enough, it becomes Natural Intelligence: not a talking robot, not an assistant on a screen, but computation woven into materials and tools themselves.', ja: 'この世界を代表する技術は「自然情報工芸」。結晶、鉱物、植物、菌糸といった天然素材が、構造と配列と相互作用によって情報を処理する仕組みです。分野は四つ——結晶学、鉱物学、生物情報学、複合工芸学。そしてこの技術が知性のように振る舞うところまで進んだものが「自然知性」。話すロボットでも、画面の中のアシスタントでもなく、素材と道具の中に溶け込んだ演算です。' }, { zh: '所以這個世界的科技，常常不像科技：一件木製小玩具、一組玻璃器皿、一顆漂亮的水晶，都可能藏著複雜的設計。城市與學院保留著歐洲古典的模樣——石材、木材與玻璃，手稿、書信與圖書館。人們相信，科學與藝術、工藝從來沒有分開過。', en: 'So technology here rarely looks like technology: a small wooden toy, a set of glassware, a beautiful crystal may hide intricate design. Cities and academies keep a classical European face — stone, wood and glass; manuscripts, letters and libraries. Here, science, art and craft were never separate things.', ja: 'だからこの世界の技術は、技術らしく見えないことが多いのです。小さな木のおもちゃ、ガラス器具、美しい水晶の中に、複雑な設計が隠れていることも。街と学院はヨーロッパ古典の姿を保ち——石材、木材、ガラス、手稿、手紙、図書館。科学と芸術と工芸は、ここでは決して分かれていません。' }], actions: [{ label: { zh: '回地球儀看簡介', en: 'Back to the globe', ja: '地球儀の紹介へ' }, spot: 'globe' }] },
@@ -409,14 +409,14 @@ window.SITE_ROOMS = {
       spots: [
         { id: 'frames_l', r: [228, 272, 180, 105], label: { zh: '左邊的橢圓相框：人物介紹', en: 'Oval frames: characters', ja: '楕円の額縁：キャラクター' }, primary: true, panel: { type: 'profiles', note: false } },
         { id: 'fireplace', r: [410, 370, 325, 250], label: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, panel: { type: 'doc', title: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, body: [{ zh: '爐火燒得正暖。坐下來，聽一會兒木柴燃燒的聲音。', en: 'The fire is burning warm. Sit a while and listen to the wood crackle.', ja: '暖炉の火があたたかく燃えています。しばらく、薪のはぜる音を聞いていってください。' }], sfx: 'fire' } },
-        { id: 'chess', r: [668, 585, 160, 50], label: { zh: '下到一半的西洋棋', en: 'Unfinished chess game', ja: '指しかけのチェス' }, panel: { type: 'chess', title: { zh: '和小希下西洋棋', en: 'Chess with Xiaoxi', ja: 'シャオシーとチェス' } } },
+        { id: 'chess', r: [668, 585, 160, 50], label: { zh: '下到一半的西洋棋', en: 'Unfinished chess game', ja: '指しかけのチェス' }, panel: { type: 'chess', title: { zh: '和小希下西洋棋', en: 'Chess with Kisa-chan', ja: 'きさちゃんとチェス' } } },
         { id: 'piano', r: [20, 462, 250, 235], label: { zh: '直立鋼琴', en: 'Upright piano', ja: 'アップライトピアノ' },
           panel: { type: 'player', title: { zh: '學院主題曲', en: 'Academy theme songs', ja: '学院テーマソング' },
             intro: { zh: '學院的主題曲都收在這裡。點一首，就把它換成現在的背景音樂。', en: 'The academy’s theme songs live here. Pick one to make it the background music.', ja: '学院のテーマソングはここに。選ぶと、その曲がBGMになります。' },
             tracks: [{ src: 'assets/audio/bgm.mp3', title: { zh: '學院的背景音樂', en: 'Academy background music', ja: '学院のBGM' } }] } },
       ],
       profiles: [
-        { img: 'xiaoxi', name: { zh: '小希', en: 'Xiaoxi', ja: 'シャオシー' }, role: { zh: '學院看板娘・2D 虛擬女僕', en: 'Academy mascot — 2D virtual maid', ja: '学院の看板娘・2Dバーチャルメイド' }, desc: { zh: '住在客人 App 裡的學院看板娘。幸運物：小星星、月亮胸針；幸運色：月光金。', en: 'The academy mascot who lives in the guest app. Lucky items: little stars and a moon brooch; lucky colour: moonlight gold.', ja: 'ゲストアプリに住む学院の看板娘。ラッキーアイテム：小さな星と月のブローチ。ラッキーカラー：月光ゴールド。' } },
+        { img: 'xiaoxi', name: { zh: '小希', en: 'Kisa-chan', ja: 'きさちゃん' }, role: { zh: '學院看板娘・2D 虛擬女僕', en: 'Academy mascot — 2D virtual maid', ja: '学院の看板娘・2Dバーチャルメイド' }, desc: { zh: '住在客人 App 裡的學院看板娘。幸運物：小星星、月亮胸針；幸運色：月光金。', en: 'The academy mascot who lives in the guest app. Lucky items: little stars and a moon brooch; lucky colour: moonlight gold.', ja: 'ゲストアプリに住む学院の看板娘。ラッキーアイテム：小さな星と月のブローチ。ラッキーカラー：月光ゴールド。' } },
         { name: { zh: '第一位已招募女僕', en: 'Recruited maid No. 1', ja: '採用メイド1人目' } },
         { name: { zh: '第二位已招募女僕', en: 'Recruited maid No. 2', ja: '採用メイド2人目' } },
         { name: { zh: '第三位已招募女僕', en: 'Recruited maid No. 3', ja: '採用メイド3人目' } },

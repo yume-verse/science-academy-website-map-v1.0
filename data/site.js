@@ -411,7 +411,7 @@ window.SITE_CONFIG = {
       "tourLoading": "Preparing the tour…",
       "mapError": "The map didn't load. Please refresh the page.",
       "mapPanHint": "← Drag sideways to see the whole academy →",
-      "xiaoxiAlt": "Xiaoxi character art",
+      "xiaoxiAlt": "Kisa-chan character art",
       "panHint": "← Swipe sideways to see the whole room →",
       "gateFallback": "The gate picture didn't load, so the gate on the map is shown instead",
       "bgm": "Background music on/off"
@@ -694,7 +694,7 @@ window.SITE_CONFIG = {
       "tourLoading": "ツアーを準備中…",
       "mapError": "マップを読み込めませんでした。ページを再読み込みしてください。",
       "mapPanHint": "← 左右にドラッグして学院全体を見る →",
-      "xiaoxiAlt": "シャオシーの立ち絵",
+      "xiaoxiAlt": "きさちゃんの立ち絵",
       "panHint": "← 左右にスワイプして全景を見る →",
       "gateFallback": "正門の画像を読み込めなかったため、マップ上の正門で代用しています",
       "bgm": "BGM のオン／オフ"
