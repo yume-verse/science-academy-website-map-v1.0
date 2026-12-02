@@ -57,13 +57,12 @@ window.SITE_ROOMS = {
           panel: { type: 'tabs', style: 'drawers', title: { zh: '投資資料庫', en: 'Investor files', ja: '投資資料庫' },
             tabs: [
               { label: { zh: '公司簡介', en: 'Company', ja: '会社概要' },
-                body: [{ zh: '希恩絲學院是以「學院」為世界觀的女僕咖啡品牌，第一家店為「放課後女僕研究社」。', en: 'Science Academy is a maid café brand set in an academy world. Our first shop is the After-School Maid Club.', ja: '希恩絲学院は「学院」を世界観にしたメイドカフェブランドです。一号店は「放課後メイド研究会」。' }],
-                list: [{ zh: '公司名稱：夢次元股份有限公司', en: 'Company name: Yume Verse Co., Ltd.', ja: '会社名：夢次元株式会社' }, { zh: '成立時間：【待填】', en: 'Founded: [TBD]', ja: '設立：【未定】' }] },
+                body: [{ zh: '希恩絲學院是以「學院」為世界觀的女僕咖啡廳品牌，第一家店為「放課後女僕研究社」。', en: 'Science Academy is a maid café brand set in an academy world. Our first shop is the After-School Maid Club.', ja: '希恩絲学院は「学院」を世界観にしたメイドカフェブランドです。一号店は「放課後メイド研究会」。' }] },
               { label: { zh: '品牌與商業模式', en: 'Brand & model', ja: 'ブランドとビジネスモデル' },
                 list: [{ zh: '角色設計', en: 'Character design', ja: 'キャラクターデザイン' }, { zh: 'IP 周邊聯名', en: 'IP merchandise collaborations', ja: 'IP グッズ・コラボ' }, { zh: '女僕咖啡廳', en: 'Maid café', ja: 'メイドカフェ' }, { zh: 'App 遊戲設計', en: 'App & game design', ja: 'アプリ・ゲームデザイン' }, { zh: '品牌改造', en: 'Brand transformation', ja: 'ブランドリニューアル' }],
-                note: { zh: '詳細內容【待填】', en: 'Details [TBD]', ja: '詳細【未定】' } },
+                list_note: null },
               { label: { zh: '門市與展店規劃', en: 'Shops & expansion', ja: '店舗と出店計画' },
-                body: [{ zh: '第一家店：放課後女僕研究社（台中實驗店，籌備中）。後續展店規劃：台中旗艦店、台北分校、高雄分校、大阪分校。', en: 'First shop: the After-School Maid Club (Taichung pilot shop, in preparation). Planned next: a Taichung flagship, then Taipei, Kaohsiung and Osaka branches.', ja: '一号店：放課後メイド研究会（台中実験店、準備中）。今後の出店計画：台中旗艦店、台北分校、高雄分校、大阪分校。' }] },
+                body: [{ zh: '第一家店：放課後女僕研究社（台中科學店）。後續展店規劃：台中旗艦店、台北分校、高雄分校、大阪分校。', en: 'First shop: the After-School Maid Club (Taichung Science shop). Planned next: a Taichung flagship, then Taipei, Kaohsiung and Osaka branches.', ja: '一号店：放課後メイド研究会（台中科学店）。今後の出店計画：台中旗艦店、台北分校、高雄分校、大阪分校。' }] },
 
             ] } },
         { id: 'ledger', r: [712, 585, 235, 50], label: { zh: '攤開的帳簿', en: 'Open ledger', ja: '開いた帳簿' },
