@@ -150,7 +150,7 @@ def main():
     report.insert(0, ('index.html', len(html.encode('utf8')), '網頁本體＋素材清單＋校徽'))
 
     # ── 4. 其餘檔案照原樣複製 ──
-    for rel in ['data/site.js', 'data/rooms.js', 'README.md', '.nojekyll', 'assets/og.jpg']:
+    for rel in ['data/site.js', 'data/rooms.js', 'README.md', '.nojekyll', 'assets/og.jpg', 'download/investor-handout.pdf']:
         p = os.path.join(SRC, rel)
         if os.path.isfile(p):
             os.makedirs(os.path.dirname(os.path.join(OUT, rel)), exist_ok=True)
