@@ -383,6 +383,8 @@ body[data-state=building] #bar{z-index:36} /* 房間裡也看得到導覽列與�
   .bub.dock .bi::after{display:none}
 }
 @media (max-width:640px){
+  html[lang="en"] .tb.books nav{grid-template-columns:repeat(3,1fr)} /* 英文版書名長，手機上書背改三本一排，才不會超出書本 */
+  html[lang="en"] .tb.books nav button{overflow-wrap:anywhere}
   .rv-head h1{font-size:18px}
   .rv-head .ef,.rv-head .role,.rv-tabs .t{display:none}
   .rv-tabs{flex-wrap:nowrap;justify-content:flex-start!important;overflow-x:auto;scrollbar-width:none}
