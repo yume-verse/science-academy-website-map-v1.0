@@ -277,7 +277,7 @@ window.SITE_ROOMS = {
         line: { zh: '歡迎光臨！今天想吃點什麼呢？', en: 'Welcome! What would you like today?', ja: 'いらっしゃいませ！今日は何にしますか？' },
         actions: [{ label: { zh: '看菜單', en: 'See the menu', ja: 'メニューを見る' }, spot: 'table_m' }, { label: { zh: '套餐服務', en: 'Set services', ja: 'セットサービス' }, spot: 'table_l' }] }],
       // 桌上的菜單本（畫在場景上的小道具，位置是像素）
-      props: [{ type: 'plate', x: 312, y: 668, w: 66 }, { type: 'menu', x: 806, y: 700, w: 62 }, { type: 'cup', x: 1300, y: 668, w: 34 }],
+      props: [{ type: 'plate', x: 312, y: 668, w: 66 }, { type: 'menu', x: 795, y: 666, w: 62 }, { type: 'cup', x: 1285, y: 630, w: 42 }],
       menu: {
         title: { zh: '學生食堂菜單', en: 'Canteen menu', ja: '学生食堂メニュー' },
         note: null,
