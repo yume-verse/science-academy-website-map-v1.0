@@ -20,15 +20,15 @@ window.SITE_CONFIG = {
   "gate": {
     "_note": "分層大門。leaves 的 x、y、w、h、hinge 單位是背景圖（src）的像素，由 tools/gate_extract.py 算出；focus＝門洞中心、safe＝手機直式一定要入鏡的左右範圍（兩根門柱外緣），都是背景圖的百分比。anim 的時間單位是秒。",
     "src": "assets/img/gate_open_bg.webp",
-    "width": 1672,
-    "height": 941,
-    "focus": [50.0, 60.0],
-    "safe": [27.9, 71.9],
-    "sky": ["#5a9bf8", "#68a6fc"],
-    "road": ["#877788", "#7b6c7e"],
+    "width": 2096,
+    "height": 1184,
+    "focus": [49.9, 59.6],
+    "safe": [28.8, 70.9],
+    "sky": ["#a8c6f3", "#b0ccf5"],
+    "road": ["#aa9d9d", "#988c90"],
     "leaves": {
-      "l": { "src": "assets/img/gate_leaf_l.webp", "x": 596, "y": 397, "w": 240, "h": 334, "hinge": 598 },
-      "r": { "src": "assets/img/gate_leaf_r.webp", "x": 836, "y": 397, "w": 240, "h": 334, "hinge": 1074 }
+      "l": { "src": "assets/img/gate_leaf_l.webp", "x": 746, "y": 499, "w": 300, "h": 415, "hinge": 748 },
+      "r": { "src": "assets/img/gate_leaf_r.webp", "x": 1046, "y": 499, "w": 301, "h": 415, "hinge": 1345 }
     },
     "anim": {
       "button": 0.3,
