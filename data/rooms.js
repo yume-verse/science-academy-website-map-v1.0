@@ -126,7 +126,7 @@ window.SITE_ROOMS = {
 
     /* ───────── 本館：風紀室 ───────── */
     discipline: {
-      head: 'compact',
+      head: 'left',
       building: 'vault', base: [1671, 941],
       chars: [{ src: 'assets/img/maid_rulebook.webp', ar: 0.667, x: 1400, y: 903, h: 590, from: 'r',
         line: { zh: '風紀室裡要輕聲細語喔。校規都在這本手冊裡。', en: 'Soft voices in the Discipline Office, please. All the rules are in this book.', ja: '風紀委員室ではお静かに。校則はこの手帳の中だよ。' },
@@ -193,7 +193,7 @@ window.SITE_ROOMS = {
 
     /* ───────── 本館：新聞室 ───────── */
     news: {
-      building: 'vault', base: [1672, 941], head: 'compact',
+      building: 'vault', base: [1672, 941], head: 'left',
       chars: [{ src: 'assets/img/maid_wink.webp', ar: 0.472, x: 300, y: 900, h: 640, from: 'l', bub: [150, 130],
         line: { zh: '最新消息都貼在牆上囉！', en: 'All the latest news is up on the wall!', ja: '最新ニュースは壁に貼ってあるよ！' },
         actions: [{ label: { zh: '看照片牆', en: 'Photo wall', ja: '写真ボード' }, spot: 'ig0' }, { label: { zh: '最新消息', en: 'Latest news', ja: 'お知らせ' }, spot: 'paper' }] }],
