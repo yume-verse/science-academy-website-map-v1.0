@@ -35,6 +35,7 @@ window.SITE_ROOMS = {
     igNote: { zh: '照片牆是精選貼文，最新貼文請到學院 Instagram 看。', en: 'The wall shows selected posts — see our Instagram for the latest.', ja: '写真ボードはセレクト表示です。最新投稿は Instagram でどうぞ。' },
     pwAsk: { zh: '請輸入下載密碼', en: 'Enter the download password', ja: 'ダウンロードのパスワードを入力してください' },
     pwBad: { zh: '密碼不正確', en: 'Incorrect password', ja: 'パスワードが違います' },
+    dlSubmit: { zh: '送出密碼', en: 'Submit password', ja: 'パスワードを送信' },
     go: { zh: '前往', en: 'Go to', ja: '移動：' },
     pickMonth: { zh: '選一個月份', en: 'Pick a month', ja: '月を選んでね' },
     maidName: { zh: '小希', en: 'Kisa-chan', ja: 'きさちゃん' },
@@ -89,9 +90,9 @@ window.SITE_ROOMS = {
       info: [{ zh: '本館的招生處，負責學院的女僕招募。櫃台上有報名表與小鈴鐺，左邊人台穿著學院制服，右邊是投單箱與招生簡介。', en: 'The admissions office handles maid recruitment. Application forms and a little bell sit on the desk; the uniform is on the mannequin, and the application box and brochures are on the right.', ja: '本館の入学受付では、メイドの募集をしています。カウンターには応募用紙と呼び鈴、左のトルソーには制服、右には投函箱とパンフレットがあります。' }],
       spots: [
         { id: 'box', r: [1195, 495, 190, 295], label: { zh: '投單箱', en: 'Application box', ja: '投函箱' }, primary: true,
-          panel: { type: 'doc', title: { zh: '女僕投單', en: 'Maid application', ja: 'メイド応募' },
-            body: [{ zh: '投單已經搬到學院的應徵頁面了。在那裡填好送出，招生處就會用妳留下的方式聯絡妳——年齡與身分，面試時再當面確認就好。', en: 'Applications have moved to our application page. Send yours there and admissions will get in touch — age and ID are confirmed in person at the interview.', ja: '応募は学院の応募ページに移りました。送信いただければ受付からご連絡します。年齢と身分は面接のときに確認します。' }],
-            actions: [{ label: { zh: '前往應徵頁面', en: 'Go to the application page', ja: '応募ページへ' }, url: 'https://sci-maid.moe/apply' }] } },
+          panel: { type: 'embed', title: { zh: '女僕投單', en: 'Maid application', ja: 'メイド応募' },
+            body: [{ zh: '在這裡直接填好送出就可以。招生處會用妳留下的方式聯絡妳——年齡與身分，面試時再當面確認就好。', en: 'Fill it in and send it right here. Admissions will get in touch using the details you leave — age and ID are confirmed in person at the interview.', ja: 'ここでそのまま入力して送信できます。受付から、残していただいた連絡先にご連絡します。年齢と身分は面接のときに確認します。' }],
+            src: 'https://tally.so/embed/7XKElL?alignLeft=1&hideTitle=1&transparentBackground=1' } },
         { id: 'papers', r: [858, 550, 112, 45], label: { zh: '櫃台上的報名表', en: 'Forms on the desk', ja: 'カウンターの応募用紙' },
           panel: { type: 'doc', title: { zh: '招募條件', en: 'Requirements', ja: '募集要項' },
             list: [
@@ -101,7 +102,6 @@ window.SITE_ROOMS = {
               { zh: '工作報酬：面議', en: 'Pay: negotiable', ja: '報酬：面談のうえ決定' },
               { zh: '沒有經驗也可以！有入學培訓，幫助大家進入狀態。', en: 'No experience? No problem! Entry training helps everyone settle in.', ja: '未経験でも大丈夫！入学研修があるので、安心してスタートできます。' },
               { zh: '聯絡招生處：yume.verse.studio@gmail.com', en: 'Contact admissions: yume.verse.studio@gmail.com', ja: '入学受付への連絡：yume.verse.studio@gmail.com' },
-              { zh: 'LINE 官方帳號：@yume.verse', en: 'LINE Official Account: @yume.verse', ja: 'LINE公式アカウント：@yume.verse' }
             ],
             actions: [{ label: { zh: '去投單', en: 'Apply', ja: '応募する' }, spot: 'box' }] } },
         { id: 'mannequin', r: [25, 318, 155, 440], label: { zh: '學院女僕制服', en: 'Academy maid uniform', ja: '学院のメイド服' },
@@ -306,8 +306,8 @@ window.SITE_ROOMS = {
             { name: { zh: '檸檬鮭魚拼骰牛', en: 'Lemon salmon & diced beef', ja: '檸檬鮭魚拼骰牛' }, img: 'assets/img/dish-26.webp', desc: { zh: '一整份檸檬椒鹽鮭魚配上美國 Choice 板腱牛，豪華享受，營養和蛋白質爆表。', en: 'A whole lemon salmon with US Choice beef — the deluxe choice.', ja: 'レモンサーモンと板腱牛の豪華な盛り合わせ。' }, price: 'NT$360' }
           ] },
           { key: 'set', label: { zh: '套餐服務', en: 'Set services', ja: 'セットサービス' }, items: [
-            { img: 'assets/img/dish-27.webp', name: { zh: '畫盤', en: 'Plate drawing', ja: 'お皿アート' }, desc: { zh: '在學院的餐盤上，用巧克力醬為你畫圖；送兩塊英國餅乾，並為你鋪好桌墊。', en: 'A drawing in chocolate sauce on an academy plate; includes two British biscuits, and we lay your table mat.', ja: '学院のお皿にチョコレートソースで絵を描きます。イギリスのビスケット2枚付き、テーブルマットも敷きます。' }, price: 'NT$150' },
-            { img: 'assets/img/dish-28.webp', name: { zh: '施魔法', en: 'Magic spell', ja: '魔法' }, desc: { zh: '為你鋪好桌墊，再為外食施上變好吃的魔法。', en: 'We lay your table mat, then cast the make-it-delicious spell on your food.', ja: 'テーブルマットを敷いて、お持ち込みの料理に「おいしくなる魔法」をかけます。' }, price: 'NT$50' }
+            { img: 'assets/img/dish-27.webp', imgs: ['assets/img/dish-27.webp', 'assets/img/dish-27b.webp', 'assets/img/dish-27c.webp'], name: { zh: '畫盤', en: 'Plate drawing', ja: 'お皿アート' }, desc: { zh: '在學院的餐盤上，用巧克力醬為你畫圖；送兩塊英國餅乾，並為你鋪好桌墊。', en: 'A drawing in chocolate sauce on an academy plate; includes two British biscuits, and we lay your table mat.', ja: '学院のお皿にチョコレートソースで絵を描きます。イギリスのビスケット2枚付き、テーブルマットも敷きます。' }, price: 'NT$150' },
+            { img: 'assets/img/dish-28.webp', name: { zh: '施魔法', en: 'Magic spell', ja: '魔法' }, desc: { zh: '為你鋪好桌墊，再為食物施上變好吃的魔法。', en: 'We lay your table mat, then cast the make-it-delicious spell on your food.', ja: 'テーブルマットを敷いて、お持ち込みの料理に「おいしくなる魔法」をかけます。' }, price: 'NT$50' }
           ] },
           { key: 'drink', label: { zh: '飲料', en: 'Drinks', ja: 'ドリンク' }, items: [
             { img: 'assets/img/dish-29.webp', name: { zh: '可樂', en: 'Cola', ja: 'コーラ' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
