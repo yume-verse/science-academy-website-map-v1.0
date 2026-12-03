@@ -384,7 +384,7 @@ window.SITE_ROOMS = {
             tracks: [{ src: 'assets/audio/bgm.mp3', title: { zh: '學院的背景音樂', en: 'Academy background music', ja: '学院のBGM' } }, { src: 'assets/audio/bgm-3.mp3', title: { zh: '學院的背景音樂（純音樂）', en: 'Academy background music (Instrumental)', ja: '学院のBGM（インストゥルメンタル）' } }, { src: 'assets/audio/bgm-2.mp3', title: { zh: '學院的背景音樂（鋼琴版）', en: 'Academy background music (Piano version)', ja: '学院のBGM（ピアノ版）' } }] } },
         { id: 'chairs', r: [130, 515, 545, 300], label: { zh: '觀眾席：活動報名', en: 'Seats: sign up', ja: '客席：参加申し込み' },
           panel: { type: 'doc', title: { zh: '活動報名', en: 'Sign up', ja: '参加申し込み' },
-            body: [{ zh: '學院活動日的報名預約即將開放，敬請期待！', en: 'Sign-ups for Academy event days will open soon — stay tuned!', ja: '学院のイベントデーの申込予約は、まもなく受付開始です。お楽しみに！' }],
+            body: [{ zh: '學院試營運開幕日開放預約囉！', en: 'Bookings for the academy trial opening day are now open!', ja: '学院の試営業オープン日、ご予約の受付を開始しました！' }],
             actions: [{ label: { zh: '我要報名', en: 'Sign up', ja: '申し込む' }, url: 'https://sci-maid.moe/event' }] } }
       ]
     },
