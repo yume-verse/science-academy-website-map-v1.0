@@ -144,7 +144,7 @@ window.SITE_ROOMS = {
               { zh: '請勿索取私人聯絡方式', en: 'Please do not ask for personal contact details', ja: '個人の連絡先は聞かないでください' },
               { zh: '請勿在店外等候或跟隨工作人員', en: 'Please do not wait outside for or follow staff', ja: '店外での待ち伏せ・つきまといは禁止です' },
               { zh: '請遵守用餐時間', en: 'Please keep to your seating time', ja: '利用時間を守ってください' }
-            ], note: { zh: '完整校規，請看桌上的規則手冊', en: 'For the full rules, see the rule book on the desk', ja: '全文は机の規則の本をご覧ください' } } },
+            ] } },
         { id: 'n2', r: [803, 225, 145, 200], label: { zh: '告示二：拍照規則', en: 'Notice 2: Photos', ja: '掲示2：撮影のきまり' },
           panel: { type: 'doc', paper: true, title: { zh: '告示二　拍照規則', en: 'Notice 2 — Photos', ja: '掲示2　撮影のきまり' },
             list: [
