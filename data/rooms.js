@@ -323,7 +323,7 @@ window.SITE_ROOMS = {
         { id: 'table_l', r: [175, 590, 425, 215], label: { zh: '左邊長桌：套餐服務', en: 'Left table: set services', ja: '左の長机：セットサービス' }, primary: true, panel: { type: 'menu', tab: 'set' } },
         { id: 'table_m', r: [660, 590, 350, 220], label: { zh: '中間長桌：主餐菜單', en: 'Middle table: mains', ja: '中央の長机：メイン' }, panel: { type: 'menu', tab: 'main' } },
         { id: 'table_r', r: [1075, 590, 430, 215], label: { zh: '右邊長桌：飲料', en: 'Right table: drinks', ja: '右の長机：ドリンク' }, panel: { type: 'menu', tab: 'drink' } },
-        { id: 'fireplace', bare: true, r: [65, 415, 230, 250], label: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, panel: { type: 'fire' } }
+        { id: 'fireplace', bare: true, nodot: true, r: [65, 415, 230, 250], label: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, panel: { type: 'fire' } }
       ]
     },
 
@@ -395,7 +395,7 @@ window.SITE_ROOMS = {
         actions: [{ label: { zh: '看人物介紹', en: 'Meet the characters', ja: 'キャラクターを見る' }, spot: 'frames_l' }] }],
       spots: [
         { id: 'frames_l', r: [228, 272, 180, 105], label: { zh: '左邊的橢圓相框：人物介紹', en: 'Oval frames: characters', ja: '楕円の額縁：キャラクター' }, primary: true, panel: { type: 'profiles', note: false } },
-        { id: 'fireplace', bare: true, r: [410, 370, 325, 250], label: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, panel: { type: 'fire' } },
+        { id: 'fireplace', bare: true, nodot: true, r: [410, 370, 325, 250], label: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, panel: { type: 'fire' } },
         { id: 'chess', r: [668, 585, 160, 50], label: { zh: '下到一半的西洋棋', en: 'Unfinished chess game', ja: '指しかけのチェス' }, panel: { type: 'chess', title: { zh: '和小希下西洋棋', en: 'Chess with Kisa-chan', ja: 'きさちゃんとチェス' } } },
         { id: 'piano', r: [20, 462, 250, 235], label: { zh: '直立鋼琴', en: 'Upright piano', ja: 'アップライトピアノ' },
           panel: { type: 'player', title: { zh: '學院主題曲', en: 'Academy theme songs', ja: '学院テーマソング' },
