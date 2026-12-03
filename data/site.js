@@ -64,6 +64,10 @@ window.SITE_CONFIG = {
       "scene": {
         "src": "assets/img/room_vault-1280.webp",
         "srcLarge": "assets/img/room_vault.webp",
+        "srcTiltL": "assets/img/room_vault-tiltl-1280.webp",
+        "srcLargeTiltL": "assets/img/room_vault-tiltl.webp",
+        "srcTiltR": "assets/img/room_vault-tiltr-1280.webp",
+        "srcLargeTiltR": "assets/img/room_vault-tiltr.webp",
         "width": 1672,
         "height": 941,
         "alt": "金庫室內：打開的金色圓形金庫門、檔案櫃、綠皮寫字桌與天秤"
