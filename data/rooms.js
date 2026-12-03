@@ -381,9 +381,7 @@ window.SITE_ROOMS = {
         { id: 'chairs', r: [130, 515, 545, 300], label: { zh: '觀眾席：活動報名', en: 'Seats: sign up', ja: '客席：参加申し込み' },
           panel: { type: 'doc', title: { zh: '活動報名', en: 'Sign up', ja: '参加申し込み' },
             body: [{ zh: '學院活動日的報名預約即將開放，敬請期待！', en: 'Sign-ups for Academy event days will open soon — stay tuned!', ja: '学院のイベントデーの申込予約は、まもなく受付開始です。お楽しみに！' }],
-            actions: [{ label: { zh: '我要報名', en: 'Sign up', ja: '申し込む' }, url: 'https://sci-maid.moe/event' }] } },
-        { id: 'bunting', r: [330, 40, 1080, 115], label: { zh: '三角旗', en: 'Bunting', ja: 'ガーランド' },
-          panel: { type: 'block', key: 'rumor' } }
+            actions: [{ label: { zh: '我要報名', en: 'Sign up', ja: '申し込む' }, url: 'https://sci-maid.moe/event' }] } }
       ]
     },
 
