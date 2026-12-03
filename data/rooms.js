@@ -377,7 +377,7 @@ window.SITE_ROOMS = {
         { id: 'piano', r: [560, 338, 155, 145], label: { zh: '平台鋼琴', en: 'Grand piano', ja: 'グランドピアノ' },
           panel: { type: 'player', title: { zh: '學院主題曲', en: 'Academy theme songs', ja: '学院テーマソング' },
             intro: { zh: '學院的主題曲都收在這裡。點一首，就把它換成現在的背景音樂。', en: 'The academy’s theme songs live here. Pick one to make it the background music.', ja: '学院のテーマソングはここに。選ぶと、その曲がBGMになります。' },
-            tracks: [{ src: 'assets/audio/bgm.mp3', title: { zh: '學院的背景音樂', en: 'Academy background music', ja: '学院のBGM' } }, { src: 'assets/audio/bgm-2.mp3', title: { zh: '學院的背景音樂 II', en: 'Academy background music II', ja: '学院のBGM II' } }, { src: 'assets/audio/bgm-3.mp3', title: { zh: '學院的背景音樂 III', en: 'Academy background music III', ja: '学院のBGM III' } }] } },
+            tracks: [{ src: 'assets/audio/bgm.mp3', title: { zh: '學院的背景音樂', en: 'Academy background music', ja: '学院のBGM' } }, { src: 'assets/audio/bgm-3.mp3', title: { zh: '學院的背景音樂（純音樂）', en: 'Academy background music (Instrumental)', ja: '学院のBGM（インストゥルメンタル）' } }, { src: 'assets/audio/bgm-2.mp3', title: { zh: '學院的背景音樂（鋼琴版）', en: 'Academy background music (Piano version)', ja: '学院のBGM（ピアノ版）' } }] } },
         { id: 'chairs', r: [130, 515, 545, 300], label: { zh: '觀眾席：活動報名', en: 'Seats: sign up', ja: '客席：参加申し込み' },
           panel: { type: 'doc', title: { zh: '活動報名', en: 'Sign up', ja: '参加申し込み' },
             body: [{ zh: '學院活動日的報名預約即將開放，敬請期待！', en: 'Sign-ups for Academy event days will open soon — stay tuned!', ja: '学院のイベントデーの申込予約は、まもなく受付開始です。お楽しみに！' }],
@@ -400,7 +400,7 @@ window.SITE_ROOMS = {
         { id: 'piano', r: [20, 462, 250, 235], label: { zh: '直立鋼琴', en: 'Upright piano', ja: 'アップライトピアノ' },
           panel: { type: 'player', title: { zh: '學院主題曲', en: 'Academy theme songs', ja: '学院テーマソング' },
             intro: { zh: '學院的主題曲都收在這裡。點一首，就把它換成現在的背景音樂。', en: 'The academy’s theme songs live here. Pick one to make it the background music.', ja: '学院のテーマソングはここに。選ぶと、その曲がBGMになります。' },
-            tracks: [{ src: 'assets/audio/bgm.mp3', title: { zh: '學院的背景音樂', en: 'Academy background music', ja: '学院のBGM' } }, { src: 'assets/audio/bgm-2.mp3', title: { zh: '學院的背景音樂 II', en: 'Academy background music II', ja: '学院のBGM II' } }, { src: 'assets/audio/bgm-3.mp3', title: { zh: '學院的背景音樂 III', en: 'Academy background music III', ja: '学院のBGM III' } }] } },
+            tracks: [{ src: 'assets/audio/bgm.mp3', title: { zh: '學院的背景音樂', en: 'Academy background music', ja: '学院のBGM' } }, { src: 'assets/audio/bgm-3.mp3', title: { zh: '學院的背景音樂（純音樂）', en: 'Academy background music (Instrumental)', ja: '学院のBGM（インストゥルメンタル）' } }, { src: 'assets/audio/bgm-2.mp3', title: { zh: '學院的背景音樂（鋼琴版）', en: 'Academy background music (Piano version)', ja: '学院のBGM（ピアノ版）' } }] } },
       ],
       profiles: [
         { img: 'xiaoxi', name: { zh: '小希', en: 'Kisa-chan', ja: 'きさちゃん' }, role: { zh: '學院看板娘・2D 虛擬女僕', en: 'Academy mascot — 2D virtual maid', ja: '学院の看板娘・2Dバーチャルメイド' }, desc: { zh: '住在學院裡的看板娘。幸運物：小星星、月亮胸針；幸運色：月光金。', en: 'The academy mascot who lives right here in the academy. Lucky items: little stars and a moon brooch; lucky colour: moonlight gold.', ja: '学院に住む看板娘。ラッキーアイテム：小さな星と月のブローチ。ラッキーカラー：月光ゴールド。' } },
