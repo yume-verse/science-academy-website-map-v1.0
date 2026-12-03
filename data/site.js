@@ -365,10 +365,10 @@ window.SITE_CONFIG = {
         ]
       },
       "club": {
-        "name": "Club Room",
+        "name": "Maid Cafe",
         "role": "After-School Maid Research Club · The First Store",
-        "lead": "The clubroom after school — the academy's first store is right here.",
-        "alt": "Inside the Club Room: a tea room facing the rose garden, a bay-window seat, round tables set with tea things and sweets",
+        "lead": "The Science Academy's maid cafe — right here, waiting for you after school.",
+        "alt": "Inside the Maid Cafe: a tea room facing the rose garden, a bay-window seat, round tables set with tea things and sweets",
         "room": {
           "rumor": [
             "At the table by the window, there always seems to be one extra seat left empty. Some say it is kept for a special guest who has yet to appear; someone else once found a small, unsigned card under a saucer that read only: “放課後、物語が始まる。” (“After school, the story begins.”) The next day, the card was gone."
