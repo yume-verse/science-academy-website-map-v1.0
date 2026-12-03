@@ -244,7 +244,7 @@ window.SITE_CONFIG = {
     "poly": [[44.2, 83.5], [55.8, 83.5], [55.8, 94.5], [44.2, 94.5]],
     "panel": {
       "title": { "zh": "學院大門", "en": "The Academy Gate", "ja": "学院の正門" },
-      "head": { "zh": "其他地圖，待開放", "en": "More maps, coming soon", "ja": "ほかの地図は、近日公開" },
+      "head": { "zh": "其他地圖，待開放", "en": "More maps, coming soon", "ja": "近日公開" },
       "body": [
         { "zh": "這扇門通往的地方，不只這座校園。學院的版圖，正在一點一點往外擴張——等每一條新路都鋪好，門就會為你打開。", "en": "This gate leads to more than this campus. The academy is growing, path by path — when each new road is ready, the gate will open for you.", "ja": "この門の先は、このキャンパスだけではありません。学院は少しずつ広がっています——新しい道ができたら、そのたびに門が開きます。" },
         { "zh": "在那之前，先把校園裡的每個房間走遍吧。下次你推開這扇門的時候，說不定就多了一條沒走過的路。", "en": "Until then, explore every room on campus. The next time you push this gate open, there may be a road you have never walked.", "ja": "それまでは、キャンパスの部屋を全部めぐってみて。次にこの門を開けるとき、まだ歩いたことのない道が増えているかもしれません。" }
