@@ -66,7 +66,7 @@ window.SITE_ROOMS = {
             ] } },
         { id: 'ledger', r: [712, 585, 235, 50], label: { zh: '攤開的工作簿', en: 'Open workbook', ja: '開いたワークブック' },
           panel: { type: 'doc', title: { zh: '理事長的話', en: 'A word from the chair', ja: '理事長のことば' },
-            body: [{ zh: '希恩絲學院想給每一位來訪的主人、大小姐，一段能重溫青春校園時光的放課後。在這裡，不用逞強，也不用趕時間——會有女僕笑著迎接你，接住你的每一份心情。把日常的煩惱先寄放在校門口吧，剩下的時間，就安心做回那個放學後最自在的自己。', en: 'Science Academy hopes to give every guest an after-school hour where youth comes back to life. Here there is no need to hurry, and no need to hold it all together — a maid will greet you with a smile and catch whatever mood you bring. Leave the day’s worries at the gate, and for a little while, be your most carefree after-school self again.', ja: '希恩絲学院は、訪れるすべてのご主人様・お嬢様に、青春の放課後をもう一度味わってほしいと願っています。ここでは無理をしなくて大丈夫。メイドが笑顔で迎えて、あなたの気持ちをそっと受け止めます。日常の悩みは校門に預けて、放課後のいちばん自由な自分に戻ってください。' }] } },
+            body: [{ zh: '希恩絲學院想給每一位來訪的主人、大小姐，一段能重溫青春校園時光的放課後。在這裡，不用逞強，也不用趕時間——會有女僕笑著迎接你，接住你的每一份心情。把日常的煩惱先寄放在校門口吧，剩下的時間，就安心做回那個放學後最自在的自己。', en: 'Science Academy hopes to give every master and mistress an after-school hour where youth comes back to life. Here there is no need to hurry, and no need to hold it all together — a maid will greet you with a smile and catch whatever mood you bring. Leave the day’s worries at the gate, and for a little while, be your most carefree after-school self again.', ja: '希恩絲学院は、訪れるすべてのご主人様・お嬢様に、青春の放課後をもう一度味わってほしいと願っています。ここでは無理をしなくて大丈夫。メイドが笑顔で迎えて、あなたの気持ちをそっと受け止めます。日常の悩みは校門に預けて、放課後のいちばん自由な自分に戻ってください。' }] } },
         { id: 'cab_l', r: [0, 215, 320, 485], label: { zh: '左側檔案櫃', en: 'Left cabinet', ja: '左のキャビネット' },
           panel: { type: 'doc', title: { zh: '投資簡報下載', en: 'Investor deck', ja: '投資資料のダウンロード' },
             body: [{ zh: '面試時發給應徵者的學院介紹資料，已經整合成一份 PDF。按下載後輸入密碼，就能取得檔案。', en: 'The academy introduction handout from our interviews, combined into one PDF. Press download and enter the password to get the file.', ja: '面接でお渡しした学院紹介資料を、1つの PDF にまとめました。ダウンロードボタンを押してパスワードを入力すると取得できます。' }],
@@ -163,12 +163,12 @@ window.SITE_ROOMS = {
             ] } },
         { id: 'book', r: [478, 592, 290, 82], label: { zh: '規則手冊', en: 'Rule book', ja: '規則の本' },
           panel: { type: 'doc', title: { zh: '校規全文', en: 'Full rules', ja: '校則全文' },
-            body: [{ zh: '希恩絲學院的校規全文。來訪的每位主人、大小姐，都請先讀過一遍喔。', en: 'The full academy rules. Every visiting master and young lady, please read them once before you settle in.', ja: '希恩絲学院の校則全文です。ご来校のご主人様・お嬢様は、まず一読をお願いします。' }],
+            body: [{ zh: '希恩絲學院的校規全文。來訪的每位主人、大小姐，都請先讀過一遍喔。', en: 'The full academy rules. Masters and mistresses, please read them once before you settle in.', ja: '希恩絲学院の校則全文です。ご来校のご主人様・お嬢様は、まず一読をお願いします。' }],
             list: [
-              { zh: '規則一・保持距離：在學院裡，所有的接觸都由女僕主動；來賓的手，請留在故事之外。請勿觸碰社員的身體、頭髮與制服；只要社員覺得不舒服，互動會立即停止，且不退費。', en: 'Rule 1 — Keep your distance: in the academy, all contact is initiated by the maids; guests’ hands stay outside the story. Never touch a maid’s body, hair or uniform; if she feels uncomfortable, the interaction stops at once, with no refund.', ja: '規則一・距離を守る：学院では、すべての接触はメイドから。お客様の手は、物語の外に置いてください。メイドの体、髪、制服に触れないでください。メイドが不快に感じたら、その場で交流は終了し、返金もありません。' },
+              { zh: '規則一・保持距離：在學院裡，所有的接觸都由女僕主動；來賓的手，請留在故事之外。請勿觸碰社員的身體、頭髮與制服；只要社員覺得不舒服，互動會立即停止，且不退費。', en: 'Rule 1 — Keep your distance: in the academy, all contact is initiated by the maids; guests’ hands stay outside the story. Never touch a maid’s body, hair or uniform; if she feels uncomfortable, the interaction stops at once, with no refund.', ja: '規則一・距離を守る：学院では、すべての接触はメイドから。ご主人様・お嬢様の手は、物語の外に置いてください。メイドの体、髪、制服に触れないでください。メイドが不快に感じたら、その場で交流は終了し、返金もありません。' },
               { zh: '規則二・不問私事：請勿索取或交換社員的私人聯絡方式，也請勿追問社員的私人生活。', en: 'Rule 2 — No private questions: do not ask for or exchange personal contact details, and do not pry into a maid’s private life.', ja: '規則二・私事は聞かない：個人的な連絡先を聞いたり交換したりしないでください。メイドの私生活を詮索するのも禁止です。' },
               { zh: '規則三・禁止私約：私下邀約社員外出、在社外等候或跟隨社員，都是校規大忌。社員不會赴任何私下邀約。', en: 'Rule 3 — No private dates: inviting a maid out privately, waiting for her outside, or following her is strictly against the rules. Maids never accept private invitations.', ja: '規則三・私的な誘い禁止：メイドを個人的に誘うこと、出待ちやつきまといは校則違反です。メイドが私的な誘いを受けることはありません。' },
-              { zh: '規則四・拍照守則：可以拍自己的餐點與店內佈置；禁止拍攝社員與其他客人。想和社員合照，請使用拍立得服務。', en: 'Rule 4 — Photos: your own food and the room décor are fine; never photograph maids or other guests. For a photo together, please use the polaroid service.', ja: '規則四・撮影のきまり：ご自身のお料理と店内の撮影はOK。メイドと他のお客様の撮影は禁止です。一緒に撮りたいときはチェキをご利用ください。' },
+              { zh: '規則四・拍照守則：可以拍自己的餐點與店內佈置；禁止拍攝社員與其他客人。想和社員合照，請使用拍立得服務。', en: 'Rule 4 — Photos: your own food and the room décor are fine; never photograph maids or other guests. For a photo together, please use the polaroid service.', ja: '規則四・撮影のきまり：ご自身のお料理と店内の撮影はOK。メイドと他のご主人様・お嬢様の撮影は禁止です。一緒に撮りたいときはチェキをご利用ください。' },
               { zh: '規則五・禁止閃光燈：全店禁止閃光燈拍攝，也不可以使用補光燈與腳架。', en: 'Rule 5 — No flash: flash photography is banned throughout the academy, as are light panels and tripods.', ja: '規則五・フラッシュ禁止：館内はフラッシュ撮影禁止。照明機材と三脚の使用も禁止です。' },
               { zh: '規則六・禁止錄影錄音：店內禁止錄影、錄音與直播；手機請調成靜音。', en: 'Rule 6 — No recording: video recording, audio recording and livestreaming are not allowed. Please keep phones on silent.', ja: '規則六・録画録音禁止：館内の録画、録音、配信は禁止です。携帯はマナーモードでお願いします。' },
               { zh: '規則七・禮物守則：請勿贈送現金、禮券與貴重禮物。手寫信與小點心請交給櫃台，由學院轉交。', en: 'Rule 7 — Gifts: please do not give cash, gift vouchers or expensive gifts. Handwritten letters and small sweets can be left at the counter for us to pass on.', ja: '規則七・贈り物：現金、商品券、高価な贈り物はご遠慮ください。手紙と小さなお菓子は受付でお預かりし、学院から渡します。' },
@@ -176,7 +176,7 @@ window.SITE_ROOMS = {
               { zh: '規則九・衣著與行李：穿 Cosplay 來訪很歡迎，但入社後請勿隨意走動，在座位上欣賞就好；大型道具與行李請寄放門口。', en: 'Rule 9 — Dress & belongings: cosplay visits are welcome, but once inside, please stay at your seat rather than wandering; large props and luggage go at the entrance.', ja: '規則九・服装と持ち物：コスプレでのご来校も歓迎です。ただし入校後は歩き回らず、ご自身の席でお楽しみください。大きな道具と荷物は入口でお預かりします。' },
               { zh: '規則十・座位時間：每次入座 90 分鐘。請勿佔用他人座位、躺臥或在店內睡覺。', en: 'Rule 10 — Seating time: 90 minutes per seating. Please do not take others’ seats, lie down, or sleep in the academy.', ja: '規則十・利用時間：1回90分です。他の方の席の使用、横になること、居眠りはご遠慮ください。' },
               { zh: '規則十一・飲食守則：可以自帶外食，不收清潔費，吃完請自己整理；禁止攜帶酒類與味道過重的食物。', en: 'Rule 11 — Food & drink: outside food is welcome, with no cleaning fee — please tidy up after yourself. Alcohol and strongly-smelling food are not allowed.', ja: '規則十一・飲食：持ち込みOK、清掃費も不要です。食べ終わったらご自身で片付けてください。お酒と匂いの強い食べ物は持ち込み禁止です。' },
-              { zh: '規則十二・彼此尊重：請勿大聲喧嘩、騷擾其他客人，或對社員說出冒犯、歧視與性騷擾的言語。讓每個人都能安心享受放課後。', en: 'Rule 12 — Respect: no loud disturbance, no harassing other guests, and no offensive, discriminatory or sexually harassing words to maids. Let everyone enjoy their after-school hour in peace.', ja: '規則十二・互いへの敬意：大声で騒ぐこと、他のお客様への迷惑行為、メイドへの暴言・差別・セクハラ発言は禁止です。みんなが安心して放課後を楽しめますように。' }
+              { zh: '規則十二・彼此尊重：請勿大聲喧嘩、騷擾其他客人，或對社員說出冒犯、歧視與性騷擾的言語。讓每個人都能安心享受放課後。', en: 'Rule 12 — Respect: no loud disturbance, no harassing other guests, and no offensive, discriminatory or sexually harassing words to maids. Let everyone enjoy their after-school hour in peace.', ja: '規則十二・互いへの敬意：大声で騒ぐこと、他のご主人様・お嬢様への迷惑行為、メイドへの暴言・差別・セクハラ発言は禁止です。みんなが安心して放課後を楽しめますように。' }
             ],
             note: { zh: '違反校規時：第一次由風紀委員提醒，再次違規請離社，情節嚴重者謝絕再次入社。', en: 'If rules are broken: a reminder the first time, then you will be asked to leave; serious cases will not be readmitted.', ja: '違反したとき：1回目は風紀委員から注意、2回目はご退社いただきます。悪質な場合は今後の入社をお断りします。' } } },
         { id: 'hourglass', r: [1003, 532, 88, 145], label: { zh: '沙漏', en: 'Hourglass', ja: '砂時計' },
@@ -187,7 +187,7 @@ window.SITE_ROOMS = {
             list: [{ zh: '營業時間：每日 13:00–22:00', en: 'Hours: 13:00–22:00, every day', ja: '営業時間：毎日 13:00–22:00' }, { zh: '公休日：無，週一至週日皆營業', en: 'Closed: none — open seven days a week', ja: '定休日：なし（月曜から日曜まで毎日営業）' }] } },
         { id: 'cabinet', r: [230, 213, 255, 455], label: { zh: '制服櫃', en: 'Uniform cabinet', ja: '制服の棚' },
           panel: { type: 'doc', title: { zh: '服裝與攜帶物品', en: 'Dress & belongings', ja: '服装と持ち物' },
-            list: [{ zh: '一般服裝即可入場', en: 'Everyday clothes are fine', ja: '普段着でご来店いただけます' }, { zh: 'Cosplay 入社：可以穿 Cosplay 來玩，但入社後請勿隨意走動，在自己的座位欣賞就好', en: 'Cosplay: welcome — but once inside, please stay at your seat instead of wandering', ja: 'コスプレ入校：OK。ただし入校後は歩き回らず、ご自身の席でお楽しみください' }, { zh: '拍攝：全店禁止閃光燈', en: 'Photography: no flash anywhere in the academy', ja: '撮影：館内はフラッシュ禁止' }, { zh: '大型道具：請寄放在門口', en: 'Large props: please leave them at the entrance', ja: '大きな道具：入口でお預かりします' }, { zh: '外食：可以自帶餐點，女僕還能為餐點施魔法', en: 'Outside food: you may bring your own — a maid can even cast a spell on it', ja: '持ち込み：OK。メイドが魔法をかけることもできます' }] } }
+            list: [{ zh: '一般服裝即可入場', en: 'Everyday clothes are fine', ja: '普段着でご来店いただけます' }, { zh: 'Cosplay 入社：可以穿 Cosplay 來玩，但入社後請勿隨意走動，在自己的座位欣賞就好', en: 'Cosplay: welcome — but once inside, please stay at your seat instead of wandering', ja: 'コスプレ入校：OK。ただし入校後は歩き回らず、ご自身の席でお楽しみください' }, { zh: '拍攝：全店禁止閃光燈', en: 'Photography: no flash anywhere in the academy', ja: '撮影：館内はフラッシュ禁止' }, { zh: '大型道具：請寄放在門口', en: 'Large props: please leave them at the entrance', ja: '大きな道具：入口でお預かりします' }, { zh: '外食：可以自帶餐點，女僕還能為餐點施魔法', en: 'Outside food: you may bring your own — a maid can even cast a spell on it', ja: '持ち込み：OK。メイドがおまじないをかけることもできます' }] } }
       ]
     },
 
@@ -269,7 +269,7 @@ window.SITE_ROOMS = {
     canteen: {
       building: 'canteen', base: [1672, 941],
       chars: [{ src: 'assets/img/maid_wave.webp', ar: 0.517, x: 1042, y: 830, h: 470, from: 'r',
-        line: { zh: '歡迎光臨！今天想吃點什麼呢？', en: 'Welcome! What would you like today?', ja: 'いらっしゃいませ！今日は何にしますか？' },
+        line: { zh: '歡迎光臨！今天想吃點什麼呢？', en: 'Welcome home! What would you like today?', ja: 'お帰りなさいませ！今日は何にしますか？' },
         actions: [{ label: { zh: '看菜單', en: 'See the menu', ja: 'メニューを見る' }, spot: 'table_m' }, { label: { zh: '套餐服務', en: 'Set services', ja: 'セットサービス' }, spot: 'table_l' }] }],
       // 桌上的菜單本（畫在場景上的小道具，位置是像素）
       props: [{ type: 'plate', x: 312, y: 668, w: 66 }, { type: 'menu', x: 795, y: 666, w: 62 }, { type: 'cup', x: 1272, y: 664, w: 42 }],
@@ -331,7 +331,7 @@ window.SITE_ROOMS = {
     club: {
       building: 'club', base: [1671, 941],
       chars: [{ src: 'assets/img/maid_curtsy.webp', ar: 0.556, x: 735, y: 905, h: 560, from: 'l',
-        line: { zh: '歡迎回來，主人。放學後辛苦了。', en: 'Welcome home. You must be tired after school.', ja: 'おかえりなさいませ。放課後おつかれさまです。' },
+        line: { zh: '歡迎回來，主人。放學後辛苦了。', en: 'Welcome home, Master. You must be tired after school.', ja: 'お帰りなさいませ、ご主人様・お嬢様。放課後おつかれさまです。' },
         actions: [{ label: { zh: '店舖資訊', en: 'Shop info', ja: '店舗情報' }, spot: 'shopinfo' }, { label: { zh: '預約方案', en: 'Plans & booking', ja: 'ご利用プラン' }, spot: 'table_r' }] }],
       info: [{ zh: '學院會有很多女僕表演、音樂演出，還有學院風的活動，歡迎來玩。', en: 'The academy has plenty of maid performances, music shows and academy-style events. Come and join us.', ja: '学院では、メイドのパフォーマンスや音楽の演奏、学院らしいイベントがたくさんあります。ぜひ遊びに来てください。' }],
       panels: {
