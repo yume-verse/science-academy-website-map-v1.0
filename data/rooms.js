@@ -221,7 +221,7 @@ window.SITE_ROOMS = {
             ] } },
         { id: 'camera', r: [450, 550, 95, 75], label: { zh: '相機', en: 'Camera', ja: 'カメラ' },
           panel: { type: 'doc', title: { zh: '採訪與合作', en: 'Press & collaborations', ja: '取材・コラボ' },
-            list: [{ zh: '採訪與合作聯絡：yume.verse.studio@gmail.com', en: 'Press & collaborations: yume.verse.studio@gmail.com', ja: '取材・コラボの連絡先：yume.verse.studio@gmail.com' }] } },
+            list: [{ zh: '採訪與聯名加盟聯絡：yume.verse.studio@gmail.com', en: 'Press, co-branding & franchising: yume.verse.studio@gmail.com', ja: '取材・コラボ・加盟の連絡先：yume.verse.studio@gmail.com' }] } },
         { id: 'polaroid', r: [1000, 573, 185, 68], label: { zh: '散落的拍立得', en: 'Polaroids', ja: 'チェキ' },
           panel: { type: 'doc', title: { zh: '拍立得', en: 'Polaroids', ja: 'チェキ' },
             list: [{ zh: '拍立得：一張 NT$200，附簡單的單色簽繪', en: 'Polaroid: NT$200 each, with a simple one-colour autograph drawing', ja: 'チェキ：1枚 NT$200、シンプルな単色サイン描き付き' }, { zh: '數位拍：NT$200', en: 'Digital photo: NT$200', ja: 'デジタル撮影：NT$200' }, { zh: '牆拍：NT$300', en: 'Wall photo: NT$300', ja: '壁撮影：NT$300' }],
