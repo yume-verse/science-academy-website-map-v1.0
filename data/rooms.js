@@ -55,7 +55,7 @@ window.SITE_ROOMS = {
           panel: { type: 'tabs', style: 'drawers', title: { zh: '投資資料庫', en: 'Investor files', ja: '投資資料庫' },
             tabs: [
               { label: { zh: '公司簡介', en: 'Company', ja: '会社概要' },
-                body: [{ zh: '希恩絲學院是以「學院」為世界觀的女僕咖啡廳品牌，第一家店為「放課後女僕研究社」。', en: 'Science Academy is a maid café brand set in an academy world. Our first shop is the After-School Maid Club.', ja: '希恩絲学院は「学院」を世界観にしたメイドカフェブランドです。一号店は「放課後メイド研究会」。' }] },
+                body: [{ zh: '希恩絲學院是以「學院」為世界觀的女僕咖啡廳 ‧ 概念店品牌。第一家實驗店「放課後女僕研究社」，就位在台中科博館前。我們提供創新的體驗互動與跨次元遊戲，讓每一位來訪的主人與大小姐，都能走進屬於自己的學院故事。', en: 'Science Academy is a maid café concept brand built around the world of an academy. Its first experimental store, the After-School Maid Club, stands just in front of Taichung’s National Museum of Natural Science — offering innovative experiential interaction and cross-dimensional play, so every guest can step into an academy story of their own.', ja: '希恩絲学院は、「学院」を世界観とするメイドカフェのコンセプトブランドです。第一号の実験店「放課後メイド研究会」は、台中・国立自然科学博物館の前にあります。革新的な体験型インタラクションと、次元を超えたゲームデザインで、訪れるすべての方を、自分だけの学院の物語へと誘います。' }] },
               { label: { zh: '品牌與商業模式', en: 'Brand & model', ja: 'ブランドとビジネスモデル' },
                 list: [{ zh: '角色設計 ‧ IP 周邊聯名', en: 'Character design ‧ IP merchandise collaborations', ja: 'キャラクターデザイン ‧ IP グッズ・コラボ' }, { zh: '女僕咖啡廳連鎖加盟', en: 'Maid café chain & franchising', ja: 'メイドカフェチェーン・加盟店' }, { zh: 'App 遊戲設計', en: 'App & game design', ja: 'アプリ・ゲームデザイン' }, { zh: 'Cosplay 經紀 ‧ 周邊印刷', en: 'Cosplay talent management ‧ merchandise printing', ja: 'コスプレマネジメント ‧ グッズ印刷' }],
                 list_note: null },
