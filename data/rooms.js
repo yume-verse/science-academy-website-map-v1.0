@@ -207,7 +207,7 @@ window.SITE_ROOMS = {
         handle: '@sci.maid', url: 'https://www.instagram.com/sci.maid/',
         frames: [[640, 105, 93, 95], [789, 105, 93, 95], [938, 105, 93, 95], [640, 239, 93, 95], [789, 239, 93, 95], [938, 239, 93, 95], [640, 373, 93, 95], [789, 373, 93, 95], [938, 373, 93, 95]],
         posts: [
-          { img: 'assets/img/ig-01.webp', date: '2026.11.19', url: 'https://www.instagram.com/p/Df7MXNCtRsw/', cap: { zh: '女僕招募中', en: 'Maid recruitment now open', ja: 'メイド募集中' } }
+          { img: 'assets/img/ig-01.webp', date: '2026.11.19', url: 'https://www.instagram.com/p/Df7MXNCtRsw/', cap: { zh: '女僕招募中', en: 'Maid recruitment now open', ja: 'メイド募集中' }, full: { zh: "✦ ⋆ ˚｡⋆୨୧˚ 私立希恩絲學院 ˚୨୧⋆｡˚ ⋆ ✦\n\n放課後女僕研究社｜社員招募中！\n\n叮咚——🔔\n\n一封來自希恩絲學院的入學邀請，正等待著妳開啟。\n\n在這座充滿夢想的學院裡，\n每一位少女都有屬於自己的故事。\n\n放學後的鐘聲響起，\n神祕的研究社教室即將開放。\n\n而我們，正在尋找願意一起寫下故事的妳。\n\n✧ 本次招募對象\n・喜歡動漫、Cosplay、ACG 文化\n・喜歡與人互動，願意學習服務工作\n・對女僕文化及角色扮演有興趣\n・無相關經驗也歡迎報名！\n\n✧ 學院所在地\n台中市北區 ｜科博館對面\n\n✧ 入學申請方式\n填寫個人入學申請表單\nsci-maid.moe\n通過初步審核後，將另行通知面試。\n#女僕招募 #台中女僕咖啡 #希恩絲學院 #放課後女僕研究社" } }
         ]
       },
       spots: [
