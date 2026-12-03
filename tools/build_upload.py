@@ -80,7 +80,7 @@ def main():
     def pack_of(rel):
         if rel in FIXED: return FIXED[rel]
         base = os.path.basename(rel)
-        m = re.match(r'room_([A-Za-z0-9]+)\.webp$', base)
+        m = re.match(r'room_([A-Za-z0-9]+)(?:-lit)?\.webp$', base)
         if m: return 'room-' + m.group(1)
         if rel in refs: return refs[rel]
         return 'misc'
@@ -88,7 +88,7 @@ def main():
     for rel in files:
         if rel in SKIP or rel in INLINE:
             continue
-        m = re.match(r'(.*/room_[A-Za-z0-9]+)-1280\.webp$', rel)
+        m = re.match(r'(.*/room_[A-Za-z0-9]+(?:-lit)?)-1280\.webp$', rel)
         if m and (m.group(1) + '.webp') in files:      # 小圖 → 指到原圖
             alias[rel] = m.group(1) + '.webp'
             continue

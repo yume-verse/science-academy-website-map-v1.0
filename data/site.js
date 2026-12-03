@@ -159,6 +159,8 @@ window.SITE_CONFIG = {
       "scene": {
         "src": "assets/img/room_canteen-1280.webp",
         "srcLarge": "assets/img/room_canteen.webp",
+        "srcLit": "assets/img/room_canteen-lit-1280.webp",
+        "srcLargeLit": "assets/img/room_canteen-lit.webp",
         "width": 1672,
         "height": 941,
         "alt": "學生食堂室內：木構尖頂、校徽彩繪玻璃、四色直幡與三列長桌"
@@ -300,6 +302,8 @@ window.SITE_CONFIG = {
       "scene": {
         "src": "assets/img/room_lounge-1280.webp",
         "srcLarge": "assets/img/room_lounge.webp",
+        "srcLit": "assets/img/room_lounge-lit-1280.webp",
+        "srcLargeLit": "assets/img/room_lounge-lit.webp",
         "width": 1675,
         "height": 939,
         "alt": "交誼廳室內：壁爐、切斯特菲爾沙發、深綠翼椅、西洋棋與直立鋼琴"
@@ -814,7 +818,7 @@ window.SITE_CONFIG = {
         ]
       },
       "club": {
-        "name": "女僕咖啡廳",
+        "name": "メイドカフェ",
         "role": "放課後メイド研究会・一号店",
         "lead": "放課後の部室。学院の一号店はここにある。",
         "alt": "メイドカフェの室内：バラ園に面したティールーム、出窓のベンチ、丸テーブルのティーセットとスイーツ",
