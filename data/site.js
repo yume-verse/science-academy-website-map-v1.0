@@ -47,7 +47,7 @@ window.SITE_CONFIG = {
   },
   "intro": {
     "lines": [
-      "以學院為舞台的女僕咖啡品牌",
+      "女僕咖啡廳品牌",
       "歡迎主人、大小姐蒞臨參觀",
       "學院的大門，正為您敞開"
     ],
@@ -427,7 +427,7 @@ window.SITE_CONFIG = {
     },
     "intro": {
       "lines": [
-        "A maid café brand set in an academy",
+        "A maid café brand",
         "Welcome, masters and young ladies",
         "The academy gates are opening for you"
       ]
@@ -594,7 +594,7 @@ window.SITE_CONFIG = {
     },
     "intro": {
       "lines": [
-        "学院を舞台にしたメイドカフェブランド",
+        "メイドカフェブランド",
         "ご主人様・お嬢様、ようこそ",
         "学院の門が、あなたのために開きます"
       ]
