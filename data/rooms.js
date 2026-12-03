@@ -50,6 +50,7 @@ window.SITE_ROOMS = {
         line: { zh: '這裡是學院的金庫。帳簿跟鑰匙，都由小希保管喔。', en: 'This is the academy vault. Kisa-chan keeps the ledger — and the key.', ja: 'ここは学院の金庫。帳簿と鍵は、きさちゃんが預かっているよ。' },
         actions: [{ label: { zh: '看投資資料', en: 'Investor files', ja: '投資資料を見る' }, spot: 'door' }] }],
       name: { zh: '金庫', en: 'Vault', ja: '金庫' },
+      info: [{ zh: '學院的經營資料都在這裡。想認識學院、想一起經營學院，都可以先來看看。', en: 'The academy’s business records are all kept here. Whether you want to know the academy, or help run it, this is the place to start.', ja: '学院の経営資料は、すべてここにあります。学院を知りたい方も、一緒に経営したい方も、まずはここからどうぞ。' }],
       role: { zh: '投資人', en: 'Investors', ja: '投資家の方へ' },
       spots: [
         { id: 'door', r: [655, 190, 650, 365], label: { zh: '金庫門', en: 'Vault door', ja: '金庫の扉' },
@@ -87,7 +88,7 @@ window.SITE_ROOMS = {
       name: { zh: '招生處', en: 'Admissions', ja: '入学受付' },
       role: { zh: '女僕招募', en: 'Maid recruitment', ja: 'メイド募集' },
       lead: { zh: '想成為學院的一員嗎？把報名表投進藏青色的投單箱吧。', en: 'Want to join the academy? Drop your application into the navy box.', ja: '学院の一員になりませんか？紺色の投函箱に応募用紙をどうぞ。' },
-      info: [{ zh: '本館的招生處，負責學院的女僕招募。櫃台上有報名表與小鈴鐺，左邊人台穿著學院制服，右邊是投單箱與招生簡介。', en: 'The admissions office handles maid recruitment. Application forms and a little bell sit on the desk; the uniform is on the mannequin, and the application box and brochures are on the right.', ja: '本館の入学受付では、メイドの募集をしています。カウンターには応募用紙と呼び鈴、左のトルソーには制服、右には投函箱とパンフレットがあります。' }],
+      info: [{ zh: '這裡是學院的女僕招募處。想加入學院當女僕，投單、看制服、問問題，都在這裡。', en: 'This is where the academy recruits its maids. Applying, seeing the uniform, asking questions — it all happens here.', ja: 'ここは学院のメイド募集窓口です。応募も、制服の紹介も、質問も、すべてここで受け付けています。' }],
       spots: [
         { id: 'box', r: [1195, 495, 190, 295], label: { zh: '投單箱', en: 'Application box', ja: '投函箱' }, primary: true,
           panel: { type: 'embed', title: { zh: '女僕投單', en: 'Maid application', ja: 'メイド応募' },
@@ -136,7 +137,7 @@ window.SITE_ROOMS = {
       name: { zh: '風紀室', en: 'Discipline Office', ja: '風紀委員室' },
       role: { zh: '學校規定', en: 'House rules', ja: '学院のきまり' },
       lead: { zh: '來學院之前，先看看牆上的三張告示吧。', en: 'Before your visit, please read the three notices on the wall.', ja: 'ご来校の前に、壁の3枚の掲示を読んでね。' },
-      info: [{ zh: '風紀室管理學院的規定。牆上三張告示寫著最重要的事，桌上的規則手冊是完整版。遇到問題，請找配戴臂章的風紀委員。', en: 'This office keeps the academy rules. The three notices cover the essentials; the rule book on the desk has everything. If anything comes up, look for staff wearing an armband.', ja: '風紀委員室は学院のきまりを管理しています。壁の3枚に大切なこと、机の規則の本に全文があります。困ったときは腕章の風紀委員へ。' }],
+      info: [{ zh: '學院的規定都在這裡。入社之前，先把規則看一遍。', en: 'All the academy’s rules are here. Before you step in, please read them once.', ja: '学院のきまりは、すべてここにあります。入校の前に、まず規則に目を通してください。' }],
       spots: [
         { id: 'n1', r: [617, 225, 142, 200], label: { zh: '告示一：店內規則', en: 'Notice 1: In the shop', ja: '掲示1：店内のきまり' },
           panel: { type: 'doc', paper: true, title: { zh: '告示一　店內規則', en: 'Notice 1 — In the shop', ja: '掲示1　店内のきまり' },
@@ -202,7 +203,7 @@ window.SITE_ROOMS = {
       name: { zh: '新聞室', en: 'Newsroom', ja: '新聞部室' },
       role: { zh: '學院新聞・IG', en: 'News & Instagram', ja: 'ニュース・Instagram' },
       lead: { zh: '牆上的九張照片，是學院最新的消息。', en: 'The nine photos on the wall are the latest from the academy.', ja: '壁の9枚の写真が、学院のいちばん新しいお知らせです。' },
-      info: [{ zh: '學院的校園報社。牆上的照片牆連動學院 Instagram，桌上的報紙放著最新消息。', en: 'The academy newspaper. The photo wall links to our Instagram, and the newspapers on the desk hold the latest news.', ja: '学院の新聞部。写真ボードは学院の Instagram と連動し、机の新聞に最新ニュースがあります。' }],
+      info: [{ zh: '學院的最新消息都在這裡。報紙、照片牆，都是學院最近發生的事。', en: 'All the academy’s latest news is here — the newspapers and the photo wall are everything that has been happening lately.', ja: '学院の最新ニュースは、すべてここにあります。新聞も写真ボードも、最近の学院の出来事ばかりです。' }],
       // 九宮格照片牆：接 @sci.maid Instagram 最新貼文（由 newsroom-ig-sync 排程同步）
       ig: {
         handle: '@sci.maid', url: 'https://www.instagram.com/sci.maid/',
@@ -237,6 +238,7 @@ window.SITE_ROOMS = {
       chars: [{ src: 'assets/img/maid_book.webp', ar: 0.514, x: 1085, y: 888, h: 560, bub: [90, 120], from: 'r',
         line: { zh: '哇、書頁飛走了……！設定資料在左邊的書架上！', en: 'Whoa, the pages are flying…! The lore books are on the left shelves!', ja: 'わわっ、ページが…！設定資料は左の本棚だよ！' },
         actions: [{ label: { zh: '看設定資料', en: 'Read the lore', ja: '設定資料を見る' }, spot: 'shelves' }] }],
+      info: [{ zh: '學院的來歷、世界觀跟傳說，都寫在這裡的書架上。', en: 'The academy’s history, its world and its legends are all written on these shelves.', ja: '学院の来歴も、世界観も、伝説も、ここの本棚に記されています。' }],
       spots: [
         { id: 'shelves', r: [0, 0, 365, 610], label: { zh: '書架', en: 'Bookshelves', ja: '本棚' }, primary: true,
           panel: { type: 'tabs', style: 'books', title: { zh: '學院設定資料', en: 'Academy lore', ja: '学院の設定資料' },
@@ -271,6 +273,7 @@ window.SITE_ROOMS = {
       chars: [{ src: 'assets/img/maid_wave.webp', ar: 0.517, x: 1042, y: 830, h: 470, from: 'r',
         line: { zh: '歡迎光臨！今天想吃點什麼呢？', en: 'Welcome home! What would you like today?', ja: 'お帰りなさいませ！今日は何にしますか？' },
         actions: [{ label: { zh: '看菜單', en: 'See the menu', ja: 'メニューを見る' }, spot: 'table_m' }, { label: { zh: '套餐服務', en: 'Set services', ja: 'セットサービス' }, spot: 'table_l' }] }],
+      info: [{ zh: '肚子餓了就來這裡。學院的餐點跟飲料，都在這張菜單上。', en: 'Hungry? Come here — the academy’s meals and drinks are all on this menu.', ja: 'お腹が空いたら、ここへ。学院のお料理と飲み物は、すべてこのメニューにあります。' }],
       // 桌上的菜單本（畫在場景上的小道具，位置是像素）
       props: [{ type: 'plate', x: 312, y: 668, w: 66 }, { type: 'menu', x: 795, y: 666, w: 62 }, { type: 'cup', x: 1272, y: 664, w: 42 }],
       menu: {
@@ -359,6 +362,7 @@ window.SITE_ROOMS = {
       chars: [{ src: 'assets/img/maid_run.webp', ar: 0.592, x: 820, y: 898, h: 520, from: 'r',
         line: { zh: '活動快開始了！要看看今年的行程嗎？', en: 'The event is about to start! Want to see this year’s schedule?', ja: 'もうすぐイベント！今年の予定、見てみる？' },
         actions: [{ label: { zh: '看年曆', en: 'See the calendar', ja: '年間予定を見る' }, spot: 'calendar' }] }],
+      info: [{ zh: '學院一整年的活動都在這裡。音樂會、表演、節日活動，先來看今年的行程。', en: 'A whole year of academy events lives here — concerts, performances and seasonal celebrations. Come and see this year’s schedule.', ja: '学院の一年分のイベントは、すべてここにあります。音楽会、パフォーマンス、季節の行事。今年の予定を、まず見てみてください。' }],
       spots: [
         { id: 'calendar', r: [1105, 175, 550, 290], label: { zh: '年曆', en: 'Year calendar', ja: '年間予定' }, primary: true,
           panel: { type: 'calendar', title: { zh: '學院一年活動', en: 'The academy year', ja: '学院の一年' },
@@ -391,6 +395,7 @@ window.SITE_ROOMS = {
       chars: [{ src: 'assets/img/maid_teatray.webp', ar: 0.667, x: 1200, y: 932, h: 550, from: 'r',
         line: { zh: '茶泡好了。要不要先認識一下學院的大家？', en: 'The tea is ready. Shall we meet everyone in the academy?', ja: 'お茶が入ったよ。学院のみんなを紹介しようか。' },
         actions: [{ label: { zh: '看人物介紹', en: 'Meet the characters', ja: 'キャラクターを見る' }, spot: 'frames_l' }] }],
+      info: [{ zh: '大家放學後聊天、休息的地方。圍著爐火坐下來，慢慢認識學院的大家。', en: 'Where everyone chats and rests after school. Sit down by the fire, and take your time getting to know everyone.', ja: 'みんなが放課後におしゃべりして、くつろぐ場所です。暖炉を囲んで座って、学院のみんなとゆっくり知り合ってください。' }],
       spots: [
         { id: 'frames_l', r: [228, 272, 180, 105], label: { zh: '左邊的橢圓相框：人物介紹', en: 'Oval frames: characters', ja: '楕円の額縁：キャラクター' }, primary: true, panel: { type: 'profiles', note: false } },
         { id: 'fireplace', bare: true, nodot: true, r: [410, 370, 325, 250], label: { zh: '壁爐', en: 'Fireplace', ja: '暖炉' }, panel: { type: 'fire' } },
