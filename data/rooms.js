@@ -45,7 +45,7 @@ window.SITE_ROOMS = {
     /* ───────── 本館：金庫 ───────── */
     vault: {
       building: 'vault', base: [1672, 941],
-      chars: [{ src: 'assets/img/maid_key.webp', ar: 0.667, x: 430, y: 938, h: 610, from: 'l',
+      chars: [{ src: 'assets/img/maid_key.webp', ar: 0.667, x: 430, y: 903, h: 610, from: 'l',
         line: { zh: '這裡是學院的金庫。帳簿跟鑰匙，都由小希保管喔。', en: 'This is the academy vault. Kisa-chan keeps the ledger — and the key.', ja: 'ここは学院の金庫。帳簿と鍵は、きさちゃんが預かっているよ。' },
         actions: [{ label: { zh: '看投資資料', en: 'Investor files', ja: '投資資料を見る' }, spot: 'door' }] }],
       name: { zh: '金庫', en: 'Vault', ja: '金庫' },
@@ -78,7 +78,7 @@ window.SITE_ROOMS = {
     /* ───────── 本館：招生處 ───────── */
     admission: {
       building: 'vault', base: [1672, 941],
-      chars: [{ src: 'assets/img/maid_letter.webp', ar: 0.494, x: 515, y: 935, h: 600, from: 'l',
+      chars: [{ src: 'assets/img/maid_letter.webp', ar: 0.494, x: 515, y: 900, h: 600, from: 'l',
         line: { zh: '這封邀請函給你——要不要一起加入學院？', en: 'This invitation is for you. Would you like to join the academy?', ja: 'この招待状、あなたに。いっしょに学院に入らない？' },
         actions: [{ label: { zh: '填寫投單', en: 'Apply', ja: '応募する' }, spot: 'box' }, { label: { zh: '招募條件', en: 'Requirements', ja: '募集要項' }, spot: 'papers' }] }],
       scene: { src: 'assets/img/room_admission-1280.webp', srcLarge: 'assets/img/room_admission.webp', width: 1672, height: 941,
@@ -127,7 +127,7 @@ window.SITE_ROOMS = {
     /* ───────── 本館：風紀室 ───────── */
     discipline: {
       building: 'vault', base: [1671, 941],
-      chars: [{ src: 'assets/img/maid_rulebook.webp', ar: 0.667, x: 1400, y: 938, h: 590, from: 'r',
+      chars: [{ src: 'assets/img/maid_rulebook.webp', ar: 0.667, x: 1400, y: 903, h: 590, from: 'r',
         line: { zh: '風紀室裡要輕聲細語喔。校規都在這本手冊裡。', en: 'Soft voices in the Discipline Office, please. All the rules are in this book.', ja: '風紀委員室ではお静かに。校則はこの手帳の中だよ。' },
         actions: [{ label: { zh: '看規則手冊', en: 'Read the rule book', ja: '規則の本を見る' }, spot: 'book' }] }],
       scene: { src: 'assets/img/room_discipline-1280.webp', srcLarge: 'assets/img/room_discipline.webp', width: 1671, height: 941,
@@ -192,8 +192,8 @@ window.SITE_ROOMS = {
 
     /* ───────── 本館：新聞室 ───────── */
     news: {
-      building: 'vault', base: [1672, 941],
-      chars: [{ src: 'assets/img/maid_wink.webp', ar: 0.472, x: 300, y: 935, h: 640, from: 'l', bub: [150, 130],
+      building: 'vault', base: [1672, 941], head: 'compact',
+      chars: [{ src: 'assets/img/maid_wink.webp', ar: 0.472, x: 300, y: 900, h: 640, from: 'l', bub: [150, 130],
         line: { zh: '最新消息都貼在牆上囉！', en: 'All the latest news is up on the wall!', ja: '最新ニュースは壁に貼ってあるよ！' },
         actions: [{ label: { zh: '看照片牆', en: 'Photo wall', ja: '写真ボード' }, spot: 'ig0' }, { label: { zh: '最新消息', en: 'Latest news', ja: 'お知らせ' }, spot: 'paper' }] }],
       scene: { src: 'assets/img/room_news-1280.webp', srcLarge: 'assets/img/room_news.webp', width: 1672, height: 941,
@@ -231,7 +231,7 @@ window.SITE_ROOMS = {
     /* ───────── 圖書館 ───────── */
     library: {
       building: 'library', base: [1672, 941],
-      chars: [{ src: 'assets/img/maid_book.webp', ar: 0.514, x: 1085, y: 920, h: 560, from: 'r',
+      chars: [{ src: 'assets/img/maid_book.webp', ar: 0.514, x: 1085, y: 888, h: 560, bub: [90, 120], from: 'r',
         line: { zh: '哇、書頁飛走了……！設定資料在左邊的書架上！', en: 'Whoa, the pages are flying…! The lore books are on the left shelves!', ja: 'わわっ、ページが…！設定資料は左の本棚だよ！' },
         actions: [{ label: { zh: '看設定資料', en: 'Read the lore', ja: '設定資料を見る' }, spot: 'shelves' }] }],
       spots: [
@@ -361,7 +361,7 @@ window.SITE_ROOMS = {
     /* ───────── 活動教室 ───────── */
     events: {
       building: 'events', base: [1672, 941],
-      chars: [{ src: 'assets/img/maid_run.webp', ar: 0.592, x: 820, y: 930, h: 520, from: 'r',
+      chars: [{ src: 'assets/img/maid_run.webp', ar: 0.592, x: 820, y: 898, h: 520, from: 'r',
         line: { zh: '活動快開始了！要看看今年的行程嗎？', en: 'The event is about to start! Want to see this year’s schedule?', ja: 'もうすぐイベント！今年の予定、見てみる？' },
         actions: [{ label: { zh: '看年曆', en: 'See the calendar', ja: '年間予定を見る' }, spot: 'calendar' }] }],
       spots: [
