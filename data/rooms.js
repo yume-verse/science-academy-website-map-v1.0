@@ -30,7 +30,7 @@ window.SITE_ROOMS = {
     hall: { zh: '本館', en: 'Main Hall', ja: '本館' },
     submit: { zh: '投出報名表', en: 'Submit application', ja: '応募用紙を投函する' },
     formOff: { zh: '表單尚未開放：按下送出不會傳出任何資料。', en: 'This form is not open yet. Nothing will be sent.', ja: 'フォームはまだ受付前です。送信してもデータは送られません。' },
-    formMissing: { zh: '請填寫標有 * 的欄位，並勾選年滿 18 歲。', en: 'Please fill in the fields marked * and confirm you are 18 or older.', ja: '＊の項目を入力し、18歳以上であることにチェックしてください。' },
+    formMissing: { zh: '請填寫標有 * 的欄位，並勾選年滿 16 歲。', en: 'Please fill in the fields marked * and confirm you are 16 or older.', ja: '＊の項目を入力し、16歳以上であることにチェックしてください。' },
     igOpen: { zh: '前往學院 Instagram', en: 'Open our Instagram', ja: '学院の Instagram へ' },
     igNote: { zh: '照片牆是精選貼文，最新貼文請到學院 Instagram 看。', en: 'The wall shows selected posts — see our Instagram for the latest.', ja: '写真ボードはセレクト表示です。最新投稿は Instagram でどうぞ。' },
     pwAsk: { zh: '請輸入下載密碼', en: 'Enter the download password', ja: 'ダウンロードのパスワードを入力してください' },
