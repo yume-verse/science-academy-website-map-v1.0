@@ -1297,7 +1297,7 @@ RV.show=function(id,from,tab){
       break}
     case 'embed':{
       title=T(panel.title);
-      body=`${paras(panel.body)}<div class="embed-wrap"><iframe src="${esc(panel.src)}" title="${esc(T(panel.title))}" loading="lazy"></iframe></div>`;
+      body=`${paras(panel.body)}<div class="embed-wrap"><iframe src="${esc(panel.src.replace('7XKElL', LANG==='en'?'WJ51je':LANG==='ja'?'2jN7De':'7XKElL'))}" title="${esc(T(panel.title))}" loading="lazy"></iframe></div>`;
       break}
     case 'block':{
       const k=panel.key,v=(lb.room&&lb.room[k])||[];
