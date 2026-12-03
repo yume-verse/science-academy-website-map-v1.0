@@ -1688,23 +1688,28 @@ function chEval(st) {
   }
   return s;
 }
-function chOrder(ms) {
+let CH_KILLERS = [], CH_NODES = 0, CH_DEADLINE = 0;
+const CH_STOP = { stop: true };
+function chOrder(st, ms, ply) {
+  const killers = CH_KILLERS[ply] || [];
   for (const m of ms) {
     let s = 0;
-    if (m.cap) s = 10 * CH_VAL[m.cap.toLowerCase()] - 10;
-    if (m.promo) s += 900;
+    if (m.cap) s = 100000 + 10 * CH_VAL[m.cap.toLowerCase()] - CH_VAL[st.b[m.f].toLowerCase()] / 10;
+    else if (killers.some(k => k.f === m.f && k.t === m.t)) s = 50000;
+    if (m.promo) s += 90000 + CH_VAL[m.promo.toLowerCase()];
     m._s = s;
   }
   ms.sort((a, b) => b._s - a._s);
 }
 function chQuiesce(st, alpha, beta, ply) {
+  if ((++CH_NODES & 1023) === 0 && Date.now() > CH_DEADLINE) throw CH_STOP;
   const white = st.turn === 'w';
   const stand = white ? chEval(st) : -chEval(st);
   if (stand >= beta) return beta;
   if (stand > alpha) alpha = stand;
   if (ply > 8) return alpha;
   const ms = chGenLegal(st, white).filter(m => m.cap || m.promo);
-  chOrder(ms);
+  chOrder(st, ms, ply);
   for (const m of ms) {
     const u = chMake(st, m);
     const sc = -chQuiesce(st, -beta, -alpha, ply + 1);
@@ -1716,37 +1721,64 @@ function chQuiesce(st, alpha, beta, ply) {
 }
 function chSearch(st, depth, alpha, beta, ply) {
   if (depth <= 0) return chQuiesce(st, alpha, beta, ply);
+  if ((++CH_NODES & 1023) === 0 && Date.now() > CH_DEADLINE) throw CH_STOP;
   const white = st.turn === 'w';
   const ms = chGenLegal(st, white);
   if (!ms.length) {
     if (chInCheck(st, white)) return -100000 + ply;
     return 0;
   }
-  chOrder(ms);
+  chOrder(st, ms, ply);
   for (const m of ms) {
     const u = chMake(st, m);
     const sc = -chSearch(st, depth - 1, -beta, -alpha, ply + 1);
     chUnmake(st, m, u);
-    if (sc >= beta) return beta;
+    if (sc >= beta) {
+      if (!m.cap) {
+        const ks = CH_KILLERS[ply] || (CH_KILLERS[ply] = []);
+        if (!ks.some(k => k.f === m.f && k.t === m.t)) { ks.unshift({ f: m.f, t: m.t }); if (ks.length > 2) ks.length = 2; }
+      }
+      return beta;
+    }
     if (sc > alpha) alpha = sc;
   }
   return alpha;
 }
-function chAIMove(st, depth) {
+function chAIMove(st, budgetMs) {
   const white = st.turn === 'w';
   const ms = chGenLegal(st, white);
   if (!ms.length) return null;
-  chOrder(ms);
-  let best = -Infinity; const scored = [];
-  for (const m of ms) {
-    const u = chMake(st, m);
-    const sc = -chSearch(st, (depth || 3) - 1, -Infinity, Infinity, 1);
-    chUnmake(st, m, u);
-    scored.push({ m, sc });
-    if (sc > best) best = sc;
+  if (ms.length === 1) return ms[0];
+  const budget = budgetMs || 2200, t0 = Date.now();
+  CH_DEADLINE = t0 + budget; CH_NODES = 0; CH_KILLERS = [];
+  let order = ms.slice(), bestList = null, doneDepth = 0;
+  for (let depth = 2; depth <= 12; depth++) {
+    const snap = { b: st.b.slice(), cast: st.cast, ep: st.ep, turn: st.turn };
+    try {
+      let alpha = -Infinity; const scored = [];
+      for (const m of order) {
+        const u = chMake(st, m);
+        const sc = -chSearch(st, depth - 1, -Infinity, alpha === -Infinity ? Infinity : -alpha, 1);
+        chUnmake(st, m, u);
+        scored.push({ m, sc });
+        if (sc > alpha) alpha = sc;
+      }
+      scored.sort((a, b) => b.sc - a.sc);
+      bestList = scored; order = scored.map(x => x.m); doneDepth = depth;
+    } catch (e) {
+      st.b = snap.b; st.cast = snap.cast; st.ep = snap.ep; st.turn = snap.turn;
+      if (e !== CH_STOP) throw e;
+      break;
+    }
+    if (bestList && bestList[0].sc > 98000) break;
+    if (Date.now() - t0 > budget * 0.4) break;
   }
-  const pool = scored.filter(x => x.sc >= best - 12);
-  return pool[Math.floor(Math.random() * pool.length)].m;
+  if (!bestList) { chOrder(st, ms, 0); return ms[0]; }
+  const best = bestList[0].sc;
+  const pool = bestList.filter(x => x.sc >= best - 12);
+  const mv = pool[Math.floor(Math.random() * pool.length)].m;
+  mv._depth = doneDepth;
+  return mv;
 }
 function chInsufficient(st) {
   const ps = st.b.filter(Boolean);
@@ -1897,7 +1929,7 @@ window.ChessUI = (function () {
     }
     function aiTurn() {
       if (over) return;
-      const m = chAIMove(st, 3);
+      const m = chAIMove(st, 2200);
       if (!m) { endCheck(true); return; }
       const cap = m.cap, givesCheck = (() => { const u = chMake(st, m); const c = chInCheck(st, true); chUnmake(st, m, u); return c; })();
       flyPiece(m, () => {
@@ -1923,7 +1955,7 @@ window.ChessUI = (function () {
         else if (givesCheck) setMood('pout', 'gotChecked');
         busy = true; status.textContent = T(L3.thinking);
         setTimeout(() => setMood('think', 'think'), 250);
-        setTimeout(aiTurn, 3000);
+        setTimeout(aiTurn, 500);
         return;
       }
       const p = st.b[sq];
