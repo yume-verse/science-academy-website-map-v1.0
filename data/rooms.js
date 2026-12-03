@@ -313,10 +313,10 @@ window.SITE_ROOMS = {
             { img: 'assets/img/dish-28.webp', name: { zh: '施魔法', en: 'Magic spell', ja: 'おまじない' }, desc: { zh: '為你鋪好桌墊，再為食物施上變好吃的魔法。', en: 'We lay your table mat, then cast the make-it-delicious spell on your food.', ja: 'テーブルマットを敷いて、お持ち込みの料理に「おいしくなるおまじない」をかけます。' }, price: 'NT$50' }
           ] },
           { key: 'drink', label: { zh: '飲料', en: 'Drinks', ja: 'ドリンク' }, items: [
-            { img: 'assets/img/dish-29.webp', name: { zh: '可樂', en: 'Cola', ja: 'コーラ' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
-            { img: 'assets/img/dish-30.webp', name: { zh: '雪碧', en: 'Sprite', ja: 'スプライト' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
-            { img: 'assets/img/dish-31.webp', name: { zh: '咖啡', en: 'Coffee', ja: 'コーヒー' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
-            { img: 'assets/img/dish-32.webp', name: { zh: '果汁', en: 'Juice', ja: 'ジュース' }, desc: { zh: '學院贈送，附紙吸管。', en: 'On the academy, with a paper straw.', ja: '学院からの贈り物。紙ストロー付き。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
+            { img: 'assets/img/dish-29.webp', name: { zh: '可樂', en: 'Cola', ja: 'コーラ' }, desc: { zh: '學院贈送。', en: 'On the academy.', ja: '学院からの贈り物。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
+            { img: 'assets/img/dish-30.webp', name: { zh: '雪碧', en: 'Sprite', ja: 'スプライト' }, desc: { zh: '學院贈送。', en: 'On the academy.', ja: '学院からの贈り物。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
+            { img: 'assets/img/dish-31.webp', name: { zh: '咖啡', en: 'Coffee', ja: 'コーヒー' }, desc: { zh: '學院贈送。', en: 'On the academy.', ja: '学院からの贈り物。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
+            { img: 'assets/img/dish-32.webp', name: { zh: '果汁', en: 'Juice', ja: 'ジュース' }, desc: { zh: '學院贈送。', en: 'On the academy.', ja: '学院からの贈り物。' }, price: { zh: '免費', en: 'Free', ja: '無料' } },
             { img: 'assets/img/dish-33.webp', name: { zh: '黃金蕎麥茶', en: 'Golden buckwheat tea', ja: '黄金そば茶' }, desc: { zh: '黃金蕎麥茶，茶香清爽、回甘順口。', en: 'Golden buckwheat tea — fragrant, with a clean, smooth finish.', ja: '黄金そば茶。香ばしく、すっきりした後味。' }, price: 'NT$100' },
             { img: 'assets/img/dish-34.webp', name: { zh: '玫瑰烏龍茶', en: 'Rose oolong tea', ja: 'ローズ烏龍茶' }, desc: { zh: '玫瑰烏龍茶，烏龍茶香裡帶著淡淡玫瑰氣息。', en: 'Rose oolong tea — oolong with a whisper of rose.', ja: 'ローズ烏龍茶。烏龍の香りにバラの気配。' }, price: 'NT$100' }
           ] }
