@@ -402,7 +402,7 @@ window.SITE_ROOMS = {
             tracks: [{ src: 'assets/audio/bgm.mp3', title: { zh: '學院的背景音樂', en: 'Academy background music', ja: '学院のBGM' } }] } },
       ],
       profiles: [
-        { img: 'xiaoxi', name: { zh: '小希', en: 'Kisa-chan', ja: 'きさちゃん' }, role: { zh: '學院看板娘・2D 虛擬女僕', en: 'Academy mascot — 2D virtual maid', ja: '学院の看板娘・2Dバーチャルメイド' }, desc: { zh: '住在客人 App 裡的學院看板娘。幸運物：小星星、月亮胸針；幸運色：月光金。', en: 'The academy mascot who lives in the guest app. Lucky items: little stars and a moon brooch; lucky colour: moonlight gold.', ja: 'ゲストアプリに住む学院の看板娘。ラッキーアイテム：小さな星と月のブローチ。ラッキーカラー：月光ゴールド。' } },
+        { img: 'xiaoxi', name: { zh: '小希', en: 'Kisa-chan', ja: 'きさちゃん' }, role: { zh: '學院看板娘・2D 虛擬女僕', en: 'Academy mascot — 2D virtual maid', ja: '学院の看板娘・2Dバーチャルメイド' }, desc: { zh: '住在學院裡的看板娘。幸運物：小星星、月亮胸針；幸運色：月光金。', en: 'The academy mascot who lives right here in the academy. Lucky items: little stars and a moon brooch; lucky colour: moonlight gold.', ja: '学院に住む看板娘。ラッキーアイテム：小さな星と月のブローチ。ラッキーカラー：月光ゴールド。' } },
         { name: { zh: '第一位已招募女僕', en: 'Recruited maid No. 1', ja: '採用メイド1人目' } },
         { name: { zh: '第二位已招募女僕', en: 'Recruited maid No. 2', ja: '採用メイド2人目' } },
         { name: { zh: '第三位已招募女僕', en: 'Recruited maid No. 3', ja: '採用メイド3人目' } },
