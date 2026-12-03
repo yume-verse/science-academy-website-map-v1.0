@@ -57,7 +57,7 @@ window.SITE_ROOMS = {
               { label: { zh: '公司簡介', en: 'Company', ja: '会社概要' },
                 body: [{ zh: '希恩絲學院是以「學院」為世界觀的女僕咖啡廳品牌，第一家店為「放課後女僕研究社」。', en: 'Science Academy is a maid café brand set in an academy world. Our first shop is the After-School Maid Club.', ja: '希恩絲学院は「学院」を世界観にしたメイドカフェブランドです。一号店は「放課後メイド研究会」。' }] },
               { label: { zh: '品牌與商業模式', en: 'Brand & model', ja: 'ブランドとビジネスモデル' },
-                list: [{ zh: '角色設計 ‧ IP 周邊聯名', en: 'Character design ‧ IP merchandise collaborations', ja: 'キャラクターデザイン ‧ IP グッズ・コラボ' }, { zh: '女僕咖啡廳連鎖加盟', en: 'Maid café chain & franchising', ja: 'メイドカフェチェーン・加盟店' }, { zh: 'App 遊戲設計', en: 'App & game design', ja: 'アプリ・ゲームデザイン' }, { zh: 'Cosplay 經紀', en: 'Cosplay talent management', ja: 'コスプレマネジメント' }],
+                list: [{ zh: '角色設計 ‧ IP 周邊聯名', en: 'Character design ‧ IP merchandise collaborations', ja: 'キャラクターデザイン ‧ IP グッズ・コラボ' }, { zh: '女僕咖啡廳連鎖加盟', en: 'Maid café chain & franchising', ja: 'メイドカフェチェーン・加盟店' }, { zh: 'App 遊戲設計', en: 'App & game design', ja: 'アプリ・ゲームデザイン' }, { zh: 'Cosplay 經紀 ‧ 周邊印刷', en: 'Cosplay talent management ‧ merchandise printing', ja: 'コスプレマネジメント ‧ グッズ印刷' }],
                 list_note: null },
               { label: { zh: '門市與展店規劃', en: 'Shops & expansion', ja: '店舗と出店計画' },
                 body: [{ zh: '第一家店：放課後女僕研究社（台中科學店）。後續展店規劃：台中旗艦店、台北分校、高雄分校、大阪分校。', en: 'First shop: the After-School Maid Club (Taichung Science shop). Planned next: a Taichung flagship, then Taipei, Kaohsiung and Osaka branches.', ja: '一号店：放課後メイド研究会（台中科学店）。今後の出店計画：台中旗艦店、台北分校、高雄分校、大阪分校。' }] },
