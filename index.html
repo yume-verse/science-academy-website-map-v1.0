@@ -1247,7 +1247,7 @@ RV.show=function(id,from,tab){
     case 'menu':{
       const M=rd.menu;title=T(M.title);
       const tab=panel.tab||M.tabs[0].key;
-      body=`<div class="menu"><div class="lp" role="tablist"><div class="crest">SCIENCE ACADEMY · MENU</div>${M.tabs.map(t=>`<button role="tab" data-tab="${esc(t.key)}" aria-current="${t.key===tab}">${esc(T(t.label))}</button>`).join('')}</div><div class="rp" id="menuPage"></div></div>`;
+      body=`<div class="menu"><div class="lp" role="tablist">${LANG==='zh'?'':'<div class="crest">SCIENCE ACADEMY · MENU</div>'}${M.tabs.map(t=>`<button role="tab" data-tab="${esc(t.key)}" aria-current="${t.key===tab}">${esc(T(t.label))}</button>`).join('')}</div><div class="rp" id="menuPage"></div></div>`;
       foot=M.note===null?'':M.note?`<div class="pn-foot"><span class="pn-note">${esc(T(M.note))}</span></div>`:'';
       break}
     case 'tabs':{
