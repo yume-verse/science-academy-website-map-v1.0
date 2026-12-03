@@ -391,7 +391,7 @@ function draw(T, dt) {
     const side = -sph * (eye[0] - b.x) + cph * (eye[2] - b.z) > 0 ? b : b.back;
     if (side && side.ch && b.maidUp && (side === b ? !b.maidBack : b.maidBack)) {
       const ch = side.ch, mt = g.tex['maid_' + ch.src];
-      const m = backOut(ramp(b.maidUp[0], b.maidUp[1], T)) * (1 - ramp(b.down[0] - .15, b.down[0] + .25, T)) * (b.flipAt && !b.maidBack ? 1 - ramp(b.flipAt[0] - .55, b.flipAt[0] - .15, T) : 1);
+      const m = s5(ramp(b.maidUp[0], b.maidUp[1], T)) * (1 - s5(ramp(b.down[0] - .15, b.down[0] + .25, T))) * (b.flipAt && !b.maidBack ? 1 - s5(ramp(b.flipAt[0] - .55, b.flipAt[0] - .15, T)) : 1);   // 小希改淡入淡出閃現，不再立牌翻起
       if (mt && m > .01) {
         const inn = STOPS[b.bid].side === 'l' ? -1 : 1, mh = b.h * .8, mw = mh * (ch.ar || .52);        // 站在靠文字的那一側，不會被畫面邊緣切掉
         items.push({ tex: mt, g: [b.x + inn * (b.w * .5 - mw * (tl.Q ? .4 : .08)), TOP, b.z + 4.4], mw, mh, m });
@@ -446,9 +446,9 @@ function draw(T, dt) {
   }
   items.forEach(it => it.d = Math.hypot(it.g[0] - eye[0], it.g[1] - eye[1], it.g[2] - eye[2])); items.sort((a, b) => b.d - a.d);     // 立繪由遠到近
   for (const it of items) {
-    const rx = V.right[0], rz = V.right[2], l = Math.hypot(rx, rz) || 1, ux = rx / l, uz = rz / l, hw = it.mw / 2, hh = it.mh * it.m, y = it.g[1];
+    const rx = V.right[0], rz = V.right[2], l = Math.hypot(rx, rz) || 1, ux = rx / l, uz = rz / l, hw = it.mw / 2, hh = it.mh, y = it.g[1];
     quad(flat(it.g[0] - hw * 1.15, it.g[2] - 1.5, it.g[0] + hw * 1.15, it.g[2] + 2.1, y + .08), null, { mode: 3, col: [.1, .08, .2, .4 * clamp(it.m)] });
-    quad([[it.g[0] - ux * hw, y + hh, it.g[2] - uz * hw], [it.g[0] + ux * hw, y + hh, it.g[2] + uz * hw], [it.g[0] + ux * hw, y, it.g[2] + uz * hw], [it.g[0] - ux * hw, y, it.g[2] - uz * hw]], it.tex, { mode: 0 });
+    quad([[it.g[0] - ux * hw, y + hh, it.g[2] - uz * hw], [it.g[0] + ux * hw, y + hh, it.g[2] + uz * hw], [it.g[0] + ux * hw, y, it.g[2] + uz * hw], [it.g[0] - ux * hw, y, it.g[2] - uz * hw]], it.tex, { mode: 0, alpha: clamp(it.m) });
   }
   gl.depthMask(true);
   S.flipAmt = f; S.rise = rise;
