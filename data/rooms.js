@@ -214,8 +214,9 @@ window.SITE_ROOMS = {
         { id: 'paper', r: [793, 563, 168, 78], label: { zh: '報紙：最新消息', en: 'Newspaper: latest news', ja: '新聞：お知らせ' },
           panel: { type: 'doc', paper: true, title: { zh: '最新消息', en: 'Latest news', ja: 'お知らせ' },
             news: [
-              { date: '2026.12.02', t: { zh: '學院官網・互動地圖公開', en: 'The academy website and interactive map are live', ja: '学院公式サイト・インタラクティブマップ公開' } },
-              { date: '2026.12.01', t: { zh: '放課後女僕研究社・12 月試營運', en: 'After-School Maid Club: trial opening in December', ja: '放課後メイド研究会・12月プレオープン' } },
+              { date: '2026.12.14', t: { zh: '放課後女僕研究社・試營運開始', en: 'After-School Maid Club: trial opening begins', ja: '放課後メイド研究会・プレオープン開始' } },
+              { date: '2026.12.09', t: { zh: '女僕招募・第二批面試', en: 'Maid recruitment: second-round interviews', ja: 'メイド募集・第二回面接' } },
+              { date: '2026.12.03', t: { zh: '學院官網・互動地圖公開', en: 'The academy website and interactive map are live', ja: '学院公式サイト・インタラクティブマップ公開' } },
               { date: '2026.11.19', t: { zh: '女僕招募中：招生處開放投單', en: 'Now recruiting maids — admissions are open', ja: 'メイド募集中：入学受付で応募受付中' } }
             ] } },
         { id: 'camera', r: [450, 550, 95, 75], label: { zh: '相機', en: 'Camera', ja: 'カメラ' },
