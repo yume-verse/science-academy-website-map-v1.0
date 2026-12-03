@@ -192,8 +192,8 @@ window.SITE_ROOMS = {
 
     /* ───────── 本館：新聞室 ───────── */
     news: {
-      building: 'vault', base: [1672, 941], head: 'right', // 名牌放左上，避開照片牆
-      chars: [{ src: 'assets/img/maid_wink.webp', ar: 0.472, x: 300, y: 935, h: 640, from: 'l',
+      building: 'vault', base: [1672, 941],
+      chars: [{ src: 'assets/img/maid_wink.webp', ar: 0.472, x: 300, y: 935, h: 640, from: 'l', bub: [150, 130],
         line: { zh: '最新消息都貼在牆上囉！', en: 'All the latest news is up on the wall!', ja: '最新ニュースは壁に貼ってあるよ！' },
         actions: [{ label: { zh: '看照片牆', en: 'Photo wall', ja: '写真ボード' }, spot: 'ig0' }, { label: { zh: '最新消息', en: 'Latest news', ja: 'お知らせ' }, spot: 'paper' }] }],
       scene: { src: 'assets/img/room_news-1280.webp', srcLarge: 'assets/img/room_news.webp', width: 1672, height: 941,
@@ -202,20 +202,12 @@ window.SITE_ROOMS = {
       role: { zh: '學院新聞・IG', en: 'News & Instagram', ja: 'ニュース・Instagram' },
       lead: { zh: '牆上的九張照片，是學院最新的消息。', en: 'The nine photos on the wall are the latest from the academy.', ja: '壁の9枚の写真が、学院のいちばん新しいお知らせです。' },
       info: [{ zh: '學院的校園報社。牆上的照片牆連動學院 Instagram，桌上的報紙放著最新消息。', en: 'The academy newspaper. The photo wall links to our Instagram, and the newspapers on the desk hold the latest news.', ja: '学院の新聞部。写真ボードは学院の Instagram と連動し、机の新聞に最新ニュースがあります。' }],
-      // 九宮格：九個相框裡的示意貼文（正式上線改接 IG）
+      // 九宮格照片牆：接 @sci.maid Instagram 最新貼文（由 newsroom-ig-sync 排程同步）
       ig: {
         handle: '@sci.maid', url: 'https://www.instagram.com/sci.maid/',
         frames: [[640, 105, 93, 95], [789, 105, 93, 95], [938, 105, 93, 95], [640, 239, 93, 95], [789, 239, 93, 95], [938, 239, 93, 95], [640, 373, 93, 95], [789, 373, 93, 95], [938, 373, 93, 95]],
         posts: [
-          { tint: ['#F4B3C8', '#FBF6EE'], cap: { zh: '新菜單試吃日', en: 'New menu tasting day', ja: '新メニュー試食会' } },
-          { tint: ['#34417A', '#8fa3d9'], cap: { zh: '本月活動預告', en: 'This month’s events', ja: '今月のイベント予告' } },
-          { tint: ['#D2A64A', '#F3E6D3'], cap: { zh: '拍立得新邊框', en: 'New polaroid frames', ja: 'チェキの新フレーム' } },
-          { tint: ['#8CC44E', '#F3E6D3'], cap: { zh: '夏季限定飲品', en: 'Summer drinks', ja: '夏限定ドリンク' } },
-          { tint: ['#F29FBB', '#34417A'], cap: { zh: '生日會花絮', en: 'Birthday party', ja: '生誕祭の様子' } },
-          { tint: ['#6FA9E6', '#FBF6EE'], cap: { zh: '店休公告', en: 'Closed day notice', ja: '休業のお知らせ' } },
-          { tint: ['#3F7D3A', '#D2A64A'], cap: { zh: '學院制服介紹', en: 'Our uniform', ja: '制服紹介' } },
-          { tint: ['#F3E6D3', '#F4B3C8'], cap: { zh: '招募女僕中', en: 'We’re hiring', ja: 'メイド募集中' } },
-          { tint: ['#2B3158', '#F4B3C8'], cap: { zh: '週末限定甜點', en: 'Weekend dessert', ja: '週末限定スイーツ' } }
+          { img: 'assets/img/ig-01.webp', date: '2026.11.19', url: 'https://www.instagram.com/p/Df7MXNCtRsw/', cap: { zh: '女僕招募中', en: 'Maid recruitment now open', ja: 'メイド募集中' } }
         ]
       },
       spots: [
