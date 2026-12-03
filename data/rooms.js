@@ -57,7 +57,7 @@ window.SITE_ROOMS = {
               { label: { zh: '公司簡介', en: 'Company', ja: '会社概要' },
                 body: [{ zh: '希恩絲學院是以「學院」為世界觀的女僕咖啡廳品牌，第一家店為「放課後女僕研究社」。', en: 'Science Academy is a maid café brand set in an academy world. Our first shop is the After-School Maid Club.', ja: '希恩絲学院は「学院」を世界観にしたメイドカフェブランドです。一号店は「放課後メイド研究会」。' }] },
               { label: { zh: '品牌與商業模式', en: 'Brand & model', ja: 'ブランドとビジネスモデル' },
-                list: [{ zh: '角色設計 ‧ IP 周邊聯名', en: 'Character design ‧ IP merchandise collaborations', ja: 'キャラクターデザイン ‧ IP グッズ・コラボ' }, { zh: '女僕咖啡廳', en: 'Maid café', ja: 'メイドカフェ' }, { zh: 'App 遊戲設計', en: 'App & game design', ja: 'アプリ・ゲームデザイン' }, { zh: 'Cosplay 經紀', en: 'Cosplay talent management', ja: 'コスプレマネジメント' }],
+                list: [{ zh: '角色設計 ‧ IP 周邊聯名', en: 'Character design ‧ IP merchandise collaborations', ja: 'キャラクターデザイン ‧ IP グッズ・コラボ' }, { zh: '女僕咖啡廳連鎖加盟', en: 'Maid café chain & franchising', ja: 'メイドカフェチェーン・加盟店' }, { zh: 'App 遊戲設計', en: 'App & game design', ja: 'アプリ・ゲームデザイン' }, { zh: 'Cosplay 經紀', en: 'Cosplay talent management', ja: 'コスプレマネジメント' }],
                 list_note: null },
               { label: { zh: '門市與展店規劃', en: 'Shops & expansion', ja: '店舗と出店計画' },
                 body: [{ zh: '第一家店：放課後女僕研究社（台中科學店）。後續展店規劃：台中旗艦店、台北分校、高雄分校、大阪分校。', en: 'First shop: the After-School Maid Club (Taichung Science shop). Planned next: a Taichung flagship, then Taipei, Kaohsiung and Osaka branches.', ja: '一号店：放課後メイド研究会（台中科学店）。今後の出店計画：台中旗艦店、台北分校、高雄分校、大阪分校。' }] },
@@ -216,6 +216,7 @@ window.SITE_ROOMS = {
             news: [
               { date: '2026.12.14', t: { zh: '放課後女僕研究社・試營運開始', en: 'After-School Maid Club: trial opening begins', ja: '放課後メイド研究会・プレオープン開始' } },
               { date: '2026.12.09', t: { zh: '女僕招募・第二批面試', en: 'Maid recruitment: second-round interviews', ja: 'メイド募集・第二回面接' } },
+              { date: '2026.12.08', t: { zh: '女僕招募・投單截止', en: 'Maid recruitment: applications close', ja: 'メイド募集・応募締切' } },
               { date: '2026.12.03', t: { zh: '學院官網・互動地圖公開', en: 'The academy website and interactive map are live', ja: '学院公式サイト・インタラクティブマップ公開' } },
               { date: '2026.11.19', t: { zh: '女僕招募中：招生處開放投單', en: 'Now recruiting maids — admissions are open', ja: 'メイド募集中：入学受付で応募受付中' } }
             ] } },
