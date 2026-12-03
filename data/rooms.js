@@ -53,7 +53,7 @@ window.SITE_ROOMS = {
       role: { zh: '投資人', en: 'Investors', ja: '投資家の方へ' },
       spots: [
         { id: 'door', r: [655, 190, 650, 365], label: { zh: '金庫門', en: 'Vault door', ja: '金庫の扉' },
-          panel: { type: 'tabs', style: 'drawers', title: { zh: '投資資料庫', en: 'Investor files', ja: '投資資料庫' },
+          panel: { type: 'tabs', style: 'drawers', title: { zh: '股東招募簡介', en: 'Shareholder recruitment brief', ja: '株主募集のご案内' },
             tabs: [
               { label: { zh: '公司簡介', en: 'Company', ja: '会社概要' },
                 body: [{ zh: '希恩絲學院是以「學院」及「科學革命」為世界觀的女僕咖啡廳品牌。第一家實驗店「放課後女僕研究社」，就位在台中科博館前。我們提供創新的體驗互動與跨次元遊戲，讓每一個人都能創造屬於自己的學院故事。', en: 'Science Academy is a maid café brand built around a world of the academy and the scientific revolution. Its first experimental store, the After-School Maid Club, stands just in front of Taichung’s National Museum of Natural Science — offering innovative experiential interaction and cross-dimensional play, so everyone can create an academy story of their own.', ja: '希恩絲学院は、「学院」と「科学革命」を世界観とするメイドカフェブランドです。第一号の実験店「放課後メイド研究会」は、台中・国立自然科学博物館の前にあります。革新的な体験型インタラクションと、次元を超えたゲームデザインで、誰もが自分だけの学院の物語を創ることができます。' }] },
