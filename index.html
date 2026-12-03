@@ -1755,13 +1755,22 @@ function chAIMove(st, budgetMs) {
   for (let depth = 2; depth <= 12; depth++) {
     const snap = { b: st.b.slice(), cast: st.cast, ep: st.ep, turn: st.turn };
     try {
-      let alpha = -Infinity; const scored = [];
+      let alpha = -Infinity; const bounds = [];
       for (const m of order) {
         const u = chMake(st, m);
         const sc = -chSearch(st, depth - 1, -Infinity, alpha === -Infinity ? Infinity : -alpha, 1);
         chUnmake(st, m, u);
-        scored.push({ m, sc });
+        bounds.push({ m, sc });
         if (sc > alpha) alpha = sc;
+      }
+      const best = alpha, scored = [];
+      for (const x of bounds) {
+        if (x.sc >= best - 12) {
+          const u = chMake(st, x.m);
+          const exact = -chSearch(st, depth - 1, -Infinity, Infinity, 1);
+          chUnmake(st, x.m, u);
+          scored.push({ m: x.m, sc: exact });
+        } else scored.push(x);
       }
       scored.sort((a, b) => b.sc - a.sc);
       bestList = scored; order = scored.map(x => x.m); doneDepth = depth;
@@ -1808,43 +1817,118 @@ window.ChessUI = (function () {
   const LINES = {
     start: [
       { zh: '主人，請坐♡ 放學後陪小希下一盤棋，好不好？先說好——棋盤上的小希，可是不會手下留情的喔。', en: 'Please, take a seat♡ Will you play a game with Kisa-chan after school? Fair warning — at the board, Kisa-chan does not hold back.', ja: 'ご主人様、どうぞお座りください♡ 放課後、きさちゃんと一局いかがですか？先に言っておきますね——盤の上のきさちゃんは、手加減しませんよ。' },
-      { zh: '歡迎來到交誼廳。主人執白先行，小希會好好陪你下完這一局的。', en: 'Welcome to the lounge. You take White and the first move — Kisa-chan will keep you company to the very end.', ja: '交誼室へようこそ。ご主人様が白で先手です。きさちゃんが最後までお付き合いしますね。' }
+      { zh: '歡迎來到交誼廳。主人執白先行，小希會好好陪你下完這一局的。', en: 'Welcome to the lounge. You take White and the first move — Kisa-chan will keep you company to the very end.', ja: '交誼室へようこそ。ご主人様が白で先手です。きさちゃんが最後までお付き合いしますね。' },
+      { zh: '主人，今天的棋局，也請多多指教。……小希會全力以赴的。', en: 'Master, I look forward to today’s game too. …Kisa-chan will give it everything she has.', ja: 'ご主人様、今日の一局もよろしくお願いします。……きさちゃん、全力でいきますね。' },
+      { zh: '交誼廳的午後，就用一盤棋來開始吧。主人，請坐♡', en: 'Let us begin the lounge afternoon with a game of chess. Please, sit♡', ja: '交誼室の午後は、チェスから始めましょう。ご主人様、どうぞ♡' },
+      { zh: '小希等這一盤，等了一整天了喔。主人，先手請。', en: 'Kisa-chan has waited all day for this game. Master, the first move is yours.', ja: 'きさちゃん、この一局を一日中待っていたんですよ。ご主人様、先手をお願いします。' }
     ],
     capture: [
       { zh: '嘿嘿，這一顆，小希就收下囉♡', en: 'Hehe, this one is Kisa-chan’s now♡', ja: 'へへ、この子はきさちゃんがいただきますね♡' },
       { zh: '主人的棋子，被小希吃掉了呢。別難過，小希會好好珍惜它的。', en: 'Your piece, captured by Kisa-chan. Don’t be sad — she will treasure it.', ja: 'ご主人様の駒、きさちゃんが取っちゃいました。悲しまないで、大切にしますから。' },
-      { zh: '啊啦，一不小心就吃掉了。……小希是不是笑得太開心了？', en: 'Oh my, captured before I knew it. …Was Kisa-chan smiling too much?', ja: 'あら、うっかり取っちゃった。……きさちゃん、笑いすぎですか？' }
+      { zh: '啊啦，一不小心就吃掉了。……小希是不是笑得太開心了？', en: 'Oh my, captured before I knew it. …Was Kisa-chan smiling too much?', ja: 'あら、うっかり取っちゃった。……きさちゃん、笑いすぎですか？' },
+      { zh: '吃掉了♡ 主人的棋子，小希會擺在旁邊好好欣賞的。', en: 'Captured♡ Kisa-chan will keep your piece beside the board and admire it.', ja: '取っちゃいました♡ ご主人様の駒、横に置いて眺めておきますね。' },
+      { zh: '這一顆的味道，是勝利的味道呢。', en: 'This one tastes like victory.', ja: 'この一手は、勝利の味がしますね。' },
+      { zh: '對不起喔主人，這一步，小希不能讓。', en: 'Sorry, Master — this is one move Kisa-chan cannot give you.', ja: 'ごめんなさい、ご主人様。この一手は、譲れません。' },
+      { zh: '嘿嘿，抓到了。主人的棋子，在小希手裡喔。', en: 'Hehe, caught it. Your piece is in Kisa-chan’s hand now.', ja: 'へへ、捕まえました。ご主人様の駒、きさちゃんの手の中ですよ。' },
+      { zh: '一顆、兩顆……小希的收藏又變多了呢。', en: 'One, two… Kisa-chan’s collection grows again.', ja: 'ひとつ、ふたつ……きさちゃんのコレクションが増えちゃいましたね。' }
     ],
     check: [
       { zh: '將軍！主人，要小心囉♡', en: 'Check! Please be careful♡', ja: '王手！ご主人様、気をつけてくださいね♡' },
-      { zh: '將軍——嘿嘿，這一步小希想了好久喔。', en: 'Check — hehe, Kisa-chan thought about that move for a long time.', ja: '王手——へへ、その一手、きさちゃんがいっぱい考えたんですよ。' }
+      { zh: '將軍——嘿嘿，這一步小希想了好久喔。', en: 'Check — hehe, Kisa-chan thought about that move for a long time.', ja: '王手——へへ、その一手、きさちゃんがいっぱい考えたんですよ。' },
+      { zh: '將軍♡ 主人的國王，逃得掉嗎？', en: 'Check♡ Can your king escape, Master?', ja: '王手♡ ご主人様のキング、逃げられますか？' },
+      { zh: '將軍——小希的棋，已經站在國王面前了喔。', en: 'Check — Kisa-chan’s piece is standing right before your king.', ja: '王手——きさちゃんの駒が、キングの目の前に立っていますよ。' },
+      { zh: '將軍！這一步，小希可是等了好久呢。', en: 'Check! Kisa-chan has waited so long for this move.', ja: '王手！この一手、きさちゃんはずっと待っていたんです。' },
+      { zh: '將軍喔。主人，慢慢想，小希等你。', en: 'Check. Take your time, Master — Kisa-chan will wait.', ja: '王手です。ご主人様、ゆっくり考えてください。きさちゃん、待ちますから。' }
     ],
     gotCaptured: [
       { zh: '嗚……小希的棋子被吃掉了……那顆是小希喜歡的說……', en: 'Ugh… my piece is gone… and it was one of Kisa-chan’s favourites…', ja: 'うぅ……きさちゃんの駒が取られちゃった……お気に入りだったのに……' },
-      { zh: '啊，我的棋子……！主人好厲害喔。', en: 'Ah, my piece…! You are really good at this.', ja: 'あ、私の駒……！ご主人様、お強いですね。' }
+      { zh: '啊，我的棋子……！主人好厲害喔。', en: 'Ah, my piece…! You are really good at this.', ja: 'あ、私の駒……！ご主人様、お強いですね。' },
+      { zh: '嗚……又被吃掉了……小希的棋子，一直在變少……', en: 'Ugh… captured again… Kisa-chan’s pieces keep dwindling…', ja: 'うぅ……また取られちゃった……きさちゃんの駒、どんどん減っていく……' },
+      { zh: '啊——！那一顆，小希明明很小心保護的……', en: 'Ah—! But Kisa-chan guarded that one so carefully…', ja: 'あ——！その子、きさちゃんが大切に守っていたのに……' },
+      { zh: '主人好壞……專挑小希喜歡的棋子吃。', en: 'Master is mean… always taking the pieces Kisa-chan likes.', ja: 'ご主人様のいじわる……きさちゃんの好きな駒ばかり取るんですから。' },
+      { zh: '被吃掉了……好吧，是小希沒看好它。', en: 'Captured… well, Kisa-chan failed to watch over it.', ja: '取られちゃった……うん、きさちゃんが目を離したのが悪いんです。' },
+      { zh: '嗚哇，那一步小希完全沒注意到……', en: 'Uwah, Kisa-chan did not see that move at all…', ja: 'うわぁ、その一手、きさちゃん全然気づきませんでした……' },
+      { zh: '主人的手，太快了啦……小希的棋子……', en: 'Your hand is too fast, Master… my piece…', ja: 'ご主人様の手、速すぎます……きさちゃんの駒……' }
     ],
     gotChecked: [
       { zh: '將、將軍……？等、等小希一下，小希要認真想一想……', en: 'Ch-check…? W-wait a moment, Kisa-chan needs to think really hard…', ja: 'お、王手……？ま、待ってください、きさちゃん、真剣に考えます……' },
-      { zh: '嗚哇，被將軍了……主人，欺負小希。', en: 'Uwah, I am in check… You are bullying Kisa-chan.', ja: 'うわぁ、王手されちゃった……ご主人様のいじわる。' }
+      { zh: '嗚哇，被將軍了……主人，欺負小希。', en: 'Uwah, I am in check… You are bullying Kisa-chan.', ja: 'うわぁ、王手されちゃった……ご主人様のいじわる。' },
+      { zh: '將、將軍……！？小希的國王……要、要逃去哪裡……', en: 'Ch-check…!? My king… wh-where should he run…', ja: 'お、王手……！？きさちゃんのキング……ど、どこへ逃げれば……' },
+      { zh: '嗚哇哇，被將軍了……主人，等小希一下！', en: 'Uwah wah, check… Master, give Kisa-chan a moment!', ja: 'うわわ、王手されちゃった……ご主人様、ちょっと待ってください！' },
+      { zh: '好、好厲害……小希的心跳，變得好快……', en: 'S-so impressive… Kisa-chan’s heart is pounding…', ja: 'す、すごい……きさちゃんの心臓、ドキドキしてきました……' },
+      { zh: '被將軍了呢……可是小希，還沒打算認輸喔。', en: 'Check, is it… but Kisa-chan has no intention of giving up yet.', ja: '王手されちゃいましたね……でもきさちゃん、まだ諦める気はありませんよ。' }
     ],
     think: [
       { zh: '嗯——小希想想喔……這一步，要認真一點才行。', en: 'Hmm — let Kisa-chan think… this move needs care.', ja: 'んー……きさちゃん、考えますね……この一手は真剣に。' },
-      { zh: '（盯著棋盤）……主人，等小希一下下就好。', en: '(staring at the board) …Just a moment, please.', ja: '（盤をじっと見て）……ご主人様、少しだけ待ってくださいね。' }
+      { zh: '（盯著棋盤）……主人，等小希一下下就好。', en: '(staring at the board) …Just a moment, please.', ja: '（盤をじっと見て）……ご主人様、少しだけ待ってくださいね。' },
+      { zh: '唔……這裡、還是那裡……小希有點拿不定主意呢。', en: 'Hmm… here, or there… Kisa-chan cannot quite decide.', ja: 'うーん……ここかな、あそこかな……きさちゃん、迷っちゃいます。' },
+      { zh: '主人的棋，越來越難讀了……小希要多想一會兒。', en: 'Your moves are getting harder to read, Master… Kisa-chan needs a little longer.', ja: 'ご主人様の手、どんどん読みにくくなってます……きさちゃん、もう少し考えますね。' },
+      { zh: '等一下喔，小希在數步數……一、二、三……', en: 'One moment — Kisa-chan is counting the moves… one, two, three…', ja: 'ちょっと待ってください、きさちゃん、手数えてます……いち、に、さん……' },
+      { zh: '嘿嘿，小希好像想到一步好棋了喔。', en: 'Hehe, Kisa-chan may have just found a good move.', ja: 'へへ、きさちゃん、いい手を思いついたかもしれません。' },
+      { zh: '這一步要是走錯，小希會被主人笑的……要慎重。', en: 'If this move goes wrong, Master will laugh at Kisa-chan… she must be careful.', ja: 'この一手、間違えたらご主人様に笑われちゃう……慎重にいかないと。' },
+      { zh: '嗯嗯……棋盤上安靜得，只聽得見時鐘的聲音呢。', en: 'Mmm… the board is so quiet, only the clock can be heard.', ja: 'んん……盤の上は静かで、時計の音だけが聞こえますね。' },
+      { zh: '小希的腦袋在冒煙了……主人，倒杯茶給小希嘛。', en: 'Kisa-chan’s head is steaming… Master, pour her some tea, please?', ja: 'きさちゃんの頭から煙が出そうです……ご主人様、お茶を淹れてくださいな。' },
+      { zh: '這裡要是這樣走……不行不行，主人一定會那樣回。', en: 'If I play here… no, no — Master would surely answer like that.', ja: 'ここにこう打つと……だめだめ、ご主人様はきっとああ返してきます。' },
+      { zh: '放學後的棋局，最花時間的就是這一步了呢。', en: 'In an after-school game, this is the move that takes the longest.', ja: '放課後の一局で、いちばん時間のかかる一手ですね。' },
+      { zh: '小希想好了八成……剩下兩成，交給直覺。', en: 'Kisa-chan is eighty percent decided… the rest is up to intuition.', ja: 'きさちゃん、八割は決めました……残り二割は、直感におまかせです。' },
+      { zh: '主人別催嘛，認真的小希，可是很帥氣的喔。', en: 'Do not rush her, Master — a serious Kisa-chan is quite dashing, you know.', ja: '急かさないでくださいな。真剣なきさちゃん、かっこいいんですよ。' },
+      { zh: '唔——這條線，小希剛才好像在哪裡看過……', en: 'Hmm — this line… Kisa-chan feels she has seen it somewhere before…', ja: 'うーん——この並び、さっきどこかで見たような……' },
+      { zh: '要攻，還是要守……小希的心在兩邊搖擺呢。', en: 'Attack, or defend… Kisa-chan’s heart sways between the two.', ja: '攻めるか、守るか……きさちゃんの心、揺れちゃいますね。' },
+      { zh: '好，決定了……不，再等一下，最後確認一次。', en: 'All right, decided… no, one moment — one last check.', ja: 'よし、決めました……いえ、もう少しだけ。最後の確認です。' }
+    ],
+    move: [
+      { zh: '好，小希走這裡。', en: 'All right — Kisa-chan plays here.', ja: 'よし、きさちゃんはここに打ちます。' },
+      { zh: '這一步，是小希認真想過的喔。', en: 'This move was carefully thought through, you know.', ja: 'この一手、きさちゃんが真剣に考えたんですよ。' },
+      { zh: '嘿嘿，佈局完成……接下來就看主人的了。', en: 'Hehe, the formation is set… now it is up to you, Master.', ja: 'へへ、布陣完了……次はご主人様の番ですよ。' },
+      { zh: '小希把棋子，輕輕放在這裡。', en: 'Kisa-chan sets her piece down, gently, right here.', ja: 'きさちゃんの駒、そっとここに置きますね。' },
+      { zh: '嗯，這一步應該很穩妥。', en: 'Mmm, this one should be nice and solid.', ja: 'うん、この一手は手堅いはずです。' },
+      { zh: '主人，輪到你了喔。', en: 'Master, it is your turn now.', ja: 'ご主人様、あなたの番ですよ。' },
+      { zh: '小希的棋，慢慢前進中……。', en: 'Kisa-chan’s pieces advance, slowly but surely…', ja: 'きさちゃんの駒、ゆっくり前進中です……。' },
+      { zh: '這一步看起來普通，可是小希的得意之作喔。', en: 'It may look ordinary, but this move is Kisa-chan’s little masterpiece.', ja: '地味に見えるかもしれませんが、きさちゃんの自信作ですよ。' },
+      { zh: '好了，小希走完了。主人，請。', en: 'There — Kisa-chan has moved. Master, if you please.', ja: 'はい、きさちゃんは打ちました。ご主人様、どうぞ。' },
+      { zh: '一步一步來，小希不著急的。', en: 'One step at a time — Kisa-chan is in no hurry.', ja: '一手ずついきましょう。きさちゃん、急ぎませんから。' },
+      { zh: '這裡的話……應該沒問題。', en: 'Here should do… probably no problem.', ja: 'ここなら……きっと大丈夫です。' },
+      { zh: '小希把舞台，讓回給主人。', en: 'Kisa-chan returns the stage to you, Master.', ja: '舞台はご主人様にお返ししますね。' },
+      { zh: '嗯哼，這一步有小希的風格吧？', en: 'Hmm-hm, this move has Kisa-chan’s style, doesn’t it?', ja: 'ふふん、この一手、きさちゃんらしいでしょう？' },
+      { zh: '棋盤，又往前走了一格呢。', en: 'The board moves one step further along.', ja: '盤上は、また一歩進みましたね。' },
+      { zh: '小希走完了——主人，可別看漏了喔。', en: 'Kisa-chan has moved — do not overlook it, Master.', ja: 'きさちゃん、打ちましたよ——ご主人様、見落とさないでくださいね。' },
+      { zh: '這一步，是為了後面三步鋪路的喔。', en: 'This move lays the road for the next three, you know.', ja: 'この一手は、この先の三手への布石なんですよ。' }
     ],
     win: [
       { zh: '小希贏了！……啊，對不起，小希太得意忘形了。這局下得很開心喔，主人。', en: 'Kisa-chan won! …Oh, sorry, she got carried away. That was a lovely game.', ja: 'きさちゃんの勝ち！……あ、ごめんなさい、調子に乗っちゃった。この一局、楽しかったです、ご主人様。' },
-      { zh: '是小希的勝利♡ 主人，再陪小希下一盤嘛。', en: 'Kisa-chan wins♡ Please, one more game?', ja: 'きさちゃんの勝利です♡ ご主人様、もう一局お付き合いくださいな。' }
+      { zh: '是小希的勝利♡ 主人，再陪小希下一盤嘛。', en: 'Kisa-chan wins♡ Please, one more game?', ja: 'きさちゃんの勝利です♡ ご主人様、もう一局お付き合いくださいな。' },
+      { zh: '贏了……小希贏了！嘿嘿，今天的小希，狀態很好呢。', en: 'She won… Kisa-chan won! Hehe, she is in fine form today.', ja: '勝った……きさちゃんが勝ちました！へへ、今日のきさちゃんは絶好調です。' },
+      { zh: '是小希的勝利。主人，下次要贏過小希喔。', en: 'Kisa-chan takes this one. Next time, you must beat her, Master.', ja: 'きさちゃんの勝ちです。ご主人様、次はきさちゃんに勝ってくださいね。' },
+      { zh: '將死。……主人，謝謝你陪小希下完這一局。', en: 'Checkmate. …Master, thank you for playing this game with Kisa-chan.', ja: '詰みです。……ご主人様、最後までお付き合いありがとうございました。' }
     ],
     lose: [
       { zh: '小希輸了……主人真的好強喔。下一次，小希會贏回來的。', en: 'Kisa-chan lost… you really are strong. Next time, she will win it back.', ja: '負けちゃった……ご主人様、本当にお強いです。次はきさちゃんが勝ち返します。' },
-      { zh: '唔……是小希大意了。主人，再來一盤好不好？', en: 'Mmm… Kisa-chan was careless. One more game, please?', ja: 'ん……きさちゃんの油断でした。ご主人様、もう一局いいですか？' }
+      { zh: '唔……是小希大意了。主人，再來一盤好不好？', en: 'Mmm… Kisa-chan was careless. One more game, please?', ja: 'ん……きさちゃんの油断でした。ご主人様、もう一局いいですか？' },
+      { zh: '小希輸了……唔，主人果然很強呢。小希，甘拜下風。', en: 'Kisa-chan lost… as expected, you are strong, Master. She yields, gracefully.', ja: '負けちゃいました……うぅ、ご主人様はやっぱりお強いです。きさちゃん、完敗です。' },
+      { zh: '輸掉了……小希的棋藝，還要再練練呢。', en: 'She lost… Kisa-chan’s chess still needs more practice.', ja: '負けちゃった……きさちゃんのチェス、まだまだ練習が必要ですね。' },
+      { zh: '是小希輸了。主人，這一局下得真漂亮。', en: 'Kisa-chan loses this one. Master, that was a beautifully played game.', ja: 'きさちゃんの負けです。ご主人様、見事な一局でした。' }
     ],
     draw: [
       { zh: '平局呢。主人，再來一盤好不好？', en: 'A draw. Shall we play one more?', ja: '引き分けですね。ご主人様、もう一局どうですか？' },
-      { zh: '不分勝負——這樣的放學後，也很開心喔。', en: 'No winner — an after-school hour like this is lovely too.', ja: '勝負なし——こんな放課後も、楽しいですね。' }
+      { zh: '不分勝負——這樣的放學後，也很開心喔。', en: 'No winner — an after-school hour like this is lovely too.', ja: '勝負なし——こんな放課後も、楽しいですね。' },
+      { zh: '和棋呢。主人和小希，勢均力敵——小希很開心喔。', en: 'A draw. Evenly matched with you, Master — Kisa-chan is delighted.', ja: '引き分けですね。ご主人様ときさちゃん、互角——きさちゃん、嬉しいです。' },
+      { zh: '平局收場。這樣的結局，也很像放學後的故事呢。', en: 'It ends in a draw. An ending like this suits an after-school story.', ja: '引き分けで終わりました。こんな結末も、放課後の物語らしいですね。' }
     ]
   };
-  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const lineBags = {}; const lineLast = {};
+  function pickLine(key) {
+    const arr = LINES[key]; if (!arr || !arr.length) return null;
+    let bag = lineBags[key];
+    if (!bag || !bag.length) {
+      bag = arr.map((_, i) => i);
+      for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = bag[i]; bag[i] = bag[j]; bag[j] = t; }
+      if (bag.length > 1 && bag[0] === lineLast[key]) { const t = bag[0]; bag[0] = bag[1]; bag[1] = t; }
+      lineBags[key] = bag;
+    }
+    const idx = bag.shift(); lineLast[key] = idx;
+    return arr[idx];
+  }
+  function resetLines() { for (const k in lineBags) delete lineBags[k]; }
 
   function mount(root) {
     if (!root) return;
@@ -1897,7 +1981,7 @@ window.ChessUI = (function () {
     function setMood(mood, lineKey) {
       const p = MOOD_IMG[mood] || MOOD_IMG.smug;
       if (window.SiteAssets) SiteAssets.asset(p).then(u => { img.src = u; }).catch(() => {});
-      if (lineKey) say.textContent = T(pick(LINES[lineKey]));
+      const ln = lineKey ? pickLine(lineKey) : null; if (ln) say.textContent = T(ln);
     }
     function render() {
       for (let i = 0; i < 64; i++) {
@@ -1938,6 +2022,7 @@ window.ChessUI = (function () {
         if (endCheck(false)) return;
         if (cap) setMood('smug', 'capture');
         else if (givesCheck) setMood('smug', 'check');
+        else setMood('smug', 'move');
         status.textContent = chInCheck(st, true) ? T(L3.youCheck) : T(L3.yourTurn);
       });
     }
@@ -1966,13 +2051,14 @@ window.ChessUI = (function () {
       render();
     }
     root.querySelector('[data-ch="new"]').addEventListener('click', () => {
-      st = chNew(); sel = -1; targets = []; over = false; busy = false; last = null;
+      st = chNew(); sel = -1; targets = []; over = false; busy = false; last = null; resetLines();
       render(); status.textContent = T(L3.yourTurn); setMood('smug', 'start');
     });
     root.querySelector('[data-ch="resign"]').addEventListener('click', () => {
       if (over) return;
       over = true; status.textContent = T(L3.resigned); setMood('win', 'win');
     });
+    resetLines();
     render(); status.textContent = T(L3.yourTurn); setMood('smug', 'start');
   }
   return { mount };
