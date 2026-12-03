@@ -126,6 +126,7 @@ window.SITE_ROOMS = {
 
     /* ───────── 本館：風紀室 ───────── */
     discipline: {
+      head: 'compact',
       building: 'vault', base: [1671, 941],
       chars: [{ src: 'assets/img/maid_rulebook.webp', ar: 0.667, x: 1400, y: 903, h: 590, from: 'r',
         line: { zh: '風紀室裡要輕聲細語喔。校規都在這本手冊裡。', en: 'Soft voices in the Discipline Office, please. All the rules are in this book.', ja: '風紀委員室ではお静かに。校則はこの手帳の中だよ。' },
