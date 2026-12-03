@@ -181,7 +181,7 @@ window.SITE_ROOMS = {
         { id: 'hourglass', r: [1003, 532, 88, 145], label: { zh: '沙漏', en: 'Hourglass', ja: '砂時計' },
           panel: { type: 'doc', title: { zh: '用餐時間', en: 'Seating time', ja: '利用時間' },
             body: [{ zh: '每次入座時間：90 分鐘。時間快到時，女僕會先提醒你。', en: 'Seating time: 90 minutes. A maid will let you know before time is up.', ja: '1回のご利用時間：90分。終了前にメイドがお知らせします。' }] } },
-        { id: 'clock', r: [1362, 268, 145, 155], label: { zh: '掛鐘', en: 'Wall clock', ja: '掛け時計' },
+        { id: 'clock', r: [1362, 268, 145, 155], mk: [50, 5], label: { zh: '掛鐘', en: 'Wall clock', ja: '掛け時計' },
           panel: { type: 'doc', title: { zh: '營業時間', en: 'Opening hours', ja: '営業時間' },
             list: [{ zh: '營業時間：每日 13:00–22:00', en: 'Hours: 13:00–22:00, every day', ja: '営業時間：毎日 13:00–22:00' }, { zh: '公休日：無，週一至週日皆營業', en: 'Closed: none — open seven days a week', ja: '定休日：なし（月曜から日曜まで毎日営業）' }] } },
         { id: 'cabinet', r: [230, 213, 255, 455], label: { zh: '制服櫃', en: 'Uniform cabinet', ja: '制服の棚' },
