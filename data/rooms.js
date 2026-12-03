@@ -64,7 +64,7 @@ window.SITE_ROOMS = {
                 body: [{ zh: '第一家店：放課後女僕研究社（台中科學店）。後續展店規劃：台中旗艦店、台北分校、高雄分校、大阪分校。', en: 'First shop: the After-School Maid Club (Taichung Science shop). Planned next: a Taichung flagship, then Taipei, Kaohsiung and Osaka branches.', ja: '一号店：放課後メイド研究会（台中科学店）。今後の出店計画：台中旗艦店、台北分校、高雄分校、大阪分校。' }] },
 
             ] } },
-        { id: 'ledger', r: [712, 585, 235, 50], label: { zh: '攤開的帳簿', en: 'Open ledger', ja: '開いた帳簿' },
+        { id: 'ledger', r: [712, 585, 235, 50], label: { zh: '攤開的工作簿', en: 'Open workbook', ja: '開いたワークブック' },
           panel: { type: 'doc', title: { zh: '理事長的話', en: 'A word from the chair', ja: '理事長のことば' },
             body: [{ zh: '希恩絲學院想給每一位來訪的主人、大小姐，一段能重溫青春校園時光的放課後。在這裡，不用逞強，也不用趕時間——會有女僕笑著迎接你，接住你的每一份心情。把日常的煩惱先寄放在校門口吧，剩下的時間，就安心做回那個放學後最自在的自己。', en: 'Science Academy hopes to give every guest an after-school hour where youth comes back to life. Here there is no need to hurry, and no need to hold it all together — a maid will greet you with a smile and catch whatever mood you bring. Leave the day’s worries at the gate, and for a little while, be your most carefree after-school self again.', ja: '希恩絲学院は、訪れるすべてのご主人様・お嬢様に、青春の放課後をもう一度味わってほしいと願っています。ここでは無理をしなくて大丈夫。メイドが笑顔で迎えて、あなたの気持ちをそっと受け止めます。日常の悩みは校門に預けて、放課後のいちばん自由な自分に戻ってください。' }] } },
         { id: 'cab_l', r: [0, 215, 320, 485], label: { zh: '左側檔案櫃', en: 'Left cabinet', ja: '左のキャビネット' },
