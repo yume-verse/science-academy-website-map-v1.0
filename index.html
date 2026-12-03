@@ -379,6 +379,8 @@ body[data-state=building] #bar{z-index:36} /* 房間裡也看得到導覽列與�
   .bub,.bub.l{left:var(--cx)!important;top:var(--ty)!important;translate:-50% calc(-100% - 12px);max-width:min(300px,86vw)} /* 直式手機：泡泡在頭頂上方。橫放時頭頂上面沒有位置，照桌機放在女僕旁邊 */
   .bub .bi,.bub.l .bi{transform-origin:50% 100%}
   .bub .bi::after,.bub.l .bi::after{top:auto;bottom:-9px;left:50%;right:auto;margin-left:-8px;border:0;border-right:2px solid #22295a;border-bottom:2px solid #22295a}
+  .bub.dock{max-width:min(340px,92vw)}
+  .bub.dock .bi::after{display:none}
 }
 @media (max-width:640px){
   .rv-head h1{font-size:18px}
@@ -402,6 +404,7 @@ body[data-state=building] #bar{z-index:36} /* 房間裡也看得到導覽列與�
 .swipe.on{opacity:1}
 #mapSwipe{position:fixed;z-index:26;bottom:calc(84px + env(safe-area-inset-bottom))}
 .rv-swipe{position:absolute;z-index:2;bottom:112px}
+#room.bub-open .rv-swipe{opacity:0} /* 對話泡泡開著時，滑動提示先讓開，不蓋住泡泡的按鈕 */
 @media (min-width:821px){.rv-swipe{bottom:76px}#mapSwipe{bottom:24px}}
 body[data-state=tour] #bar{z-index:36}
 
@@ -1186,10 +1189,12 @@ RV.bub=function(i,mode){ // 女僕台詞泡泡：show／toggle；i 為 null 時�
 };
 RV.fitBub=function(){   // 泡泡對位：上緣不鑽到導覽列底下（矮螢幕）、左右不超出畫面（女僕站在畫面邊上）、下緣不壓到下方那排字、按鈕與音樂鈕（手機橫放）；放不下以上緣為準
   const min=syncBar()+6,foot=[...document.querySelectorAll('.rv-foot>*,#bgmBtn')].map(e=>e.getBoundingClientRect()).filter(f=>f.height>0);
-  document.querySelectorAll('#rvCv .bub').forEach(b=>{b.style.marginTop=b.style.marginLeft='';if(b.hidden)return;const r=b.getBoundingClientRect();let dx=0,dy=0;
-    if(r.left<6)dx=6-r.left;else if(r.right>innerWidth-6&&r.width<innerWidth-12)dx=innerWidth-6-r.right;
-    if(r.top<min)dy=min-r.top;
-    else{let o=0;foot.forEach(f=>{if(Math.min(r.right+dx,f.right)-Math.max(r.left+dx,f.left)>2&&r.bottom>f.top-4&&r.top<f.bottom)o=Math.max(o,r.bottom-(f.top-4))});if(o>0)dy=-Math.min(o,r.top-min)}
+  const dock=matchMedia('(max-width:640px) and (orientation:portrait)').matches;
+  document.querySelectorAll('#rvCv .bub').forEach(b=>{b.style.marginTop=b.style.marginLeft='';b.classList.toggle('dock',dock);if(b.hidden)return;const r=b.getBoundingClientRect();let dx=0,dy=0;
+    if(dock){const fb=foot.length?Math.min(...foot.map(f=>f.top)):innerHeight;dx=Math.round((innerWidth-r.width)/2-r.left);dy=Math.round(fb-8-r.height-r.top)}
+    if(!dock&&r.left<6)dx=6-r.left;else if(!dock&&r.right>innerWidth-6&&r.width<innerWidth-12)dx=innerWidth-6-r.right;
+    if(!dock&&r.top<min)dy=min-r.top;
+    else if(!dock){let o=0;foot.forEach(f=>{if(Math.min(r.right+dx,f.right)-Math.max(r.left+dx,f.left)>2&&r.bottom>f.top-4&&r.top<f.bottom)o=Math.max(o,r.bottom-(f.top-4))});if(o>0)dy=-Math.min(o,r.top-min)}
     if(dx)b.style.marginLeft=Math.round(dx)+'px';if(dy)b.style.marginTop=Math.round(dy)+'px'});
 };
 // 鏡頭：點物件時推近那個物件，關掉面板再拉回來
