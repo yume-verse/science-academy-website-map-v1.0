@@ -1542,11 +1542,19 @@ const CH_KNIGHT = [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
 const CH_KINGD = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
 const CH_DIAG = [[1,1],[1,-1],[-1,1],[-1,-1]];
 const CH_LINE = [[1,0],[-1,0],[0,1],[0,-1]];
+function chKeyOf(b, turn, cast, ep) {
+  let s = turn + cast + ':' + ep + ':';
+  for (let i = 0; i < 64; i++) s += b[i] || '.';
+  return s;
+}
 function chNew() {
   const b = new Array(64).fill(null);
   const back = ['r','n','b','q','k','b','n','r'];
   for (let f = 0; f < 8; f++) { b[f] = back[f].toUpperCase(); b[8 + f] = 'P'; b[48 + f] = 'p'; b[56 + f] = back[f]; }
-  return { b, turn: 'w', cast: 15, ep: -1 };
+  const st = { b, turn: 'w', cast: 15, ep: -1, hist: [], hcnt: {} };
+  const k0 = chKeyOf(b, 'w', 15, -1);
+  st.hist.push(k0); st.hcnt[k0] = 1;
+  return st;
 }
 const chIsW = p => p && p === p.toUpperCase();
 const chEnemy = (p, w) => p && chIsW(p) !== w;
@@ -1654,6 +1662,10 @@ function chMake(st, m) {
   if (m.f === 56 || m.t === 56) st.cast &= ~8; if (m.f === 63 || m.t === 63) st.cast &= ~4;
   st.ep = m.dbl ? (m.f + m.t) / 2 : -1;
   st.turn = st.turn === 'w' ? 'b' : 'w';
+  if (!st.hist) { st.hist = []; st.hcnt = {}; }
+  const key = chKeyOf(st.b, st.turn, st.cast, st.ep);
+  undo.key = key;
+  st.hist.push(key); st.hcnt[key] = (st.hcnt[key] || 0) + 1;
   return undo;
 }
 function chUnmake(st, m, undo) {
@@ -1669,6 +1681,7 @@ function chUnmake(st, m, undo) {
   b[m.t] = m.ep ? null : (undo.cap || null);
   if (m.ep) b[undo.epCapSq] = undo.epCap;
   st.cast = undo.cast; st.ep = undo.ep;
+  if (st.hist && undo.key) { st.hist.pop(); if (st.hcnt[undo.key] > 1) st.hcnt[undo.key]--; else delete st.hcnt[undo.key]; }
 }
 function chGenLegal(st, white) {
   return chGenPseudo(st, white).filter(m => {
@@ -1679,12 +1692,24 @@ function chGenLegal(st, white) {
   });
 }
 function chEval(st) {
-  let s = 0;
+  let s = 0, wM = 0, bM = 0, wN = 0, bN = 0;
   for (let i = 0; i < 64; i++) {
     const p = st.b[i]; if (!p) continue;
     const k = p.toLowerCase(), w = chIsW(p), r = i >> 3, f = i & 7;
     const v = CH_VAL[k] + CH_PST[k][w ? (7 - r) * 8 + f : r * 8 + f];
     s += w ? v : -v;
+    if (k !== 'k') { if (w) { wM += CH_VAL[k]; wN++; } else { bM += CH_VAL[k]; bN++; } }
+  }
+  if ((wN === 0) !== (bN === 0)) {
+    const winW = wN > 0, winMat = winW ? wM : bM;
+    if (winMat >= 500) {
+      const lk = chKingSq(st, !winW), wk = chKingSq(st, winW);
+      const lf = lk & 7, lr = lk >> 3;
+      const cmd = Math.max(3 - lf, lf - 4) + Math.max(3 - lr, lr - 4);
+      const mdist = Math.abs((wk & 7) - lf) + Math.abs((wk >> 3) - lr);
+      const mop = 36 * cmd + 18 * (14 - mdist);
+      s += winW ? mop : -mop;
+    }
   }
   return s;
 }
@@ -1722,6 +1747,7 @@ function chQuiesce(st, alpha, beta, ply) {
 function chSearch(st, depth, alpha, beta, ply) {
   if (depth <= 0) return chQuiesce(st, alpha, beta, ply);
   if ((++CH_NODES & 1023) === 0 && Date.now() > CH_DEADLINE) throw CH_STOP;
+  if (ply > 0 && st.hist && st.hcnt[st.hist[st.hist.length - 1]] >= 2) return 0;
   const white = st.turn === 'w';
   const ms = chGenLegal(st, white);
   if (!ms.length) {
@@ -1753,7 +1779,7 @@ function chAIMove(st, budgetMs) {
   CH_DEADLINE = t0 + budget; CH_NODES = 0; CH_KILLERS = [];
   let order = ms.slice(), bestList = null, doneDepth = 0;
   for (let depth = 2; depth <= 12; depth++) {
-    const snap = { b: st.b.slice(), cast: st.cast, ep: st.ep, turn: st.turn };
+    const snap = { b: st.b.slice(), cast: st.cast, ep: st.ep, turn: st.turn, histLen: st.hist ? st.hist.length : 0 };
     try {
       let alpha = -Infinity; const bounds = [];
       for (const m of order) {
@@ -1776,6 +1802,7 @@ function chAIMove(st, budgetMs) {
       bestList = scored; order = scored.map(x => x.m); doneDepth = depth;
     } catch (e) {
       st.b = snap.b; st.cast = snap.cast; st.ep = snap.ep; st.turn = snap.turn;
+      if (st.hist) { st.hist.length = snap.histLen; st.hcnt = {}; for (const k of st.hist) st.hcnt[k] = (st.hcnt[k] || 0) + 1; }
       if (e !== CH_STOP) throw e;
       break;
     }
@@ -1784,7 +1811,8 @@ function chAIMove(st, budgetMs) {
   }
   if (!bestList) { chOrder(st, ms, 0); return ms[0]; }
   const best = bestList[0].sc;
-  const pool = bestList.filter(x => x.sc >= best - 12);
+  const poolW = best > 400 ? 3 : 12;
+  const pool = bestList.filter(x => x.sc >= best - poolW);
   const mv = pool[Math.floor(Math.random() * pool.length)].m;
   mv._depth = doneDepth;
   return mv;
