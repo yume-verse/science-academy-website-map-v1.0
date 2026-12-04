@@ -653,6 +653,7 @@ function nightPath(p){ // 夜景版有打包進站台才換，沒有就沿用白
   if(n===p)return p;const PK=window.SITE_PACKS;if(PK&&PK.files&&!PK.files[n])return p;return n}
 let SA_NIGHT_LAST=SA_NIGHT();
 setInterval(()=>{const n=SA_NIGHT();if(n===SA_NIGHT_LAST)return;SA_NIGHT_LAST=n;   // 跨過日落／日出的那一分鐘，正在看的畫面直接換
+  try{buildFrame()}catch(e){}
   const mi=document.querySelector('#mapimg');if(mi&&mi.isConnected)asset(mapSrc()).then(u=>{if(mi.isConnected)mi.setAttribute('href',u)},()=>{});
   const img=document.querySelector('#rvImg');if(img&&img.isConnected&&typeof RV!=='undefined'&&RV.sc){const sc=RV.sc;let o=sc;
     if(img.dataset.tilt==='l'&&sc.srcTiltL)o={src:sc.srcTiltL,srcLarge:sc.srcLargeTiltL,width:sc.width,height:sc.height};
@@ -779,38 +780,41 @@ function sizePlates(){
 // 木頭舞台框：畫在地圖四周（地圖座標以外），視窗比地圖寬時左右露出立柱與木板牆，比地圖窄時上下露出橫樑
 function buildFrame(){
   const g=$('#frame'),FW=5200,FH=6200,POST=200,PW=236;
+  g.innerHTML='';   // 日夜翻面時重畫，先清掉舊的
+  const N=SA_NIGHT(),PLK=N?'#47331f':'#a8794a',PL2=N?'#44301c':'#a17243',PL3=N?'#493622':'#ae8050',GR1=N?'#4e3a25':'#b98a57',GR2=N?'#3e2d1a':'#946a3e',SM=N?'#372616':'#845b35',BD1=N?'#3d2716':'#8f6238',BD2=N?'#211607':'#4d331c',BD3=N?'#33200f':'#7a5230',GD=N?'#9a7a34':'#D2A64A',TB=N?'#3a2717':'#8a5f38',TB2=N?'#2d1f12':'#6b4a2b';
+  const st=$('#stage');if(st)st.style.background=PLK;
   const R=(x,y,w,h,f,o)=>{const r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('fill',f);if(o)r.setAttribute('opacity',o);g.append(r)};
   let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
   [-1,1].forEach(sd=>{ // 左、右
     const X=(a,w)=>sd<0?-a-w:W+a; // a＝離地圖邊緣的距離
-    R(X(0,FW),-FH,FW,H+2*FH,'#a8794a');
+    R(X(0,FW),-FH,FW,H+2*FH,PLK);
     for(let i=0;POST+i*PW<FW;i++){
       const a=POST+i*PW;
-      if(i%3===1)R(X(a,PW),-FH,PW,H+2*FH,'#a17243');else if(i%3===2)R(X(a,PW),-FH,PW,H+2*FH,'#ae8050');
-      for(let k=0;k<3;k++){const gx=a+34+rnd()*(PW-75),gy=-200+rnd()*(H-900),gh=420+rnd()*1300;R(X(gx,7),gy,7,gh,k%2?'#b98a57':'#946a3e',.7)} // 木紋
-      R(X(a,9),-FH,9,H+2*FH,'#845b35'); // 板縫
+      if(i%3===1)R(X(a,PW),-FH,PW,H+2*FH,PL2);else if(i%3===2)R(X(a,PW),-FH,PW,H+2*FH,PL3);
+      for(let k=0;k<3;k++){const gx=a+34+rnd()*(PW-75),gy=-200+rnd()*(H-900),gh=420+rnd()*1300;R(X(gx,7),gy,7,gh,k%2?GR1:GR2,.7)} // 木紋
+      R(X(a,9),-FH,9,H+2*FH,SM); // 板縫
     }
-    R(X(POST,FW-POST),0,FW-POST,150,'#8a5f38');R(X(POST,FW-POST),138,FW-POST,12,'#6b4a2b');     // 上緣飾板
-    R(X(POST,FW-POST),H-200,FW-POST,200,'#8a5f38');R(X(POST,FW-POST),H-200,FW-POST,12,'#6b4a2b'); // 踢腳板
+    R(X(POST,FW-POST),0,FW-POST,150,TB);R(X(POST,FW-POST),138,FW-POST,12,TB2);     // 上緣飾板
+    R(X(POST,FW-POST),H-200,FW-POST,200,TB);R(X(POST,FW-POST),H-200,FW-POST,12,TB2); // 踢腳板
     // 台口立柱（貼著地圖邊緣）
-    R(X(0,POST),-FH,POST,H+2*FH,'#8f6238');
-    R(X(POST-12,12),-FH,12,H+2*FH,'#4d331c');
-    R(X(118,28),-FH,28,H+2*FH,'#b98a57');R(X(54,30),-FH,30,H+2*FH,'#7a5230');
-    R(X(22,12),-FH,12,H+2*FH,'#D2A64A');R(X(0,14),-FH,14,H+2*FH,'#4d331c');
+    R(X(0,POST),-FH,POST,H+2*FH,BD1);
+    R(X(POST-12,12),-FH,12,H+2*FH,BD2);
+    R(X(118,28),-FH,28,H+2*FH,GR1);R(X(54,30),-FH,30,H+2*FH,BD3);
+    R(X(22,12),-FH,12,H+2*FH,GD);R(X(0,14),-FH,14,H+2*FH,BD2);
     R(sd<0?0:W-26,0,26,H,'#22295a',.16); // 立柱落在地圖上的影子
   });
   [-1,1].forEach(sd=>{ // 上、下
     const Y=(a,h)=>sd<0?-a-h:H+a,x=-FW,w=W+2*FW;
-    R(x,Y(0,FH),w,FH,'#a8794a');
+    R(x,Y(0,FH),w,FH,PLK);
     for(let i=0;POST+i*PW<FH;i++){
       const a=POST+i*PW;
-      if(i%3===1)R(x,Y(a,PW),w,PW,'#a17243');else if(i%3===2)R(x,Y(a,PW),w,PW,'#ae8050');
-      R(x,Y(a,9),w,9,'#845b35');
+      if(i%3===1)R(x,Y(a,PW),w,PW,PL2);else if(i%3===2)R(x,Y(a,PW),w,PW,PL3);
+      R(x,Y(a,9),w,9,SM);
     }
-    R(x,Y(0,POST),w,POST,'#8f6238');
-    R(x,Y(POST-12,12),w,12,'#4d331c');
-    R(x,Y(118,28),w,28,'#b98a57');R(x,Y(54,30),w,30,'#7a5230');
-    R(x,Y(22,12),w,12,'#D2A64A');R(x,Y(0,14),w,14,'#4d331c');
+    R(x,Y(0,POST),w,POST,BD1);
+    R(x,Y(POST-12,12),w,12,BD2);
+    R(x,Y(118,28),w,28,GR1);R(x,Y(54,30),w,30,BD3);
+    R(x,Y(22,12),w,12,GD);R(x,Y(0,14),w,14,BD2);
   });
 }
 
