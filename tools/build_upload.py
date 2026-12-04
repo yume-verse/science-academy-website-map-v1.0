@@ -25,7 +25,7 @@ DEFAULT_SITE_URL = 'https://yume-verse.github.io/science-academy-website-map-v1.
 INLINE = ['assets/img/crest-emblem.webp', 'assets/img/crest-name.webp', 'assets/img/crest-en.webp']
 # 固定分包（其餘依檔名自動歸類，見 pack_of）
 FIXED = {
-    'assets/img/gate_open_bg.webp': 'gate', 'assets/img/gate_leaf_l.webp': 'gate', 'assets/img/gate_leaf_r.webp': 'gate',
+    'assets/img/gate_open_bg.webp': 'gate', 'assets/img/gate_open_bg-night.webp': 'gate', 'assets/img/gate_leaf_l.webp': 'gate', 'assets/img/gate_leaf_r.webp': 'gate',
     'assets/img/map-2560.webp': 'map', 'assets/img/map-5120.webp': 'map-hd',
     'assets/img/plan.webp': 'plan', 'assets/img/plan-night.webp': 'plan',
     'assets/img/map-2560-night.webp': 'map', 'assets/img/map-5120-night.webp': 'map-hd',

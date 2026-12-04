@@ -60,7 +60,7 @@ function roomInfo(rid) {           // 一個房間的名稱、用途、一句介
   const rd = A.roomData(rid) || {}, b = A.find(rd.building || rid), lb = A.loc(b);
   const sc = rd.scene || b.scene || null;
   return { id: rid, b, en: b.en || '', name: A.T(rd.name) || lb.name, role: A.T(rd.role) || lb.role, lead: A.T(rd.lead) || lb.lead,
-    src: sc ? (sc.srcLarge || sc.src) : '', ar: sc ? sc.width / sc.height : 16 / 9, chars: rd.chars || [] };
+    src: sc ? ((window.SiteAssets && SiteAssets.nightPath) ? SiteAssets.nightPath(sc.srcLarge || sc.src) : (sc.srcLarge || sc.src)) : '', ar: sc ? sc.width / sc.height : 16 / 9, chars: rd.chars || [] };
 }
 function buildingInfo(bid) { const b = A.find(bid), lb = A.loc(b); return { id: bid, b, en: b.en || '', name: lb.name, role: lb.role, lead: lb.lead }; }
 
