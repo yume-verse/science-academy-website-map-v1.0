@@ -27,8 +27,9 @@ INLINE = ['assets/img/crest-emblem.webp', 'assets/img/crest-name.webp', 'assets/
 FIXED = {
     'assets/img/gate_open_bg.webp': 'gate', 'assets/img/gate_leaf_l.webp': 'gate', 'assets/img/gate_leaf_r.webp': 'gate',
     'assets/img/map-2560.webp': 'map', 'assets/img/map-5120.webp': 'map-hd',
-    'assets/img/plan.webp': 'plan',
-    'assets/audio/bgm.mp3': 'bgm',
+    'assets/img/plan.webp': 'plan', 'assets/img/plan-night.webp': 'plan',
+    'assets/img/map-2560-night.webp': 'map', 'assets/img/map-5120-night.webp': 'map-hd',
+    'assets/audio/bgm.mp3': 'bgm', 'assets/audio/bgm-2.mp3': 'bgm2', 'assets/audio/bgm-3.mp3': 'bgm3',
     'assets/img/xiaoxi.webp': 'room-lounge',      # 交誼廳「人物介紹」用的立繪
 }
 # 不打包的檔案：favicon 內嵌在 <link>；og.jpg 保持實體檔
@@ -80,7 +81,7 @@ def main():
     def pack_of(rel):
         if rel in FIXED: return FIXED[rel]
         base = os.path.basename(rel)
-        m = re.match(r'room_([A-Za-z0-9]+)(?:-lit)?\.webp$', base)
+        m = re.match(r'room_([A-Za-z0-9]+)(?:-lit|-tiltl|-tiltr)?(?:-night)?\.webp$', base)
         if m: return 'room-' + m.group(1)
         if rel in refs: return refs[rel]
         return 'misc'
@@ -88,7 +89,7 @@ def main():
     for rel in files:
         if rel in SKIP or rel in INLINE:
             continue
-        m = re.match(r'(.*/room_[A-Za-z0-9]+(?:-lit)?)-1280\.webp$', rel)
+        m = re.match(r'(.*/room_[A-Za-z0-9]+(?:-lit|-tiltl|-tiltr)?)-1280\.webp$', rel)
         if m and (m.group(1) + '.webp') in files:      # 小圖 → 指到原圖
             alias[rel] = m.group(1) + '.webp'
             continue

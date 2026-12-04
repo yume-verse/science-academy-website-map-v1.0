@@ -722,7 +722,7 @@ function start(api) {
   if (!G.tex.wood) { G.tex.wood = texFrom(G, woodCanvas(), true, 0, AN); G.tex.frame = texFrom(G, frameCanvas(), false, 0, AN); }
   const im = A.svg.querySelector('#mapimg'), href = im && (im.getAttribute('href') || im.getAttributeNS('http://www.w3.org/1999/xlink', 'href'));
   // 鳥瞰圖直接用官網地圖已經載好的那一張，不另外下載
-  Promise.all([loadTex('map', href || A.C.map.src, small ? 2048 : 4096, AN), loadTex('plan', 'assets/img/plan.webp', 2048, AN)])
+  Promise.all([loadTex('map', href || A.C.map.src, small ? 2048 : 4096, AN), loadTex('plan', (window.SiteAssets&&SiteAssets.nightPath)?SiteAssets.nightPath('assets/img/plan.webp'):'assets/img/plan.webp', 2048, AN)])
     .then(() => { if (!S || !SATour.active) return; draw(0, 0); begin(); loadBoards(); })
     .catch(() => { if (!S || !SATour.active) return; toFlat(); begin(); });
 }
