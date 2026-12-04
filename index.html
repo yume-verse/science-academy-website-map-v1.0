@@ -654,6 +654,7 @@ function nightPath(p){ // 夜景版有打包進站台才換，沒有就沿用白
 let SA_NIGHT_LAST=SA_NIGHT();
 setInterval(()=>{const n=SA_NIGHT();if(n===SA_NIGHT_LAST)return;SA_NIGHT_LAST=n;   // 跨過日落／日出的那一分鐘，正在看的畫面直接換
   try{buildFrame()}catch(e){}
+  try{if(typeof G!=='undefined'&&G.ok&&state==='gate')gateLayout()}catch(e){}
   const mi=document.querySelector('#mapimg');if(mi&&mi.isConnected)asset(mapSrc()).then(u=>{if(mi.isConnected)mi.setAttribute('href',u)},()=>{});
   const img=document.querySelector('#rvImg');if(img&&img.isConnected&&typeof RV!=='undefined'&&RV.sc){const sc=RV.sc;let o=sc;
     if(img.dataset.tilt==='l'&&sc.srcTiltL)o={src:sc.srcTiltL,srcLarge:sc.srcLargeTiltL,width:sc.width,height:sc.height};
@@ -895,10 +896,10 @@ function gateLayout(){ // 桌機：cover 填滿、大門置中；直式螢幕：
   lv.style.perspective=gateAnim().perspective+'px';lv.style.perspectiveOrigin=`${fx}px ${fy}px`;
   $('#gateCam').style.transformOrigin=`${ox}px ${oy}px`;
   if(tall){
-    const sky=g.sky||['#5a9bf8','#68a6fc'],road=g.road||['#877788','#7b6c7e'],ih=IH*s,mid=Math.round(ty+ih/2);
+    const sky=SA_NIGHT()?['#050f29','#08193f']:(g.sky||['#5a9bf8','#68a6fc']),road=SA_NIGHT()?['#242c43','#131a2b']:(g.road||['#877788','#7b6c7e']),ih=IH*s,mid=Math.round(ty+ih/2);
     sc.style.background=`linear-gradient(to bottom,${sky[0]} 0,${sky[1]} ${Math.round(ty+ih*.05)}px,${sky[1]} ${mid}px,${road[0]} ${mid}px,${road[0]} ${Math.round(ty+ih*.97)}px,${road[1]} 100%)`;
     bg.style.webkitMaskImage=bg.style.maskImage='linear-gradient(to bottom,#0000 0,#000 7%,#000 95%,#0000 100%)'; // 圖片上下緣淡出，接到補上的天空與路面
-  }else{sc.style.background='';bg.style.webkitMaskImage=bg.style.maskImage=''}
+  }else{sc.style.background=SA_NIGHT()?'#08193f':'';bg.style.webkitMaskImage=bg.style.maskImage=''}
   $('#gateGlow').style.background=`radial-gradient(circle at ${ox}px ${oy}px,#fff 0,#fffaf0 16%,#fff9 38%,#fff0 70%)`;
 }
 function gateShow(){
