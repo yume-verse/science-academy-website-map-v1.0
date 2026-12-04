@@ -45,6 +45,7 @@ const STOPS = {
   lounge:  { c: [1275, 712], base: 610, w: 42, side: 'r', az: 12 }
 };
 const NAVY = [0.133, 0.161, 0.353], CREAM = [0.984, 0.965, 0.933], HAZE = [0.83, 0.90, 0.985], EDGE = [0.30, 0.20, 0.11];
+const HAZE_N = [0.09, 0.13, 0.25], EDGE_N = [0.15, 0.10, 0.05];   // 夜間版霧色／板緣色
 
 // 測試用的網址參數：?softgl=1＝沒有顯示卡的機器也照樣跑 3D（平常這種機器會自動改用平面版）；?tour2d=1＝強制看平面版
 const SOFT_OK = /[?&]softgl=1/.test(location.search), FORCE_FLAT = /[?&]tour2d=1/.test(location.search);
@@ -91,6 +92,7 @@ uniform int uMode;                 // 0 貼圖 1 地面貼圖（離焦距越遠�
 uniform vec4 uCol;
 uniform float uAlpha, uBlur, uFocus, uFocusR, uFogD, uShade;
 uniform vec3 uCam, uFog;
+uniform float uNight;
 uniform vec2 uSoft;
 uniform float uFar;
 vec4 soft(float k){                // 柔焦：不需要時只取一點；需要時五點取樣，比單純降解析度平滑
@@ -100,7 +102,7 @@ vec4 soft(float k){                // 柔焦：不需要時只取一點；需要
   return textureGrad(uTex,vUv,gx,gy)*0.28+(textureGrad(uTex,vUv+ox*0.92+oy*0.38,gx,gy)+textureGrad(uTex,vUv-ox*0.38+oy*0.92,gx,gy)+textureGrad(uTex,vUv-ox*0.92-oy*0.38,gx,gy)+textureGrad(uTex,vUv+ox*0.38-oy*0.92,gx,gy))*0.18;
 }
 void main(){
-  if(uMode==5){ float h=vUv.y; vec3 c=mix(uFog, vec3(0.63,0.78,0.99), smoothstep(0.0,0.10,h)); c=mix(c, vec3(0.41,0.66,1.0), smoothstep(0.08,0.42,h)); o=vec4(c,1.0); return; }
+  if(uMode==5){ float h=vUv.y; vec3 c; if(uNight>0.5){ c=mix(uFog, vec3(0.05,0.09,0.20), smoothstep(0.0,0.10,h)); c=mix(c, vec3(0.015,0.03,0.08), smoothstep(0.08,0.42,h)); } else { c=mix(uFog, vec3(0.63,0.78,0.99), smoothstep(0.0,0.10,h)); c=mix(c, vec3(0.41,0.66,1.0), smoothstep(0.08,0.42,h)); } o=vec4(c,1.0); return; }
   float d=distance(vW,uCam); vec4 c;
   float k=clamp(uBlur*smoothstep(0.0,1.0,abs(d-uFocus)/uFocusR),0.0,1.0);
   if(uMode==2){ c=vec4(uCol.rgb*uCol.a,uCol.a); }
@@ -125,7 +127,7 @@ function glInit() {
   const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p);
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
   gl.useProgram(p);
-  const U = {}; ['uVP', 'uTex', 'uMode', 'uCol', 'uAlpha', 'uBlur', 'uFocus', 'uFocusR', 'uFogD', 'uShade', 'uCam', 'uFog', 'uSoft', 'uFar'].forEach(n => U[n] = gl.getUniformLocation(p, n));
+  const U = {}; ['uVP', 'uTex', 'uMode', 'uCol', 'uAlpha', 'uBlur', 'uFocus', 'uFocusR', 'uFogD', 'uShade', 'uCam', 'uFog', 'uSoft', 'uFar', 'uNight'].forEach(n => U[n] = gl.getUniformLocation(p, n));
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, 30 * 4, gl.DYNAMIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0);
   gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12);
@@ -158,20 +160,20 @@ function loadTex(key, path, maxSide, an) {         // 透過主程式的素材�
   return g.job[key] || (g.job[key] = A.asset(path).then(loadImage).then(im => { if (g.lost) throw new Error('lost'); return (g.tex[key] = texFrom(g, im, false, maxSide, an)); }).catch(e => { delete g.job[key]; throw e; }));
 }
 /* 木頭舞台地板：木條寬度、顏色、三色輪替都跟官網地圖兩側的木框（index.html 的 buildFrame）一樣。一張圖＝9 條木條 */
-function woodCanvas() {
+function woodCanvas(night) {
   const c = document.createElement('canvas'); c.width = c.height = 1026; const x = c.getContext('2d'); let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const PWD = 114;
+  const PWD = 114, PL = night ? ['#47331f', '#44301c', '#493622'] : ['#a8794a', '#a17243', '#ae8050'], GR = night ? ['#4e3a25', '#3e2d1a'] : ['#b98a57', '#946a3e'], SM = night ? '#372616' : '#845b35';
   for (let i = 0; i < 9; i++) {
-    x.fillStyle = ['#a8794a', '#a17243', '#ae8050'][i % 3]; x.fillRect(i * PWD, 0, PWD, 1026);
-    for (let k = 0; k < 7; k++) { const gx = i * PWD + 16 + rnd() * (PWD - 36), gy = rnd() * 1026, gh = 110 + rnd() * 330; x.globalAlpha = .7; x.fillStyle = k % 2 ? '#b98a57' : '#946a3e'; x.fillRect(gx, gy, 3.4, gh); if (gy + gh > 1026) x.fillRect(gx, 0, 3.4, gy + gh - 1026); x.globalAlpha = 1; }
-    x.fillStyle = '#845b35'; x.fillRect(i * PWD, 0, 4.4, 1026);
+    x.fillStyle = PL[i % 3]; x.fillRect(i * PWD, 0, PWD, 1026);
+    for (let k = 0; k < 7; k++) { const gx = i * PWD + 16 + rnd() * (PWD - 36), gy = rnd() * 1026, gh = 110 + rnd() * 330; x.globalAlpha = .7; x.fillStyle = GR[k % 2]; x.fillRect(gx, gy, 3.4, gh); if (gy + gh > 1026) x.fillRect(gx, 0, 3.4, gy + gh - 1026); x.globalAlpha = 1; }
+    x.fillStyle = SM; x.fillRect(i * PWD, 0, 4.4, 1026);
   }
   return c;
 }
 /* 地圖板的木框：由內（貼著地圖）到外的色帶，跟官網的「台口立柱」一樣 */
-function frameCanvas() {
+function frameCanvas(night) {
   const c = document.createElement('canvas'); c.width = 8; c.height = 200; const x = c.getContext('2d'), R = (a, h, f) => { x.fillStyle = f; x.fillRect(0, a, 8, h); };
-  R(0, 200, '#8f6238'); R(188, 12, '#4d331c'); R(118, 28, '#b98a57'); R(54, 30, '#7a5230'); R(22, 12, '#D2A64A'); R(0, 14, '#4d331c');
+  if (night) { R(0, 200, '#3d2716'); R(188, 12, '#211607'); R(118, 28, '#4e3a25'); R(54, 30, '#33200f'); R(22, 12, '#9a7a34'); R(0, 14, '#211607'); } else { R(0, 200, '#8f6238'); R(188, 12, '#4d331c'); R(118, 28, '#b98a57'); R(54, 30, '#7a5230'); R(22, 12, '#D2A64A'); R(0, 14, '#4d331c'); }
   return c;
 }
 
@@ -356,7 +358,7 @@ function draw(T, dt) {
   }
   const Pm = persp(fov, asp, 1, 4000); Pm[8] = -c[8] * free; Pm[9] = -c[9] * free;
   const VP = mul(Pm, V.m); S.VP = VP; S.eye = eye; S.vw = W; S.vh = H;
-  gl.uniformMatrix4fv(U.uVP, false, VP); gl.uniform3f(U.uCam, eye[0], eye[1], eye[2]); gl.uniform3f(U.uFog, HAZE[0], HAZE[1], HAZE[2]);
+  gl.uniformMatrix4fv(U.uVP, false, VP); gl.uniform3f(U.uCam, eye[0], eye[1], eye[2]); const HZ = (S && S.night) ? HAZE_N : HAZE; gl.uniform3f(U.uFog, HZ[0], HZ[1], HZ[2]); gl.uniform1f(U.uNight, (S && S.night) ? 1 : 0);
   S.fogD = lerp(.00016, .0010, ss(70, 25, eye[1])) * free;         // 鏡頭越低，遠處越有霧
   gl.uniform1f(U.uFar, free);
   // ---- 布景板目前升起多少（也決定地面要不要柔焦）
@@ -412,10 +414,10 @@ function draw(T, dt) {
     quad([p(-X, y, -Z), p(-X, y, Z), p(-XO, y, ZO), p(-XO, y, -ZO)], fr, { mode: 1, shade: sd });
     quad([p(X, y, -Z), p(X, y, Z), p(XO, y, ZO), p(XO, y, -ZO)], fr, { mode: 1, shade: sd });
   }
-  quad([p(-XO, HT, ZO), p(XO, HT, ZO), p(XO, -HT, ZO), p(-XO, -HT, ZO)], null, { mode: 2, col: rgba(EDGE), shade: 1.05 });      // 四個側面
-  quad([p(-XO, HT, -ZO), p(XO, HT, -ZO), p(XO, -HT, -ZO), p(-XO, -HT, -ZO)], null, { mode: 2, col: rgba(EDGE), shade: 1.05 });
-  quad([p(-XO, HT, -ZO), p(-XO, HT, ZO), p(-XO, -HT, ZO), p(-XO, -HT, -ZO)], null, { mode: 2, col: rgba(EDGE), shade: .85 });
-  quad([p(XO, HT, -ZO), p(XO, HT, ZO), p(XO, -HT, ZO), p(XO, -HT, -ZO)], null, { mode: 2, col: rgba(EDGE), shade: .85 });
+  quad([p(-XO, HT, ZO), p(XO, HT, ZO), p(XO, -HT, ZO), p(-XO, -HT, ZO)], null, { mode: 2, col: rgba((S && S.night) ? EDGE_N : EDGE), shade: 1.05 });      // 四個側面
+  quad([p(-XO, HT, -ZO), p(XO, HT, -ZO), p(XO, -HT, -ZO), p(-XO, -HT, -ZO)], null, { mode: 2, col: rgba((S && S.night) ? EDGE_N : EDGE), shade: 1.05 });
+  quad([p(-XO, HT, -ZO), p(-XO, HT, ZO), p(-XO, -HT, ZO), p(-XO, -HT, -ZO)], null, { mode: 2, col: rgba((S && S.night) ? EDGE_N : EDGE), shade: .85 });
+  quad([p(XO, HT, -ZO), p(XO, HT, ZO), p(XO, -HT, ZO), p(XO, -HT, -ZO)], null, { mode: 2, col: rgba((S && S.night) ? EDGE_N : EDGE), shade: .85 });
   // ---- 舞台地板。地板比板面低一點，從正上方看會縮小一點點；花紋先放大 ff 倍，開場時木條的接縫才會跟官網木框落在同一條線上
   const ff = 1 + TOP / (tl.S0[1] - TOP);
   { const TILE = PLANK * 9, e0 = BW / 2 + FR, u0 = -e0 / TILE, u1 = (1400 / ff - e0) / TILE, v1 = 1400 / TILE;      // 左右對稱
@@ -427,7 +429,7 @@ function draw(T, dt) {
     const top = (pitch + Math.atan(ty * (1 + Pm[9]))) / (PI / 2), bot = (pitch - Math.atan(ty * (1 - Pm[9]))) / (PI / 2);
     gl.uniformMatrix4fv(U.uVP, false, IDENT); quad([[-1, 1, 1], [1, 1, 1], [1, -1, 1], [-1, -1, 1]], null, { mode: 5, uv: [0, top, 1, bot] }); gl.uniformMatrix4fv(U.uVP, false, VP); }
   // ---- 以下都是半透明：不寫深度，照順序疊上去
-  if (free < .999) { const k = BD / A.C.map.height * ff, a = 1 - free, e0 = (BW / 2 + FR) * ff, T1 = -BD / 2 * ff, B1 = BD / 2 * ff, c1 = [.541, .373, .220, 1], c2 = [.420, .290, .169, 1];     // 官網木框的上緣飾板、踢腳板：開場時畫在同樣位置，鏡頭一動就淡掉
+  if (free < .999) { const k = BD / A.C.map.height * ff, a = 1 - free, e0 = (BW / 2 + FR) * ff, T1 = -BD / 2 * ff, B1 = BD / 2 * ff, c1 = S.night ? [.30, .22, .135, 1] : [.541, .373, .220, 1], c2 = S.night ? [.21, .155, .095, 1] : [.420, .290, .169, 1];     // 官網木框的上緣飾板、踢腳板：開場時畫在同樣位置，鏡頭一動就淡掉
     for (const sd of [-1, 1]) { const x0 = sd < 0 ? -1400 : e0, x1 = sd < 0 ? -e0 : 1400;
       quad(flat(x0, T1, x1, T1 + 150 * k, .01), null, { mode: 2, col: c1, alpha: a }); quad(flat(x0, T1 + 138 * k, x1, T1 + 150 * k, .012), null, { mode: 2, col: c2, alpha: a });
       quad(flat(x0, B1 - 200 * k, x1, B1, .01), null, { mode: 2, col: c1, alpha: a }); quad(flat(x0, B1 - 200 * k, x1, B1 - 188 * k, .012), null, { mode: 2, col: c2, alpha: a }); } }
@@ -678,7 +680,7 @@ function petals() {
 
 /* ───────────────────────── 平面版（沒有 WebGL2 時）───────────────────────── */
 function toFlat() {
-  S.mode = 'flat'; DOM.root.classList.add('flat'); DOM.gl.style.display = 'none'; DOM.fx.style.display = 'none'; DOM.vig.style.opacity = '0'; DOM.sweep.style.opacity = '0';
+  S.mode = 'flat'; DOM.root.classList.add('flat'); DOM.root.style.background = '';   // 平面版要透出後面的官網地圖，不能蓋住 DOM.gl.style.display = 'none'; DOM.fx.style.display = 'none'; DOM.vig.style.opacity = '0'; DOM.sweep.style.opacity = '0';
   Object.values(DOM.labEls).forEach(e => e.style.opacity = '0'); S.flatAt = null;
 }
 function flatCue(c) {            // 在官網地圖上拉近到那一棟，並把場景圖放在上方
@@ -702,6 +704,8 @@ function start(api) {
   FR = 200 / A.C.map.width * BW; PLANK = 236 / A.C.map.width * BW;
   S = { T: 0, Ts: 0, time: 0, last: performance.now(), playing: true, holdUntil: 0, closing: false, fading: false, ready: false, touched: false, done: false, mode: 'gl', px: 0, py: 0, parX: 0, parY: 0, pr: Math.min(devicePixelRatio || 1, 2), accMs: 0, accN: 0, rawMs: 0, frames: 0, slow: 0, giveUp: false, capTok: 0, capShown: null, ctlState: '', flipAmt: 0, rise: 0, fogD: .0003, pet: null, petT: null, crest: '', VP: null };
   DOM.root.hidden = false; DOM.root.style.opacity = '0'; DOM.root.classList.remove('flat'); DOM.gl.style.display = ''; DOM.fx.style.display = '';      // 先讓版面排好（還是透明的），才量得到文字卡的大小
+  S.night = !!(window.SiteAssets && SiteAssets.isNight && SiteAssets.isNight());
+  DOM.root.style.background = S.night ? '#0a1730' : '';
   S.tl = buildTimeline();
   if (document.fonts && document.fonts.status !== 'loaded') { const me = S; document.fonts.ready.then(() => { if (S === me && SATour.active) relayout(); }); }      // 字體晚到的話，字卡大小會變，再量一次
   [DOM.title, DOM.cap, DOM.end].forEach(e => e.classList.remove('is-in')); DOM.cap.innerHTML = '';
@@ -719,7 +723,7 @@ function start(api) {
   try { if (!FORCE_FLAT) { if (!G || G.lost) G = glInit(); ok = !!G; } } catch (e) { G = null; }
   if (!ok) { toFlat(); begin(); return; }
   const small = innerWidth * (devicePixelRatio || 1) < 1500, AN = small ? 2 : 4;
-  if (!G.tex.wood) { G.tex.wood = texFrom(G, woodCanvas(), true, 0, AN); G.tex.frame = texFrom(G, frameCanvas(), false, 0, AN); }
+  if (!G.tex.wood || G.woodNight !== S.night) { G.tex.wood = texFrom(G, woodCanvas(S.night), true, 0, AN); G.tex.frame = texFrom(G, frameCanvas(S.night), false, 0, AN); G.woodNight = S.night; }
   const im = A.svg.querySelector('#mapimg'), href = im && (im.getAttribute('href') || im.getAttributeNS('http://www.w3.org/1999/xlink', 'href'));
   // 鳥瞰圖直接用官網地圖已經載好的那一張，不另外下載
   Promise.all([loadTex('map', href || A.C.map.src, small ? 2048 : 4096, AN), loadTex('plan', (window.SiteAssets&&SiteAssets.nightPath)?SiteAssets.nightPath('assets/img/plan.webp'):'assets/img/plan.webp', 2048, AN)])
