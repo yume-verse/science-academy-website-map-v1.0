@@ -855,6 +855,12 @@ function playIntro(){
 const G={ok:false,failed:false,opening:false,tl:null,t0:0,s:1};
 function gateAnim(){return Object.assign({button:.3,open:[.3,1.4],angle:75,rebound:3,push:[1,2.2],zoom:2.5,blur:3,fade:[2,2.5],glow:.7,mapOut:1.6,perspective:1500,petals:12},(C.gate&&C.gate.anim)||{})}
 function gateBox(){const[gx,gy]=C.map.gate;return fitBox({x:gx/100*W-260,y:gy/100*H-220,w:520,h:420},1.6)}
+let gateTries=0;
+function gateRetry(){ // 載入失敗先重試（包層自己會再試一次，這裡是整組重來），三次都失敗才退回暫代畫面
+  if(G.ok||G.failed)return;
+  if(++gateTries>3){gateFail();return}
+  setTimeout(()=>{if(!G.ok&&!G.failed)gateLoad()},1600*gateTries);
+}
 function gateLoad(){
   const g=C.gate;
   if(!g||!g.src||!g.leaves||!g.leaves.l||!g.leaves.r){gateFail();return}
@@ -862,8 +868,8 @@ function gateLoad(){
   Promise.all([asset(nightPath(g.src)),asset(g.leaves.l.src),asset(g.leaves.r.src)]).then(([bg,l,r])=>{
     G.url={l,r};
     const imgs=[[$('#gateBg'),bg],[$('.gleaf.l img'),l],[$('.gleaf.r img'),r]];let left=imgs.length;
-    imgs.forEach(([im,u])=>{im.onload=()=>{if(!--left&&!G.failed)gateReady()};im.onerror=gateFail;im.src=u});
-  },gateFail);
+    imgs.forEach(([im,u])=>{im.onload=()=>{if(!--left&&!G.failed)gateReady()};im.onerror=gateRetry;im.src=u});
+  },gateRetry);
 }
 function gateFail(){ // 退回暫代做法：地圖大門局部＋按鈕
   if(G.failed)return;G.failed=true;G.ok=false;
@@ -877,7 +883,7 @@ function gateReady(){
     if(location.protocol==='file:')sh.style.display='none';             // 直接開本機檔案時瀏覽器不准用圖片當遮罩，光澤就不顯示
     else sh.style.webkitMaskImage=sh.style.maskImage=`url("${(G.url&&G.url[k])||L.src}")`; // 光澤只落在門片上
   });
-  G.ok=true;$('#gate').classList.add('ready');gateLayout();
+  gateTries=0;G.ok=true;$('#gate').classList.add('ready');gateLayout();
   if(state==='gate'&&!busy)gateShow();
 }
 function gateLayout(){ // 桌機：cover 填滿、大門置中；直式螢幕：縮到兩根門柱都入鏡，上面補天空、下面補路面
