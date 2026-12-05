@@ -27,8 +27,8 @@ window.SITE_CONFIG = {
     "sky": ["#a8c6f3", "#b0ccf5"],
     "road": ["#aa9d9d", "#988c90"],
     "leaves": {
-      "l": { "src": "assets/img/gate_leaf_l.webp", "x": 746, "y": 499, "w": 300, "h": 415, "hinge": 748 },
-      "r": { "src": "assets/img/gate_leaf_r.webp", "x": 1046, "y": 499, "w": 301, "h": 415, "hinge": 1345 }
+      "l": { "src": "assets/img/gate_leaf_l.webp", "main": "assets/img/gate_main_l.webp", "fold": "assets/img/gate_fold_l.webp", "foldHinge": 187.92, "x": 746, "y": 499, "w": 300, "h": 415, "hinge": 748 },
+      "r": { "src": "assets/img/gate_leaf_r.webp", "main": "assets/img/gate_main_r.webp", "fold": "assets/img/gate_fold_r.webp", "foldHinge": 112.58, "x": 1046, "y": 499, "w": 301, "h": 415, "hinge": 1345 }
     },
     "anim": {
       "button": 0.3,
